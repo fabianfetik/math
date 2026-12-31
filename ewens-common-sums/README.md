@@ -11,7 +11,7 @@ At the critical parameters, independent Poisson lists almost surely have arbitra
 
 ## Supplementary material
 
-[Download complete package (ZIP, v1)](https://zenodo.org/records/25364635/files/ewens-common-sums-v1.zip?download=1)
+[Download complete package (ZIP, v1)](https://github.com/fabianfetik/math/releases/download/ewens-common-sums-v1/ewens-common-sums-v1.zip)
 
 | Material | Contents |
 | --- | --- |

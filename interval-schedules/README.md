@@ -11,7 +11,7 @@ Given feasible rational rates, the elements of a matroid can be ordered and sche
 
 ## Supplementary material
 
-[Download complete package (ZIP, v1)](https://zenodo.org/records/25366188/files/interval-schedules-v1.zip?download=1)
+[Download complete package (ZIP, v1)](https://github.com/fabianfetik/math/releases/download/interval-schedules-v1/interval-schedules-v1.zip)
 
 | Material | Contents |
 | --- | --- |
