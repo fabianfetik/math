@@ -21,7 +21,7 @@ layout: base
     </nav>
     <section id="supplementary-material" class="supplementary-material" aria-labelledby="materials-heading">
       <h2 id="materials-heading">Supplementary material</h2>
-      <p>Manuscript sources, verification programs and data.</p>
+      <p>{% if release contains 'material_intro' %}{{ release.material_intro | escape }}{% else %}Manuscript sources, verification programs and data.{% endif %}</p>
       <nav class="material-links" aria-label="Download or browse supplementary material">
         {% include links.liquid release=release format="material" %}
       </nav>

@@ -1,6 +1,22 @@
 <!-- Generated from publishing/site/ by Jekyll. Run make update; edit the catalogue or templates. -->
 [Website](https://fabianfetik.github.io/math/)
 
+### [Sharp return gaps for intervals in matroid schedules](https://fabianfetik.github.io/math/interval-schedules/)
+
+Preprint · 18 December 2026 · v1 · math.CO / cs.DM
+
+Given feasible rational rates, the elements of a matroid can be ordered and scheduled so that each interval receives its total rate rounded up or down each day. Even at rank one, the sharp bound on return gaps can force a period quadratic in the common denominator.
+
+[PDF v1](https://fabianfetik.github.io/math/interval-schedules/interval-schedules-v1.pdf) · [Details & material](interval-schedules/)
+
+### [Common subset sums at the critical thresholds for Ewens permutations](https://fabianfetik.github.io/math/ewens-common-sums/)
+
+Preprint · 18 December 2026 · v1 · math.PR / math.CO
+
+At the critical parameters, independent Poisson lists almost surely have arbitrarily large common subset sums. This settles the corresponding thresholds for invariable generation of the symmetric group by Ewens permutations.
+
+[PDF v1](https://fabianfetik.github.io/math/ewens-common-sums/ewens-common-sums-v1.pdf) · [Details & material](ewens-common-sums/)
+
 ### [Optimal Breakfree Corrals: Existence, Counting, and Rainbow Path Factors](https://fabianfetik.github.io/math/optimal-breakfree-corrals/)
 
 Preprint · 20 November 2026 · v1 · math.CO

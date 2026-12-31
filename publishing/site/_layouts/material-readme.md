@@ -23,10 +23,10 @@
 | [{{ item.label | replace: "|", "&#124;" }}]({{ site.repository_url }}/{% if item.kind == "file" %}blob{% else %}tree{% endif %}/{{ release.source_ref }}/{{ item.path }}) | {{ item.description | replace: "|", "&#124;" }} |
 {% endfor %}
 
-{{ release.material_note }}
+{{ release.material_note }}{% unless release contains 'material_intro' %}
 
 The complete package includes any bundled data archives. Its READMEs and
-manifests describe the contents.
+manifests describe the contents.{% endunless %}
 
 ## Citation
 
@@ -44,7 +44,11 @@ manifests describe the contents.
 {% endif %}
 ## License
 
+{% if release contains 'license_note' -%}
+{{ release.license_note }}
+{%- else -%}
 The article, documentation and supporting data are licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); supplied software and
 local Lean sources are licensed under MIT. The complete package contains the
 precise license allocation and full texts.
+{%- endif %}

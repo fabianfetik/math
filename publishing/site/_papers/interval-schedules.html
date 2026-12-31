@@ -1,0 +1,79 @@
+---
+{
+  "key": "interval-schedules",
+  "header_image": {
+    "path": "/assets/interval-schedules-header.svg",
+    "width": 2100,
+    "height": 600
+  },
+  "current": "v1",
+  "concept_doi": "10.5281/zenodo.25366187",
+  "releases": [
+    {
+      "work": "interval-schedules",
+      "version": "v1",
+      "title": "Sharp return gaps for intervals in matroid schedules",
+      "date": "2026-12-18",
+      "status": "Preprint",
+      "subjects": [
+        "math.CO",
+        "cs.DM"
+      ],
+      "authors": [
+        {
+          "name": "Fabian Fetik",
+          "citation_name": "Fetik, F.",
+          "orcid": "https://orcid.org/0009-0002-2527-5396"
+        }
+      ],
+      "summary": "Given feasible rational rates, the elements of a matroid can be ordered and scheduled so that each interval receives its total rate rounded up or down each day. Even at rank one, the sharp bound on return gaps can force a period quadratic in the common denominator.",
+      "abstract": "Given feasible rational frequencies on a matroid, we order its elements and schedule independent sets so that each interval receives the floor or ceiling of its total rate every day. For either outcome of frequency x, every return gap b ≥ 3 satisfies xb ≤ 5/φ², where φ is the golden ratio. For a common denominator D we attain this sharp bound with exact frequencies, period O(D²) and logarithmic count error in every time window. A quadratic period is necessary for infinitely many D even at rank one. On these equal-rate examples the bound forces a fixed Fibonacci step, apart from isolated steps one cell shorter. We find the optimal constant for each such D. Relaxing it to 2 permits period D.",
+      "doi": "10.5281/zenodo.25366188",
+      "zenodo_url": "https://zenodo.org/records/25366188",
+      "pdf": "interval-schedules/interval-schedules-v1.pdf",
+      "pdf_sha256": "2c8c1267c040a5f33cf678b2300edc30824df9169162f0570ba7c9e2a0855cd1",
+      "package": "interval-schedules/interval-schedules-v1.zip",
+      "package_sha256": "2576434024968ac06535b5f896714a251b818fd31d44e262839d61f9b9a72dee",
+      "github_release_url": null,
+      "github_package_url": null,
+      "source_ref": "interval-schedules-v1",
+      "source_root": "interval-schedules",
+      "materials": [
+        {
+          "label": "Manuscript sources",
+          "path": "interval-schedules/v1/source",
+          "kind": "directory",
+          "description": "LaTeX and Markdown versions of the article"
+        },
+        {
+          "label": "Table check",
+          "path": "interval-schedules/v1/check_table.py",
+          "kind": "file",
+          "description": "Python verification of the 44 products in Section 3.3"
+        },
+        {
+          "label": "Reproduction guide",
+          "path": "interval-schedules/v1/README.md",
+          "kind": "file",
+          "description": "Build instructions, integrity checks and license notices"
+        }
+      ],
+      "material_intro": "LaTeX and Markdown sources, build instructions and a Python script.",
+      "material_note": "The script checks the four rows of the table in Section 3.3 using integer arithmetic. The paper gives the proof of the general bounds.",
+      "license_note": "The article, sources and documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Python script is licensed under [MIT](v1/licenses/MIT.txt). See the [license and font notices](v1/LICENSE.md)."
+    }
+  ]
+}
+---
+<p>Given feasible rational frequencies on a matroid, we
+order its elements and schedule independent sets so that each interval
+receives the floor or ceiling of its total rate every day.
+For either outcome of frequency <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="x"><mi>x</mi></math>,</span> every return gap <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="b ≥ 3"><mi>b</mi><mo>≥</mo><mn>3</mn></math>
+satisfies <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="xb ≤ 5/φ²"><mi>x</mi><mi>b</mi><mo>≤</mo><mn>5</mn><mo>/</mo><msup><mi>φ</mi><mn>2</mn></msup></math>,</span> where <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="φ"><mi>φ</mi></math> is the golden ratio.
+For a common denominator <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="D"><mi>D</mi></math> we attain this sharp bound with exact
+frequencies, period <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="O(D²)"><mi>O</mi><mo>(</mo><msup><mi>D</mi><mn>2</mn></msup><mo>)</mo></math> and logarithmic count error in every time
+window. A quadratic period is necessary for infinitely many <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="D"><mi>D</mi></math> even
+at rank one. On these equal-rate examples the bound forces a fixed
+Fibonacci step, apart from isolated steps one cell shorter. We find
+the optimal constant for each such <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="D"><mi>D</mi></math>.</span> Relaxing it to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="2"><mn>2</mn></math>
+permits period <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="D"><mi>D</mi></math>.</span></p>
