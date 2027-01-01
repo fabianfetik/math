@@ -48,7 +48,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
 .site-header span { margin-inline: 0.5em; color: var(--muted); }
 .paper-page .page { margin-top: 2rem; }
 
-.publication, .byline, .paper-links,
+.publication, .byline, .paper-links, .versions ul,
 .site-header, .site-footer, .download-links, .material-links, .materials-note, .back-link {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -87,7 +87,7 @@ h1 { margin: 0; font-size: clamp(1.9rem, 4.5vw, 2.6rem); }
 .header-illustration { display: block; width: 100%; max-width: 36rem; height: auto; margin: 1.6rem auto 0 0; }
 .overview-illustration { margin: 0 auto 2.75rem 0; }
 .abstract { margin-top: 2rem; }
-.abstract h2, .citation h2, .supplementary-material h2 { margin: 0 0 0.65rem; font-size: 1.08rem; }
+.abstract h2, .citation h2, .supplementary-material h2, .versions h2 { margin: 0 0 0.65rem; font-size: 1.08rem; }
 .abstract p { margin: 0; }
 .abstract p + p { margin-top: 0.65rem; }
 math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; font-size: 1em; }
@@ -114,6 +114,10 @@ math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; 
 .citation { margin-top: 2.1rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .citation p { margin: 0; font-size: 0.9rem; }
 .doi { overflow-wrap: anywhere; }
+.versions { margin-top: 1.7rem; }
+.versions ul { margin: 0; padding: 0; list-style: none; font-size: 0.84rem; }
+.versions a { display: inline-block; min-height: 24px; }
+.versions li + li { margin-top: 0.3rem; }
 .back-link { margin: 1.7rem 0 0; font-size: 0.83rem; }
 
 .site-footer {
@@ -150,5 +154,5 @@ math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; 
   .site-header, .site-footer, .skip-link, .back-link { display: none; }
   a { color: black; }
   .primary-link { background: white; color: black; }
-  .abstract, .citation { break-inside: avoid; }
+  .abstract, .citation, .versions { break-inside: avoid; }
 }

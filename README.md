@@ -11,11 +11,11 @@ We place n points in the unit square to minimize the area of the largest empty a
 
 ### [Normality and defining equations of three-dimensional Ferrers ideals](https://fabianfetik.github.io/math/ferrers-ideals/)
 
-Preprint · 1 January 2027 · v1 · math.AC / math.CO
+Preprint · 1 January 2027 · v2 · math.AC / math.CO
 
 If one side of a three-dimensional Ferrers diagram has length at most three, both the special fiber and the Rees algebra of its ideal are normal. Even with just three layers, both rings can require defining equations of arbitrarily high degree.
 
-[PDF v1](https://fabianfetik.github.io/math/ferrers-ideals/ferrers-ideals-v1.pdf) · [Details & material](ferrers-ideals/)
+[PDF v2](https://fabianfetik.github.io/math/ferrers-ideals/ferrers-ideals-v2.pdf) · [Details & material](ferrers-ideals/)
 
 ### [Pinwheel density for large minimum periods and Bamboo Garden Trimming](https://fabianfetik.github.io/math/pinwheel-density/)
 

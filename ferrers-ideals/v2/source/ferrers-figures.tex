@@ -1,0 +1,92 @@
+% Figures for Normality and defining equations of three-dimensional Ferrers ideals.
+% Copyright 2027 Fabian Fetik. Licensed under CC BY 4.0.
+% https://creativecommons.org/licenses/by/4.0/
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+
+\definecolor{figInk}{HTML}{152E42}
+\definecolor{figMuted}{HTML}{455F70}
+\definecolor{figRule}{HTML}{91A8B5}
+\definecolor{figGrey}{HTML}{EFF2F4}
+\definecolor{figBlue}{HTML}{1E526E}
+\definecolor{figLight}{HTML}{CEE3F0}
+\definecolor{figCopper}{HTML}{A34417}
+\definecolor{figSand}{HTML}{FFF1E2}
+
+% The two drawings use the same grid, 720 units across a width of 155 mm.
+\tikzset{
+  illustration/.style={
+    x=.215278mm,y=-.215278mm,line join=round,
+    nodes={font=\normalfont\normalsize,inner sep=0pt,outer sep=0pt,text=figInk}
+  },
+  guide/.style={draw=figRule,line width=.65pt},
+  entry/.style={minimum width=18.08mm,minimum height=7.32mm},
+  from N/.style={fill=figLight},
+  from M/.style={fill=figBlue,text=white},
+  closing/.style={fill=figSand,draw=figCopper,line width=1.25pt,
+                  text=figCopper,font=\normalfont\normalsize\bfseries},
+  row vertex/.style={circle,minimum size=9mm,fill=figLight,
+                     draw=figBlue,line width=.9pt},
+  column vertex/.style={rectangle,minimum size=9mm,fill=figGrey,
+                        draw=figMuted,line width=.9pt},
+  first matching/.style={draw=figBlue,line width=1.75pt},
+  second matching/.style={draw=figCopper,line width=1.75pt,
+                          dash pattern=on 4.2pt off 2.4pt}
+}
+
+% Each entry is given as column number / source of the edge.
+\newcommand{\MatchingRow}[3]{%
+  \node at (76,#1) {$#2$};
+  \foreach \col/\entrytype [count=\i from 0] in {#3}
+    \node[entry,\entrytype] at ({198+92*\i},#1) {\col};
+}
+\newcommand{\CycleClosures}{%
+  \begin{tikzpicture}[illustration]
+    \path[use as bounding box] (0,0) rectangle (720,222);
+    \node[text=figMuted] at (76,19) {Row};
+    \foreach \i in {1,...,6}
+      \node at ({106+92*\i},18) {$r_{\i}$};
+    \draw[guide] (13,36) -- (707,36) (13,123) -- (707,123);
+    \MatchingRow{59}{N}{1/from N,2/from N,3/from N,4/from N,5/from N,6/from N}
+    \MatchingRow{100}{M}{2/from M,3/from M,4/from M,5/from M,6/from M,1/from M}
+    \MatchingRow{147}{r_2\prec r_5}{1/from N,3/from M,4/from M,5/from M,2/closing,6/from N}
+    \MatchingRow{189}{r_5\prec r_2}{2/from M,6/closing,3/from N,4/from N,5/from N,1/from M}
+  \end{tikzpicture}%
+}
+
+% Draw the cycle clockwise from the upper left row vertex.
+% The layer labels are ordered in the same way as the edges.
+\newcommand{\ExactCycle}[5]{%
+  \begin{scope}[shift={(#1,0)}]
+    \draw[first matching] (68,95) -- (132,31) (228,31) -- (292,95)
+                          (292,191) -- (228,255) (132,255) -- (68,191);
+    \draw[second matching] (132,31) -- (228,31) (292,95) -- (292,191)
+                           (228,255) -- (132,255) (68,191) -- (68,95);
+    \foreach \vx/\vy/\lx/\ly [count=\j from 0] in {
+        68/95/119/82, 132/31/180/57, 228/31/241/82, 292/95/264/143,
+        292/191/241/204, 228/255/180/229, 132/255/119/204, 68/191/96/143}{
+      \pgfmathtruncatemacro{\vertexlabel}{{#2}[\j]}
+      \pgfmathtruncatemacro{\layerlabel}{{#3}[\j]}
+      \ifodd\j
+        \node[column vertex] at (\vx,\vy) {\vertexlabel};
+        \node[text=figCopper] at (\lx,\ly) {\layerlabel};
+      \else
+        \node[row vertex] at (\vx,\vy) {\vertexlabel};
+        \node[text=figBlue] at (\lx,\ly) {\layerlabel};
+      \fi
+    }
+    \draw[guide] (39,291) -- (321,291);
+    \draw[first matching] (74,315) -- (135,315);
+    \draw[second matching] (74,348) -- (135,348);
+    \node at (223,315) {$(#4)$};
+    \node at (223,348) {$(#5)$};
+  \end{scope}%
+}
+\newcommand{\EqualityCycles}{%
+  \begin{tikzpicture}[illustration]
+    \path[use as bounding box] (0,0) rectangle (720,374);
+    \draw[guide] (360,12) -- (360,360);
+    \ExactCycle{0}{2,6,6,16,4,8,8,12}{4,0,10,12,4,0,4,10}{0,3,1,0}{2,0,1,1}
+    \ExactCycle{360}{5,15,11,21,9,19,7,17}{10,4,10,12,10,12,10,12}{0,0,4,0}{0,1,0,3}
+  \end{tikzpicture}%
+}

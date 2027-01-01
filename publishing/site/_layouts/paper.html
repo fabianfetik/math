@@ -37,9 +37,13 @@ layout: base
     <section class="versions" aria-labelledby="versions-heading">
       <h2 id="versions-heading">Release history</h2>
       <ul>
-      {% assign history = page.releases | sort: "date" | reverse %}
-      {% for previous in history %}
-        <li>{{ previous.version | escape }} · {{ previous.date | date: "%-d %B %Y" }} · <cite>{{ previous.title | escape }}</cite> · <a href="{{ previous.pdf | relative_url }}">PDF {{ previous.version | escape }}</a> · <a href="https://doi.org/{{ previous.doi | escape }}">{% if previous contains 'arxiv_url' %}arXiv{% else %}Zenodo{% endif %}</a></li>
+      {% for previous in page.releases reversed %}
+        <li>
+          {{ previous.version | escape }} · <time datetime="{{ previous.date }}">{{ previous.date | date: "%-d %B %Y" }}</time> ·
+          {% if previous.title != release.title %}<cite>{{ previous.title | escape }}</cite> · {% endif %}
+          <a href="{{ previous.pdf | relative_url }}">PDF<span class="visually-hidden"> {{ previous.version | escape }}</span></a> ·
+          <a href="https://doi.org/{{ previous.doi | escape }}">{% if previous contains 'arxiv_url' %}arXiv{% else %}Zenodo{% endif %}<span class="visually-hidden"> {{ previous.version | escape }}</span></a>
+        </li>
       {% endfor %}
       </ul>
     </section>

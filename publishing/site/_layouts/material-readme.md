@@ -37,8 +37,7 @@ manifests describe the contents.{% endunless %}
 
 | Release | Published | PDF | Archive |
 | --- | --- | --- | --- |
-{% assign history = paper.releases | sort: "date" | reverse -%}
-{% for previous in history -%}
+{% for previous in paper.releases reversed -%}
 | {{ previous.version }} | {{ previous.date | date: "%-d %B %Y" }} | [PDF {{ previous.version }}]({{ previous.pdf | absolute_url }}) | [{% if previous contains 'arxiv_url' %}arXiv{% else %}Zenodo{% endif %}](https://doi.org/{{ previous.doi }}) |
 {% endfor %}
 {% endif %}

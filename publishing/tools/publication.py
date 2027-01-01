@@ -50,13 +50,15 @@ def read_catalogue(path):
         require(key not in work_keys, f"Duplicate work: {key}")
         work_keys.add(key)
         require(work["url"] == f"/{key}/", f"Unexpected work URL: {work['url']}")
-        versions = set()
+        # Histories display the catalogue in reverse order, even for same-day releases.
+        versions = []
         for release in work["releases"]:
             version = release["version"]
             label = f"{key} {version}"
             require(re.fullmatch(r"v[1-9][0-9]*", version), f"Invalid version: {label}")
-            require(version not in versions, f"Duplicate release: {label}")
-            versions.add(version)
+            require(not versions or int(version[1:]) > int(versions[-1][1:]),
+                    f"Expected increasing release numbers: {label}")
+            versions.append(version)
             require(release["work"] == key, f"Wrong work identity: {label}")
             for field in ("title", "date", "status", "summary", "abstract", "doi", "material_note"):
                 require(isinstance(release[field], str) and release[field].strip(), f"Missing {field}: {label}")
