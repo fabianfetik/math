@@ -1,6 +1,14 @@
 <!-- Generated from publishing/site/ by Jekyll. Run make update; edit the catalogue or templates. -->
 [Website](https://fabianfetik.github.io/math/)
 
+### [Planar dispersion and sections of the golden lattice](https://fabianfetik.github.io/math/planar-dispersion/)
+
+Preprint · 1 January 2027 · v1 · math.MG / math.CO / cs.CG
+
+We place n points in the unit square to minimize the area of the largest empty axis-parallel rectangle. For every n, a suitable section of the golden lattice, rescaled to the square, comes within O(n⁻²) of the minimum.
+
+[PDF v1](https://fabianfetik.github.io/math/planar-dispersion/planar-dispersion-v1.pdf) · [Details & material](planar-dispersion/)
+
 ### [Normality and defining equations of three-dimensional Ferrers ideals](https://fabianfetik.github.io/math/ferrers-ideals/)
 
 Preprint · 1 January 2027 · v1 · math.AC / math.CO

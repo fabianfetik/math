@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="645" height="258" viewBox="0 0 430 172"><title>Two overlapping chains starting at the same point</title><rect width="430" height="172" fill="white"/>
+<rect x="186" y="113" width="96" height="32" fill="#edf3f7" stroke="#165874" stroke-width="0.8"/>
+<rect x="162" y="133" width="48" height="16" fill="#d7e5ed" stroke="#165874" stroke-width="0.8"/>
+<rect x="150" y="143" width="24" height="8" fill="#b9d1df" stroke="#165874" stroke-width="0.8"/>
+<rect x="162" y="143" width="12" height="6" fill="#165874" stroke="#165874" stroke-width="0.5"/>
+<rect x="186" y="133" width="24" height="12" fill="#165874" stroke="#165874" stroke-width="0.5"/>
+<rect x="150" y="143" width="24" height="8" fill="none" stroke="#165874" stroke-width="0.6"/>
+<rect x="162" y="133" width="48" height="16" fill="none" stroke="#165874" stroke-width="0.6"/>
+<rect x="186" y="113" width="96" height="32" fill="none" stroke="#165874" stroke-width="0.6"/>
+<rect x="146" y="9" width="32" height="96" fill="#eff6f5" stroke="#087264" stroke-width="0.8"/>
+<rect x="142" y="81" width="16" height="48" fill="#dbece8" stroke="#087264" stroke-width="0.8"/>
+<rect x="140" y="117" width="8" height="24" fill="#bae1dc" stroke="#087264" stroke-width="0.8"/>
+<rect x="142" y="117" width="6" height="12" fill="#087264" stroke="#087264" stroke-width="0.5"/>
+<rect x="146" y="81" width="12" height="24" fill="#087264" stroke="#087264" stroke-width="0.5"/>
+<rect x="140" y="117" width="8" height="24" fill="none" stroke="#087264" stroke-width="0.6"/>
+<rect x="142" y="81" width="16" height="48" fill="none" stroke="#087264" stroke-width="0.6"/>
+<rect x="146" y="9" width="32" height="96" fill="none" stroke="#087264" stroke-width="0.6"/>
+<path d="M 138 153 L 189.2 110.333" stroke="#617482" stroke-width="0.75" stroke-dasharray="3,2"/>
+<path d="M 138 153 L 189.2 91.56" stroke="#617482" stroke-width="0.75" stroke-dasharray="3,2"/>
+<circle cx="138" cy="153" r="2.7" fill="#202a36"/>
+<text x="130" y="163" text-anchor="middle" font-family="Liberation Serif, serif" font-style="italic" font-size="12" fill="#202a36">p</text>
+<text x="329" y="137" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="10" fill="#165874">First chain</text>
+<text x="106" y="47" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="10" fill="#087264">Second</text>
+<text x="106" y="60" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="10" fill="#087264">chain</text>
+</svg>

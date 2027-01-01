@@ -13,5 +13,11 @@
   },
   "math.AC": {
     "name": "Commutative Algebra"
+  },
+  "math.MG": {
+    "name": "Metric Geometry"
+  },
+  "cs.CG": {
+    "name": "Computational Geometry"
   }
 }

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="645" height="214.5" viewBox="0 0 430 143"><title>Four rectangles of equal area at the corner</title><rect width="430" height="143" fill="white"/>
+<path d="M 42 115 L 42 13" stroke="#617482" stroke-width="0.55" stroke-dasharray="3,2"/>
+<text x="42" y="129" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="10" fill="#202a36">0</text>
+<path d="M 64 115 L 64 13" stroke="#617482" stroke-width="0.55" stroke-dasharray="3,2"/>
+<text x="64" y="129" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="10" fill="#202a36">1</text>
+<path d="M 86 115 L 86 13" stroke="#617482" stroke-width="0.55" stroke-dasharray="3,2"/>
+<text x="86" y="129" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="10" fill="#202a36">2</text>
+<path d="M 130 115 L 130 13" stroke="#617482" stroke-width="0.55" stroke-dasharray="3,2"/>
+<text x="130" y="129" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="10" fill="#202a36">4</text>
+<path d="M 218 115 L 218 13" stroke="#617482" stroke-width="0.55" stroke-dasharray="3,2"/>
+<text x="218" y="129" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="10" fill="#202a36">8</text>
+<path d="M 394 115 L 394 13" stroke="#617482" stroke-width="0.55" stroke-dasharray="3,2"/>
+<text x="394" y="129" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="10" fill="#202a36">16</text>
+<path d="M 42 13 L 394 13" stroke="#617482" stroke-width="0.55" stroke-dasharray="3,2"/>
+<text x="26" y="16.1" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="9" fill="#202a36">2</text>
+<path d="M 42 64 L 394 64" stroke="#617482" stroke-width="0.55" stroke-dasharray="3,2"/>
+<text x="26" y="67.1" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="9" fill="#202a36">1</text>
+<path d="M 42 89.5 L 394 89.5" stroke="#617482" stroke-width="0.55" stroke-dasharray="3,2"/>
+<text x="26" y="92.6" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="9" fill="#202a36">1/2</text>
+<path d="M 42 102.25 L 394 102.25" stroke="#617482" stroke-width="0.55" stroke-dasharray="3,2"/>
+<text x="26" y="105.35" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="9" fill="#202a36">1/4</text>
+<path d="M 42 108.625 L 394 108.625" stroke="#617482" stroke-width="0.55" stroke-dasharray="3,2"/>
+<rect x="64" y="13" width="22" height="51" fill="#d1e6e2" stroke="#087264" stroke-width="1"/>
+<rect x="86" y="64" width="44" height="25.5" fill="#d1e6e2" stroke="#087264" stroke-width="1"/>
+<rect x="130" y="89.5" width="88" height="12.75" fill="#d1e6e2" stroke="#087264" stroke-width="1"/>
+<rect x="218" y="102.25" width="176" height="6.375" fill="#d1e6e2" stroke="#087264" stroke-width="1"/>
+<path d="M 42 8 L 42 115" stroke="#202a36" stroke-width="0.85"/>
+<path d="M 42 115 L 404 115" stroke="#202a36" stroke-width="0.85"/>
+<text x="412" y="119" text-anchor="middle" font-family="Liberation Serif, serif" font-style="italic" font-size="12" fill="#202a36">x</text>
+<text x="270" y="30" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-weight="bold" font-size="10" fill="#165874">width doubles</text>
+<text x="270" y="46" text-anchor="middle" font-family="Liberation Sans, sans-serif" font-size="10" fill="#202a36">height halves</text>
+</svg>
