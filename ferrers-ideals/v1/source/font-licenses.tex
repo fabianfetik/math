@@ -1,0 +1,8 @@
+% Keep the notices with each PDF, including copies distributed separately.
+\newcommand{\fontterms}[1]{%
+  \pdffiledump length \pdffilesize{../licenses/#1.txt} {../licenses/#1.txt}}
+\pdfinfo{
+  /FontLicenseGUST <\fontterms{GUST-FONT-LICENSE}>
+  /FontLicenseLPPL <\fontterms{LPPL-1.3c}>
+  /FontLicenseAMS <\fontterms{AMS-OFL-1.1}>
+}

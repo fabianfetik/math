@@ -10,5 +10,8 @@
   },
   "math.PR": {
     "name": "Probability"
+  },
+  "math.AC": {
+    "name": "Commutative Algebra"
   }
 }

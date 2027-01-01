@@ -1,6 +1,14 @@
 <!-- Generated from publishing/site/ by Jekyll. Run make update; edit the catalogue or templates. -->
 [Website](https://fabianfetik.github.io/math/)
 
+### [Normality and defining equations of three-dimensional Ferrers ideals](https://fabianfetik.github.io/math/ferrers-ideals/)
+
+Preprint · 1 January 2027 · v1 · math.AC / math.CO
+
+If one side of a three-dimensional Ferrers diagram has length at most three, both the special fiber and the Rees algebra of its ideal are normal. Even with just three layers, both rings can require defining equations of arbitrarily high degree.
+
+[PDF v1](https://fabianfetik.github.io/math/ferrers-ideals/ferrers-ideals-v1.pdf) · [Details & material](ferrers-ideals/)
+
 ### [Sharp return gaps for intervals in matroid schedules](https://fabianfetik.github.io/math/interval-schedules/)
 
 Preprint · 18 December 2026 · v1 · math.CO / cs.DM
