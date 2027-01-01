@@ -30,7 +30,7 @@ manifests describe the contents.{% endunless %}
 
 ## Citation
 
-{% for author in release.authors %}{{ author.citation_name }}{% unless forloop.last %}, {% endunless %}{% endfor %} ({{ release.date | date: "%Y" }}). *{{ release.title }}* ({{ release.version }}). Zenodo. [https://doi.org/{{ release.doi }}](https://doi.org/{{ release.doi }})
+{% for author in release.authors %}{{ author.citation_name }}{% unless forloop.last %}, {% endunless %}{% endfor %} ({{ release.date | date: "%Y" }}). *{{ release.title }}* ({{ release.version }}). {% if release contains 'arxiv_url' %}arXiv{% else %}Zenodo{% endif %}. [https://doi.org/{{ release.doi }}](https://doi.org/{{ release.doi }})
 
 {% if paper.releases.size > 1 %}
 ## Release history
@@ -39,7 +39,7 @@ manifests describe the contents.{% endunless %}
 | --- | --- | --- | --- |
 {% assign history = paper.releases | sort: "date" | reverse -%}
 {% for previous in history -%}
-| {{ previous.version }} | {{ previous.date | date: "%-d %B %Y" }} | [PDF {{ previous.version }}]({{ previous.pdf | absolute_url }}) | [Zenodo](https://doi.org/{{ previous.doi }}) |
+| {{ previous.version }} | {{ previous.date | date: "%-d %B %Y" }} | [PDF {{ previous.version }}]({{ previous.pdf | absolute_url }}) | [{% if previous contains 'arxiv_url' %}arXiv{% else %}Zenodo{% endif %}](https://doi.org/{{ previous.doi }}) |
 {% endfor %}
 {% endif %}
 ## License

@@ -12,7 +12,7 @@
   "creativeWorkStatus": {{ include.release.status | jsonify }},
   "abstract": {{ include.release.abstract | jsonify }},
   "url": {{ include.paper.url | absolute_url | jsonify }},
-  "sameAs": [{{ include.release.zenodo_url | jsonify }}],
+  "sameAs": [{% if include.release contains "arxiv_url" %}{{ include.release.arxiv_url | jsonify }}{% else %}{{ include.release.zenodo_url | jsonify }}{% endif %}],
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "encoding": {
     "@type": "MediaObject",

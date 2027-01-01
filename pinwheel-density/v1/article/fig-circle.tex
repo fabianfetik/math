@@ -1,0 +1,42 @@
+\begin{tikzpicture}[illustration]
+  % A top mark starts one of four identical 60-tick parts.
+  % All dots lie on the same circle. Only the text leaders fan out.
+  \foreach \panel/\titletext in {0/Clustered starts,1/Staggered starts}{
+    \begin{scope}[shift={(76*\panel,0)}]
+      \node[paneltitle,anchor=base] at (0,-27.5) {\titletext};
+      \draw[guide] (0,0) circle[radius=18.5mm];
+      \foreach \t in {0,...,59}{
+        \draw[guide] ({90-6*\t}:17.8mm) -- ({90-6*\t}:18.5mm);
+      }
+      \foreach \q in {0,...,3}{
+        \fill[figBlue] ({90-90*\q}:18.5mm) circle[radius=.94mm];
+        \node[text=figBlue] at ({90-90*\q}:15.1mm) {$\mathbf A$};
+        \ifnum\panel=0
+          \ifnum\q=3 \def\gap{1}\else\def\gap{5}\fi
+        \else
+          \def\gap{4}
+        \fi
+        \node[text=figBlue] at ({45-90*\q}:13.5mm) {$\gap$};
+      }
+      \draw[link] (153:5mm) arc (153:27:5mm);
+      \node at (0,1.3) {gaps for $\mathbf A$};
+      \foreach \k in {0,1,2}{
+        \foreach \j/\letter in {0/B,1/C,2/D,3/E}{
+          \pgfmathsetmacro{\anglevisit}{90-6*(20*\k+1+(1+4*\panel)*\j)}
+          \pgfmathsetmacro{\anglelabel}{\anglevisit+(1-\panel)*(5*(1.5-\j)+5*(\k-1))}
+          \draw[guide,shorten >=2mm] (\anglevisit:18.5mm) -- (\anglelabel:23.25mm);
+          \fill[figInk] (\anglevisit:18.5mm) circle[radius=.55mm];
+          \node at (\anglelabel:23.25mm) {$\letter$};
+        }
+      }
+      \def\visitA{\textcolor{figBlue}{\mathbf A}}
+      \ifnum\panel=0
+        \node[anchor=base] at (0,29.8)
+          {$\visitA\,BCDE\;\visitA\,BCDE\;\visitA\,BCDE\;\visitA\;(\visitA)$};
+      \else
+        \node[anchor=base] at (0,29.8)
+          {$\visitA\,BCD\;\visitA\,EBC\;\visitA\,DEB\;\visitA\,CDE\;(\visitA)$};
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}%

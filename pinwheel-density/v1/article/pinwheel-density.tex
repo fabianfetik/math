@@ -1,0 +1,82 @@
+% Copyright 2026 Fabian Fetik. The article and its LaTeX sources are
+% licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+% Run pdfLaTeX twice in the directory containing the section files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\input{preprint-figures}
+\usepackage[font=small,labelfont=bf,labelsep=period,singlelinecheck=false,skip=6pt]{caption}
+\usepackage[hidelinks,pdfencoding=auto,pdfusetitle]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdflang={en-GB},pdfdisplaydoctitle=true,
+  pdfsubject={Asymptotic density thresholds, common deadline extensions and periodic trimming schedules}}
+\urlstyle{same}
+\input{glyphtounicode}
+% Give large Latin Modern delimiters their ordinary text values on copy.
+\makeatletter
+\@for\sizevariant:=big,Big,bigg,Bigg\do{%
+  \pdfglyphtounicode{parenleft\sizevariant}{0028}%
+  \pdfglyphtounicode{parenright\sizevariant}{0029}%
+  \pdfglyphtounicode{floorleft\sizevariant}{230A}%
+  \pdfglyphtounicode{floorright\sizevariant}{230B}%
+  \pdfglyphtounicode{bracketleft\sizevariant}{005B}%
+  \pdfglyphtounicode{bracketright\sizevariant}{005D}%
+  \pdfglyphtounicode{braceleft\sizevariant}{007B}%
+  \pdfglyphtounicode{braceright\sizevariant}{007D}%
+  \pdfglyphtounicode{radical\sizevariant}{221A}}
+\makeatother
+\pdfglyphtounicode{vextendsingle}{007C}
+\pdfglyphtounicode{vextenddouble}{2016}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{uniondisplay}{22C3}
+\pdfglyphtounicode{hatwide}{0302}
+\pdfglyphtounicode{tildewide}{0303}
+\pdfgentounicode=1
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\stephead}[1]{\par\addvspace{3pt plus 1pt minus 1pt}%
+  \noindent\textit{#1}\enspace\ignorespaces}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dx}{\mathop{}\!d}
+\newcommand{\bB}{\mathcal B}
+\newcommand{\bT}{\mathcal T}
+\newcommand{\bE}{\mathcal E}
+
+\title{Pinwheel density for large minimum periods \texorpdfstring{\\}{}and Bamboo Garden Trimming}
+\author{Fabian Fetik}
+\date{31 December 2026}
+
+\begin{document}
+\maketitle
+\input{introduction}
+\input{lower-bound}
+\input{upper-bound}
+\input{consequences}
+\input{references}
+\end{document}

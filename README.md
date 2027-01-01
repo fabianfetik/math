@@ -9,6 +9,22 @@ If one side of a three-dimensional Ferrers diagram has length at most three, bot
 
 [PDF v1](https://fabianfetik.github.io/math/ferrers-ideals/ferrers-ideals-v1.pdf) · [Details & material](ferrers-ideals/)
 
+### [Pinwheel density for large minimum periods and Bamboo Garden Trimming](https://fabianfetik.github.io/math/pinwheel-density/)
+
+Preprint · 31 December 2026 · v1 · cs.DM / cs.DS / math.CO
+
+For every fixed C > 0 and all sufficiently large m, some pinwheel instances with minimum period m and density below 1 − C/m admit no schedule. For Bamboo Garden Trimming, we give a polynomial-time algorithm with approximation ratio 1 + o(√x), where x is the largest share of total growth.
+
+[PDF v1](https://fabianfetik.github.io/math/pinwheel-density/pinwheel-density-v1.pdf) · [Details & material](pinwheel-density/) · [arXiv](https://doi.org/10.48550/arXiv.2612.50834)
+
+### [Local feasibility in Polyamorous Scheduling](https://fabianfetik.github.io/math/local-feasibility/)
+
+Preprint · 31 December 2026 · v1 · math.CO / cs.DM
+
+Suppose each edge can appear midway through its own locally valid block. At poly density at most 5/6, blocks of 39 days guarantee a schedule for graphs with up to seven edges. With eight edges no uniform length suffices.
+
+[PDF v1](https://fabianfetik.github.io/math/local-feasibility/local-feasibility-v1.pdf) · [Details & material](local-feasibility/) · [arXiv](https://doi.org/10.48550/arXiv.2612.51152)
+
 ### [Sharp return gaps for intervals in matroid schedules](https://fabianfetik.github.io/math/interval-schedules/)
 
 Preprint · 18 December 2026 · v1 · math.CO / cs.DM

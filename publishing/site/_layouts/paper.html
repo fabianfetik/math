@@ -17,7 +17,8 @@ layout: base
       {{ content }}
     </section>
     <nav class="download-links" aria-label="Read this paper">
-      <a class="primary-link" href="{{ release.pdf | relative_url }}">PDF {{ release.version | escape }}</a>
+      <a class="primary-link" href="{{ release.pdf | relative_url }}">PDF {{ release.version | escape }}</a>{% if release contains 'arxiv_url' %}
+      <a href="{{ release.arxiv_url | escape }}">arXiv {{ release.version | escape }}</a>{% endif %}
     </nav>
     <section id="supplementary-material" class="supplementary-material" aria-labelledby="materials-heading">
       <h2 id="materials-heading">Supplementary material</h2>
@@ -29,7 +30,7 @@ layout: base
     </section>
     <section class="citation" aria-labelledby="citation-heading">
       <h2 id="citation-heading">Citation</h2>
-      <p>{% for author in release.authors %}{{ author.citation_name | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %} ({{ release.date | date: "%Y" }}). <cite>{{ release.title | escape }}</cite> ({{ release.version | escape }}). Zenodo.
+      <p>{% for author in release.authors %}{{ author.citation_name | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %} ({{ release.date | date: "%Y" }}). <cite>{{ release.title | escape }}</cite> ({{ release.version | escape }}). {% if release contains 'arxiv_url' %}arXiv{% else %}Zenodo{% endif %}.
         <a class="doi" href="https://doi.org/{{ release.doi | escape }}">https://doi.org/{{ release.doi | escape }}</a></p>
     </section>
     {% if page.releases.size > 1 %}
@@ -38,7 +39,7 @@ layout: base
       <ul>
       {% assign history = page.releases | sort: "date" | reverse %}
       {% for previous in history %}
-        <li>{{ previous.version | escape }} · {{ previous.date | date: "%-d %B %Y" }} · <cite>{{ previous.title | escape }}</cite> · <a href="{{ previous.pdf | relative_url }}">PDF {{ previous.version | escape }}</a> · <a href="https://doi.org/{{ previous.doi | escape }}">Zenodo</a></li>
+        <li>{{ previous.version | escape }} · {{ previous.date | date: "%-d %B %Y" }} · <cite>{{ previous.title | escape }}</cite> · <a href="{{ previous.pdf | relative_url }}">PDF {{ previous.version | escape }}</a> · <a href="https://doi.org/{{ previous.doi | escape }}">{% if previous contains 'arxiv_url' %}arXiv{% else %}Zenodo{% endif %}</a></li>
       {% endfor %}
       </ul>
     </section>

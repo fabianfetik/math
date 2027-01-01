@@ -1,0 +1,44 @@
+% Millimetres from the upper left at print size. Dark blue tracks a
+% visit, line or site. Pale blue marks a window or box. Copper picks
+% out the lost visit, the change of coordinates or a failed point.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{figInk}{HTML}{152E42}
+\definecolor{figMuted}{HTML}{455F70}
+\definecolor{figRule}{HTML}{91A8B5}
+\definecolor{figGrey}{HTML}{EFF2F4}
+\definecolor{figBlue}{HTML}{1E526E}
+\definecolor{figLight}{HTML}{CEE3F0}
+\definecolor{figCopper}{HTML}{A34417}
+\definecolor{figSand}{HTML}{FFF1E2}
+\definecolor{figTeal}{HTML}{09655D}
+\definecolor{figMint}{HTML}{E3F3EF}
+
+\tikzset{
+  illustration/.style={
+    x=1mm,y=-1mm,line cap=round,line join=round,line width=.55pt,
+    >={Stealth[length=2mm,width=1.5mm]},
+    nodes={font=\normalfont\small,inner sep=0pt,outer sep=0pt,text=figInk}
+  },
+  paneltitle/.style={font=\normalfont\small\bfseries,text=figInk},
+  detail/.style={font=\normalfont\footnotesize,text=figMuted},
+  primary/.style={fill=figBlue,text=white},
+  secondary/.style={fill=figLight,text=figInk},
+  context/.style={fill=figGrey,text=figMuted},
+  intervention/.style={draw=figCopper,line width=.95pt},
+  confirmed/.style={draw=figTeal,line width=.7pt},
+  guide/.style={draw=figRule,line width=.45pt},
+  link/.style={draw=figBlue,line width=.65pt,->},
+  cut/.style={draw=figMuted,dash pattern=on 1.6pt off 2pt},
+  frame/.style={rounded corners=.65mm},
+  bracket/.style={rounded corners=1.2mm,line width=.7pt}
+}
+
+% Reserve these signs for the outcome of an actual test.
+\newcommand{\FigPass}[2]{%
+  \draw[draw=figTeal,line width=1.1pt]
+    (#1-1.2,#2) -- (#1-.45,#2+.85) -- (#1+1.25,#2-1.05);}
+\newcommand{\FigFail}[2]{%
+  \draw[draw=figInk,line width=1.1pt]
+    (#1-1,#2-1) -- (#1+1,#2+1) (#1-1,#2+1) -- (#1+1,#2-1);}

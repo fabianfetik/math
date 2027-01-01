@@ -1,0 +1,663 @@
+\section{Constructing schedules for comparable rates}\label{sec:gu-band}
+
+In a cyclic word containing every label,
+let $\gamma_i$ be the largest distance between successive visits to
+$i$, including the gap across the end of the word. For positive
+rates $u_i$ we have
+\[
+ \max_i u_i\gamma_i\ \ge\ U,\qquad U=\sum_i u_i,
+\]
+since label $i$ occupies at least a fraction $1/\gamma_i$ of the word.
+We construct a word close to this bound when the rates differ
+by at most a factor of two.
+
+\begin{theorem}\label{thm:gu-band}
+Let $m\ge1$ be an integer. Given a nonempty list of at most $2m+2$
+rates in $[1/(2m),1/m]$, put
+\[
+ r=m+2,\qquad L=\lceil\log_2 r\rceil,\qquad T=4m^2,\qquad
+ b_i=\lceil Tu_i\rceil .
+\]
+There is a cyclic word of length $A$ with
+\begin{equation}\label{eq:gu-band}
+ A\le TU+O(mL^3),\qquad
+ \gamma_i\le A/b_i+O(L^2),\qquad
+ u_i\gamma_i\le U+O(L^3/m).
+\end{equation}
+The constants are absolute. Given $m$ and the integers $b_i$, the
+word can be constructed deterministically in time polynomial in $m$.
+\end{theorem}
+
+For integer deadlines $p_i\in[m,2m]$ with $\sum_i1/p_i\le1$, there
+are at most $2m$ labels. Taking $u_i=1/p_i$ gives
+$\gamma_i\le p_i+O(L^3)$. Thus adding the same $O(L^3)$ days to all
+deadlines suffices. Section~\ref{sec:gu-fold} removes the lower
+restriction on the rates.
+
+\subsection{Visits on a circle}\label{sec:gu-cross}
+
+Consider one label with $4m$ equally spaced visits on a circle of
+circumference one, and $m$ other labels with $3m$ equally spaced
+visits each. Between two successive visits of the first label we can
+place one visit of every other label by choosing their starting points.
+In the ordered word this gives a gap of $m+1$, although the average
+gap is only $1+3m/4$. Figure~\ref{fig:circle} compares two choices
+of starting points for $m=4$.
+We want the number of visits in each arc to be nearly proportional
+to its length.
+
+\begin{figure}[!htb]
+\centering
+\input{fig-circle}
+\caption{Each ring shows one of four identical quarters of the unit
+circle for $m=4$. Count clockwise from tick zero at the top. The label
+$A$ recurs every 15 ticks and each other label every 20. Moving the
+starts of $B,C,D,E$ from $1,2,3,4$ to $1,6,11,16$ makes the gaps for
+$A$ in the word equal. The $A$ in parentheses starts the next quarter.}
+\label{fig:circle}
+\end{figure}
+
+Give label $i$ an integer count $a_i\ge b_i$ and a continuous
+one-periodic real phase $V_i(t)$. A visit occurs whenever the
+counter $a_it+V_i(t)$ crosses an integer. We shall arrange that
+each counter advances at speed at least $b_i$ and that, for some
+constant $c$ and all $t\in\mathbb R$,
+\begin{equation}\label{eq:gu-count}
+ A=\sum_i a_i\le\sum_i b_i+O(mL^3),\qquad
+ C(t):=\sum_i\lfloor a_it+V_i(t)\rfloor=At+c+O(L^2).
+\end{equation}
+\begin{samepage}
+Order the crossings in $[0,1)$, breaking ties by label. Successive
+crossings of $i$ on the repeated circle are at times $s<t$ with
+$t-s\le1/b_i$. Their distance in the word is at most the number
+of crossings in the \emph{closed} interval $[s,t]$, namely
+$C(t)-C(s^-)\le A/b_i+O(L^2)$. This includes every possible tie
+at either end. Since $\sum_i b_i\le TU+2m+2$ and $u_i/b_i\le1/T$,
+\eqref{eq:gu-count} suffices for \eqref{eq:gu-band}.\par
+\end{samepage}
+
+The phases will have constant sum. The error in $C(t)$ then comes
+from the sum of the functions
+\[
+ S(a_it+V_i(t)),\qquad S(y)=\lfloor y\rfloor-y+\tfrac12 .
+\]
+To see how one label can cancel a harmonic of another, suppose
+that at a later stage we can subtract a function $G_j(-b_jt,t)$
+from this error. For example, take
+\[
+ G_j(z,t)=c_0\cos\bigl(2\pi((ka_i-\ell b_j)t-\ell z)\bigr).
+\]
+At $z=-b_jt$ this gives $c_0\cos(2\pi ka_it)$. Yet at fixed $z$
+its time derivative costs only $2\pi|c_0|\,|ka_i-\ell b_j|$ in
+absolute value. Close frequencies allow a slowly varying correction
+to cancel a rapidly varying error.
+
+Section~\ref{sec:gu-mean} realizes this subtraction as the mean
+effect of a change of phase. To preserve the speed of the counter
+we must keep both derivatives of $G_j$ small. We first distribute
+the low harmonics among many labels with nearby frequencies.
+The high harmonics left over have small mean square.
+
+\subsection{Dividing the corrections}\label{sec:gu-plan}
+
+Sort by $b_i$ and pair neighbours permanently. The first member
+of a pair can receive corrections. The second absorbs the opposite
+change of phase, keeping their sum fixed. Set any singleton aside.
+In a sequence of passes, some waiting pairs become \emph{sources}.
+Both their labels receive their final phases and leave the waiting
+list. Other pairs receive corrections and stay. All these decisions
+about roles and weights precede the choice of phases.
+
+Fix a small $\epsilon>0$ and then a large $D$. With $s$ paired
+\emph{labels} still waiting, make a pass if $s\ge 10^4DL^2$. Set
+\[
+ F=2^{\lceil\log_2(DmL^2/s)\rceil},\qquad
+ H=\lfloor m/(100F)\rfloor,\qquad c_i=F\lfloor b_i/F\rfloor .
+\]
+Here $1\le F\le m/1000$. With fewer labels we can afford a
+larger count increase $F$ per label, since $sF=O_D(mL^2)$.
+The cutoff $H$ then drops, keeping $s/H=O_D(L^2)$ for the
+mean square estimate. The cells $[c_i,c_i+F)$ merge as $F$
+increases. In this pass omit pairs crossing cell boundaries and
+cells with fewer than $64L$ internal waiting pairs. At most one
+pair crosses any boundary, so $O((m/F)L)$ labels are omitted.
+
+For each eligible label put its harmonics $1\le k\le H$ in bins
+\[
+ B(i,k)=\bigl(K,\lfloor kc_i/(KF)\rfloor\bigr),
+ \qquad K\le k<2K,\quad K\text{ a power of two}.
+\]
+There are $O((m/F)L)$ bins since $k/K<2$ and $c_i\le4m$.
+As $c_i>KF$, a label occurs at most once in a bin. All the
+labels in a cell use the same bins. We write $i\in B$ when the
+harmonic is understood.
+
+\stephead{Cell weights.}
+A few labels could bear most of the cost in many different bins.
+Initially give every eligible cell weight one. Write $\lambda_i$
+for the weight of the cell containing $i$, and put
+\[
+ D_B=\sum_{i\in B}\lambda_i,\qquad
+ w_i=\sum_{B\ni i}\frac{1}{\max(1,D_B)} .
+\]
+Halve a cell weight whenever $\lambda_iw_i>\epsilon/L$ there,
+recomputing the sums. Each cell needs $O(L)$ halvings since $w_i\le H$.
+Just after its last halving a changed product exceeds $\epsilon/(2L)$,
+and later changes only increase it. But
+$\sum_i\lambda_i w_i\le\#\{B\}$. Thus $O((m/F)L^2/\epsilon)$
+labels have changed weight. Since $m/F\le s/(DL^2)$, at least
+$s/2$ labels are eligible with weight one for large enough $D$.
+
+Of $h$ internal waiting pairs in an eligible cell of weight $\lambda$,
+send $q=\lfloor\lambda h/8\rfloor$ pairs as sources. Choose the
+first members of $\lfloor h/8\rfloor$ other pairs as recipients.
+Even counting only cells of weight one, at least $s/32$ labels
+leave the waiting list in each pass. Hence there are $O(L)$
+passes with an absolute constant.
+
+In a bin $B$ with $S_B>0$ source harmonics we have $S_B\le D_B/8$
+and $D_B\ge16$, since one contributing cell has $\lambda h\ge8$.
+The recipients in $B$ carry weight at least $D_B/32$ by
+$\lfloor h/8\rfloor\ge h/16$. Give recipient $j$ the fraction
+$\alpha_{jB}$ of each source harmonic in $B$ proportional to its
+weight among these recipients. Thus $\alpha_{jB}\le32\lambda_j/D_B$.
+Over used bins containing this recipient,
+\begin{equation}\label{eq:gu-shares}
+ \sum_B\alpha_{jB}\lesssim\epsilon/L,\qquad
+ \sum_B S_B\alpha_{jB}^2\lesssim\lambda_j\epsilon/L .
+\end{equation}
+Indeed, the two sums are $O(\lambda_jw_j)$ and
+$O(\lambda_j^2w_j)$, respectively.
+
+\stephead{Load across passes.}
+For each pair, the cell weights must sum to $O(1)$ over the passes
+in which it is chosen to receive corrections. Give each pair load
+zero initially.
+In every cell with $h$ internal waiting pairs maintain total load
+at most $4h$, with at most half the loads positive. Merging cells
+preserves both properties. A pair that becomes internal for the
+first time has load zero, since its members were in different cells
+in every earlier pass.
+
+Send the $q$ heaviest pairs as sources. If the total load is positive,
+they remove at least a fraction $2q/h$ of it. Take all remaining
+pairs of positive load and add pairs of load zero until the set has
+size $\lfloor(h-q)/2\rfloor$. Choose the first members of the lightest
+$\lfloor h/8\rfloor$ pairs in this set as recipients.
+Each chosen pair has load at most 16, since at least $h/4$ pairs in the set
+have load at least that of the last chosen pair.
+For $q>0$ add $\lambda$ to each chosen load. The total is now at most
+\[
+ 4(h-2q)+\lambda h/8\le4(h-2q)+2q\le4(h-q).
+\]
+The number with positive load stays within the prescribed half,
+and each load is at most 17. When $q=0$ we leave the loads unchanged.
+The omitted weight is then less than $8/h\le1/(8L)$ per pass.
+Since there are only $O(L)$ passes, these omissions add at most
+$O(1)$ to the weight sum for any pair.
+
+\stephead{Counts.}
+On departure set $a_i=b_i+F$. Give the remaining pairs the last
+width as well. If there was no pass, or for a singleton, take
+$a_i=b_i$ and constant phases. Each pass costs at most
+$sF=O_D(mL^2)$ extra crossings, and this also pays for the final
+remainder up to a factor of two. This proves the first part of
+\eqref{eq:gu-count}. For a source $(i,k)$ and recipient $(j,\ell)$
+in one bin we have
+\begin{equation}\label{eq:gu-near}
+ \tfrac12\le\ell/k\le2,\qquad
+ |ka_i-\ell b_j|\le5kF ,
+\end{equation}
+since $|kc_i-\ell c_j|<KF$, $a_i-c_i<2F$ and $b_j-c_j<F$.
+The recipient's base count $b_j$ is fixed even if it leaves at a
+larger width.
+
+\subsection{How a phase cancels a harmonic}\label{sec:gu-mean}
+
+Use grid times $t$ modulo one with step $d=r^{-20}$, and write
+$\partial_d f(t)=(f(t+d)-f(t))/d$. At each grid time the first
+member $j$ of a waiting pair stores a real trigonometric polynomial
+$G_j(z,t)$ of period one and mean zero in $z$, initially zero.
+At the end of a pass of width $F$ we shall ensure
+\begin{equation}\label{eq:gu-safe}
+ |G_{j,z}|\le1/4,\qquad |\partial_d G_j|\le F/32
+ \quad\text{for all real $z$ and all grid times.}
+\end{equation}
+
+When the pair $j,h$ leaves at width $F$, choose two numbers
+$x_j,x_h\in[0,1)$, the same at every time. Put
+\begin{equation}\label{eq:gu-inverse}
+ g_j(z,t)=G_j(z+Ft,t),\qquad
+ V_j(t)+g_j(V_j(t),t)=x_j,\qquad V_h(t)=x_h+x_j-V_j(t).
+\end{equation}
+The left side of the middle equation has slope at least $3/4$
+as a function of $V_j$. Use the unique real solution, without reducing
+it modulo one. Since $F$ is an integer, both phases repeat after one
+turn. By \eqref{eq:gu-safe} at the preceding width, which is at most
+$F$, the change in $g_j$ at fixed $z$ over a time step is at most
+$d(F/32+F/4)$. Hence
+\begin{equation}\label{eq:gu-speed}
+ |\partial_d V_j|=|\partial_d V_h|\le(4/3)(F/32+F/4)=3F/8.
+\end{equation}
+This includes the step across the end of the turn. Use
+\eqref{eq:gu-inverse} at the last width for the remaining pairs.
+For static labels use $V_i=x_i$.
+
+\stephead{The mean at departure.}
+With the incoming map fixed, let $\mathbb E_i$ average the fresh
+inputs of the pair containing $i$ independently and uniformly on
+$[0,1)$. For a singleton average its one input. We use this mean
+even when the actual inputs are chosen deterministically. Modulo
+one, $V_j$ has density $1+g_{j,z}$ by change of variables, and
+$V_h$ is uniform conditional on $x_j$. Thus
+\begin{equation}\label{eq:gu-mean}
+ \mathbb E_j S(a_jt+V_j(t))=-g_j(-a_jt,t)=-G_j(-b_jt,t).
+\end{equation}
+Indeed, integration by parts against $g_{j,z}$ gives the negative
+of $g_j$ at the unit jump of $S$ plus the integral of $g_j$, which
+vanishes.
+The shift $Ft$ removes exactly the extra $F$ crossings in $a_j$.
+The partner and all static labels have mean zero for $S$.
+
+Write $e(y)=\exp(2\pi\mathrm i y)$ and
+$\mathcal C_i X=X-\mathbb E_i X$. At a source's departure use
+the cutoff $H$ of its pass and split
+\[
+ S_H(y)=2\Re\sum_{k=1}^H\frac{e(ky)}{2\pi\mathrm i k},
+ \qquad R_H=S-S_H .
+\]
+For each recipient $j$ add to $G_j$ the polynomial
+\begin{equation}\label{eq:gu-update}
+ P_j(z,t)=2\Re\!
+ \sum_{\substack{B\ {\rm used}\\(j,\ell)\in B}}
+ \ \sum_{\substack{(i,k)\in B\\ i\ {\rm source}}}
+ \frac{\alpha_{jB}\,\mathcal C_i[e(kV_i(t))]}{2\pi\mathrm i k}
+ e\bigl((ka_i-\ell b_j)t-\ell z\bigr).
+\end{equation}
+Every incoming map for a source is fixed before the pass starts.
+The new polynomial has zero mean in $z$. At $z=-b_jt$ the last
+factor becomes $e(ka_it)$. Since the fractions in each bin sum
+to one, we have in each pass
+\[
+ \sum_{j\ {\rm receiving}} P_j(-b_jt,t)
+ =\sum_{i\ {\rm leaving}}\mathcal C_i S_H(a_it+V_i(t)).
+\]
+
+When $j$ eventually leaves, \eqref{eq:gu-mean} subtracts precisely
+its accumulated corrections. This also happens for recipients
+in the remainder. Writing $y_i=a_it+V_i(t)$ and letting $\mathcal R$
+contain the remaining labels and any singleton, we obtain
+\begin{equation}\label{eq:gu-cancel}
+ \sum_i S(y_i)=
+ \sum_{i\notin\mathcal R}\mathcal C_i R_{H_i}(y_i)
+ +\sum_{i\in\mathcal R}\mathcal C_i S(y_i),
+\end{equation}
+where $H_i$ is the cutoff at departure. The second sum is
+$O_D(L^2)$ for every choice of inputs. This identity holds at
+jumps too, since we subtracted only a finite Fourier sum.
+
+\subsection{Controlling all the corrections at once}\label{sec:gu-tests}
+
+There are two conditions left. The stored maps must satisfy
+\eqref{eq:gu-safe} for the inverse at the next pass, and the first
+sum in \eqref{eq:gu-cancel} must be $O(L^2)$ at every grid time.
+Both are sums of contributions from source pairs. We use both signs
+of the following tests.
+\begin{itemize}
+\item For every pass $v$ and every first member $j$ still waiting
+after it, test the accumulated values
+$G_{j,z}$ and $8\partial_dG_j/F_v$ at all grid times and at
+$100r^5$ equally spaced $z$ in $[0,1)$, where $F_v$ is its width.
+\item At each grid time test the sum of the centred source
+remainders $\mathcal C_i R_{H_i}(y_i)$ over all passes, divided
+by $C_1L^2$, with $C_1$ a large constant.
+\end{itemize}
+The plan fixes $O(r^{27})$ signed tests. Each map test for pass $v$
+includes the corresponding increments through $v$ only. Sampling in
+$z$ loses at most a factor of two. In fact for a trigonometric
+polynomial $p$ of degree at most $r^2$, each coefficient is at
+most $\|p\|_\infty$ in modulus, so
+$\|p'\|_\infty\le 2\pi r^2(r^2+1)\|p\|_\infty$.
+The distance from a maximum to a sample is at most $1/(200r^5)$.
+
+\begin{lemma}\label{lem:gu-moments}
+Set $\eta=2^{-20}$. For any one signed test let $X$ denote the
+contribution of one source pair, with the continuous fresh inputs
+of \eqref{eq:gu-inverse}. Through every prefix of the choices with
+valid incoming maps \eqref{eq:gu-safe},
+\begin{equation}\label{eq:gu-moments}
+ \mathbb E X=0,\qquad |X|\le\eta/L,\qquad
+ \sum_{\rm pairs}\mathbb E X^2\le\eta/L .
+\end{equation}
+Each expectation uses the maps actually present at the start of
+that pair's pass.
+\end{lemma}
+
+\begin{proof}
+Centring gives the mean. For a map test, fix one pass of width
+$F\le F_v$ and a recipient $j$. Before centring, one term of
+$P_{j,z}$ has size $O(\alpha_{jB})$ by $\ell/k\le2$. The same
+holds for $\partial_d P_j/F$. To see the square estimate as well,
+interpolate the phase linearly along the time step, unwrapping
+time at the seam. The difference quotient is the average derivative
+along this segment. After dividing by $F$, the multiplier of the
+oscillating term apart from $\alpha_{jB}$ and the real part is
+\[
+ \frac{ka_i-\ell b_j}{kF}+\frac{\partial_d V_i}{F}.
+\]
+The first term is bounded by \eqref{eq:gu-near}. The second depends
+on the input but is common to all $k$ of $i$, and is bounded by
+\eqref{eq:gu-speed}. Split the two sums and bound this common
+factor \emph{before} integrating their squares.
+
+At each point along the segment the first phase has derivative
+in $[4/5,4/3]$ in its input, by the inverse formula at both ends.
+It increases by one as that input increases by one, so its density
+modulo one is at most $5/4$. The partner is still conditionally
+uniform. For a fixed $i$ the harmonics $k$ reaching $j$ are distinct.
+Integration with the density bound and orthogonality therefore
+costs at most a constant times $\sum_k\alpha_{j,B(i,k)}^2$ for
+that label, summing over the terms reaching $j$. Jensen's inequality
+for the segment, centring, and bounding the square of a pair by
+twice the sum of squares cost at most a constant factor.
+
+By \eqref{eq:gu-shares} the absolute sum for one pair is
+$O(\epsilon/L)$, and the sum of second moments for that pass is
+\[
+ O\left(\sum_B S_B\alpha_{jB}^2\right)=O(\lambda_j\epsilon/L).
+\]
+The factor $8F/F_v$ is at most eight. By the load bound, the weights
+of $j$ sum to $O(1)$ over the passes in which it receives corrections.
+Choose $\epsilon$ sufficiently small and then $D$ sufficiently large.
+
+For the other test, $\|R_H\|_\infty=O(L)$ by absolute summation,
+even at jumps. The Fourier coefficients of $S$ at nonzero $k$ are
+$1/(2\pi\mathrm i k)$ by integration by parts. Parseval gives
+$\int_0^1 R_H^2=O(1/H)$. By the same density bound the sum of pair
+variances before scaling is $O(s/H)=O_D(L^2)$ in one pass, since
+$H\asymp m/F$. The total is $O_D(L^3)$. Division by $C_1L^2$
+gives both bounds in \eqref{eq:gu-moments} for large enough $C_1$.
+All the sums of second moments bound partial sums as well.
+\end{proof}
+
+\subsection{Choosing the inputs}\label{sec:gu-choice}
+
+For one signed test write $Y$ for the contribution of the current
+pair and a bar for the average over its available inputs. In the
+continuous case $Y=X$ and the bar is $\mathbb E$. The finite
+choice below allows small errors. With $\theta=4096L$ we need
+\begin{equation}\label{eq:gu-budget}
+ |\theta Y|\le\tfrac12,\qquad
+ \sum_{\rm pairs}\bigl(\theta|\overline Y|
+             +\theta^2\overline{Y^2}\bigr)\le\theta/128
+\end{equation}
+through every prefix for each signed test. Lemma~\ref{lem:gu-moments}
+gives this with room to spare since $\theta^2\eta/L=\theta/256$.
+
+Start each signed test with weight $r^{-60}$. At a source pair
+multiply each weight by
+\[
+ \frac{1+\theta Y+\theta^2Y^2}
+      {1+\theta\overline Y+\theta^2\overline{Y^2}} .
+\]
+Choose inputs that do not increase the sum of weights. This is
+possible since each multiplier averages to one. The sum starts
+below one for large $m$. For $|z|\le1/2$, Taylor's formula gives
+$1+z+z^2\ge\exp z$. The sum of log denominators is at most
+$\theta/128$ by \eqref{eq:gu-budget}. If a signed sum reached
+$1/32$, its log weight would therefore be at least
+\[
+ -60\log r+\theta/32-\theta/128=-60\log r+96L>0,
+\]
+which is impossible.
+
+For continuous inputs this proves \eqref{eq:gu-safe} inductively.
+All sources of a pass use maps certified at its start, and at its
+end both signs of each sampled map test have sum below $1/32$.
+The factor two for spatial sampling leaves both bounds in
+\eqref{eq:gu-safe}. The other tests and \eqref{eq:gu-cancel} give
+\eqref{eq:gu-count} at grid times, with $c=\sum_i(x_i-1/2)$
+because the pair sums are constant. The remaining pairs may use
+zero inputs, still solving \eqref{eq:gu-inverse}.
+
+Interpolate the real phases linearly. By \eqref{eq:gu-speed} each
+counter has speed at least $b_i+F-3F/8\ge b_i$ on moving pairs,
+and $b_i$ on static labels. Monotonicity extends the count bound
+from the grid to all times at additional cost $Ad=O(m^2d)=o(1)$.
+This proves existence for large $m$. A rotation covers bounded $m$.
+
+\subsection{Finite choices and exact crossings}\label{sec:gu-finite}
+
+For fixed incoming maps the only discontinuities of the
+unrounded test contributions come from floors. Even a small
+phase error can change a floor by one. We estimate how often
+rounding changes a floor and evaluate the floors of the chosen phases exactly.
+
+\stephead{Available inputs.}
+Set $Q=2^{160L}$. For a source pair try all $Q^2$ pairs of
+multiples of $1/Q$ in $[0,1)$, using each pair of inputs at
+every grid time. The incoming maps now have stored rational
+coefficients (real and imaginary parts), exact conjugate symmetry
+and zero constant term. At each time solve the middle equation of
+\eqref{eq:gu-inverse} to within $10/Q$ in $V_j$ by bisection on
+$[-2,3]$. Indeed $|g_j|\le1/4$ by zero mean and the derivative
+bound. Evaluate the residual to within $1/Q$. Stop if its computed
+modulus is at most $2/Q$, since the slope is at least $3/4$.
+Otherwise its sign is reliable. After $160L+5$ steps the bracket
+alone suffices. Set the partner phase by exact subtraction.
+Use these rational phases unchanged in floors, corrections and
+the final word.
+
+Two different averages occur here. In \eqref{eq:gu-update} and
+\eqref{eq:gu-cancel}, $\mathbb E_i$ is still the continuous
+mean for the exact inverse of the \emph{stored} incoming map.
+For example, the finite counterpart of $\mathcal C_i f(y_i)$
+in \eqref{eq:gu-cancel} is
+\[
+ \widetilde{\mathcal C}_i f
+   = f(\widetilde y_i)-\mathbb E_i f(y_i),
+ \qquad \widetilde y_i=a_it+\widetilde V_i(t),
+\]
+where $\widetilde V_i$ is the chosen rational phase. We can
+compute the mean without integration. Besides \eqref{eq:gu-mean},
+the density $1+g_{j,z}$ gives, for $k>0$,
+\[
+ \mathbb E_j e(kV_j(t))=-2\pi\mathrm i k\,\widehat g_j(-k,t),
+ \qquad
+ \widehat g_j(\ell,t)=e(\ell Ft)\widehat G_j(\ell,t),
+\]
+where the hats denote Fourier coefficients in $z$ with negative
+exponent in the integral. The partner means for these characters
+are zero. Subtract the mean of $S_H$ from that of $S$ for the tail.
+Only the bars in the weight update use the uniform average over the
+$Q^2$ choices. Compute these averages exactly on the rational test
+contributions $Y$ described next.
+
+\stephead{Accuracy.}
+For each trial input evaluate every signed contribution to within
+$10/Q$ of its formula on the rational phases, returning a multiple
+of $1/Q$. After each pass store each updated map coefficient to
+the same accuracy, maintaining conjugate symmetry and zero mean.
+All floors are rational comparisons. For the smooth terms reduce
+rational arguments modulo one and use Taylor series on a bounded
+interval. For instance, obtain $\pi$ from
+$\pi/4=4\arctan(1/5)-\arctan(1/239)$. On bounded arguments $O(L)$ terms
+suffice for the indicated precision. Even allowing a fixed factor
+of error amplification per step costs only $O(L)$ guard bits,
+since a constant raised to $O(L)$ is polynomial in $r$. Outside
+these elementary function evaluations, the formulas between
+roundings use polynomially many summands, bounded product depth
+and polynomially bounded factors. Indeed the stored input maps have
+modulus at most $1/4$, all frequency indices in $z$ are at most
+$r^2$, and the time difference costs at most $2r^{20}$.
+Thus $O(L)$ bits after the point including guard bits suffice.
+An interval enclosure narrower than $1/Q$ permits rounding to
+the required tolerance even at a rounding tie.
+
+Couple two fresh continuous inputs to the left endpoints of their
+grid intervals of length $1/Q$. This gives the uniform finite
+distribution. The inverse slope bound and bisection error change
+each phase by at most $30/Q$, including the partner. The continuous
+means are unchanged under this comparison. Away from a changed
+floor the resulting error in one signed contribution is
+$O(r^{36}/Q)$. Indeed there are at most $2r^3$ source harmonics,
+each exponential changes by $O(r^2/Q)$, and the derivative or
+scaled time difference costs at most $O(r^{20})$.
+A floor can change only if the counter with continuous inputs
+lies within $30/Q$ of an integer. By the density bound, over both labels and all grid
+times this has probability $O(r^{20}/Q)$. Even there the
+pointwise harmonic bound for $R_H$ still applies.
+
+Consequently, by Lemma~\ref{lem:gu-moments}, for all large $m$,
+\[
+ |Y|\le2\eta/L,\qquad |\overline Y|=O(r^{-8}),\qquad
+ \sum_{\rm pairs}\overline{Y^2}\le\eta/L+O(r^{-7}).
+\]
+The last bound sums over at most $2r$ pairs. The same large $C_1$
+as in the lemma suffices at jumps. This proves \eqref{eq:gu-budget}.
+Minimize the new total weight by exact rational comparisons.
+
+\stephead{Recovering the count.}
+Test rounding costs $O(r/Q)$. Over $O(L)$ passes, rounding $O(r^2)$
+coefficients per pass to within $10/Q$ costs $O(Lr^{26}/Q)$ after
+differentiation or differencing. Errors add since updates use the
+stored maps. Thus the sampled bound $1/32+o(1)$ gives
+\eqref{eq:gu-safe} inductively.
+
+For the remaining pairs, use the same inverse with zero inputs. Let $E_j$
+be the stored $G_j$ minus the sum of its updates \eqref{eq:gu-update}.
+The shares of each harmonic still sum to one, so \eqref{eq:gu-mean} gives the finite
+form of \eqref{eq:gu-cancel},
+\[
+ \sum_i S(\widetilde y_i)=
+ \sum_{i\notin\mathcal R}\widetilde{\mathcal C}_i R_{H_i}
+ +\sum_{i\in\mathcal R}\widetilde{\mathcal C}_i S
+ -\sum_j E_j(-b_jt,t).
+\]
+The last sum, over recipients, is $O(Lr^3/Q)$. The sum of centred
+tails differs from its rescaled test value by $O(C_1L^2r/Q)$.
+Pair sums remain exact. The extra speed error in \eqref{eq:gu-speed}
+is at most $20r^{20}/Q$, less than the spare $5F/8$ for large $m$.
+Hence \eqref{eq:gu-count} holds on the entire circle as before.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:gu-band}]
+The construction can run without knowing the absolute constants
+or the threshold for $m$. Try all integer values of
+$1/\epsilon,D,C_1$ from 1 to $r$. Keep a rotation of all labels
+as another candidate. For each trial require progress by at least
+one pair per active pass, $1\le F\le m$, $1\le H\le r^2$ and
+well-defined shares. At every pass end check both kinds of sampled
+map values, rejecting if the computed modulus plus a certified
+error of $1/Q$ exceeds $1/10$. The factor two for sampling ensures
+\eqref{eq:gu-safe} on every continuing trial. Check the speed of
+each linear segment against $b_i$ exactly, including the last
+segment of the turn. All checks succeed for a fixed good triple
+once $m$ is large enough.
+
+List integer crossings of the rational linear segments, including
+each left endpoint and excluding each right endpoint. Sort by
+rational time and then by label. The $a_i\le5m$ crossings of each
+label give $O(m^2)$ events in total. Check the cyclic gaps and
+select a candidate minimizing
+\[
+ \max\left\{
+ \frac{A-\sum_i b_i}{mL^3},\
+ \max_i\frac{\gamma_i-A/b_i}{L^2}
+ \right\}.
+\]
+The good trial bounds this score by an absolute constant for
+large $m$, and the rotation does so for bounded $m$. The two
+terms give exactly the estimates needed in
+Section~\ref{sec:gu-cross}.
+
+Even discarded trials take polynomial bit time in $m$. There are
+$O(r)$ passes at most, and each cell needs $O(L)$ halvings since
+$w_i\le r^2$ and $1/\epsilon\le r$. Loads are dyadic and the
+sums of reciprocals in the weight tests have polynomial bit length.
+The sampled checks bound the next incoming coefficients and
+ensure stable bisection. The number of tests is polynomial, and
+$Q^2\le(2r)^{320}$. Every weight is a product of $O(r)$ positive
+rational factors of polynomial bit length. Even multiplying the
+denominators across all tests for an exact comparison uses only
+polynomially many bits. The degree of this time bound is large.
+\end{proof}
+
+\section{Arbitrary rates and a periodic trimming schedule}\label{sec:gu-fold}
+
+Fix an integer $m\ge1$. If positive rates $r_i\le1/m$ sum to
+$D_0\le1$, some cyclic word satisfies
+\begin{equation}\label{eq:gu-general}
+ \max_i r_i\gamma_i\le D_0+O\bigl(\log^3(2m)/m\bigr).
+\end{equation}
+Fold the rates as in Section~\ref{sec:recover}. The calculation
+there gives roots with rates in $[1/(2m),1/m]$ and total
+$U\le D_0+1/m$. Thus there are at most $2mU\le2m+2$ roots.
+Apply Theorem~\ref{thm:gu-band} to the roots. Splitting them
+preserves the weighted gap bound, proving \eqref{eq:gu-general}.
+For all large $m$ and a suitable absolute $C$, a total at most
+$1-C\log^3(2m)/m$ therefore gives $\gamma_i\le1/r_i$ for every $i$,
+which suffices for all real quotas by Section~\ref{sec:recover}.
+
+\subsection{Bounding the period of the trimming schedule}\label{sec:gu-garden}
+
+Put $N=H/h_{\max}$ for the growth rates of
+Section~\ref{sec:quantities}.
+The gap estimate alone gives little control over the length of
+the schedule. Take $m=2$ and use the reciprocals of the
+deadlines in the example of Holte et al.\ \cite[p.~695]{holte} as growth shares,
+$2^{-1},2^{-2},\ldots,2^{-q},2^{-q}$ with $q\ge3$. The two
+smallest combine to $2^{-(q-1)}$, which now has a twin. Continuing
+leaves rates $1/2,1/4,1/4$. The deepest leaf has depth $q-2$,
+so the splitting rule of Section~\ref{sec:recover} repeats the root word $2^{q-2}$ times
+for just $q+1$ labels. A small increase in the total growth
+lets us bound the number of copies by $2n$ instead.
+
+\begin{theorem}\label{thm:gu-garden}
+For $n\ge1$ positive rational increments, a deterministic algorithm
+constructs a schedule of period $O(nN^2)$ in polynomial bit time.
+Its cost $Z$ satisfies
+\[
+ \frac{Z}{\mathrm{OPT}}\le\frac ZH
+ \le 1+O\left(\frac{\log^3(2N)}{N}\right)
+ =1+o(N^{-1/2})\qquad(N\to\infty).
+\]
+The algorithm stores one period in a table. Reading the next cut
+takes a constant number of operations on words of $O(\log(2n))$ bits.
+\end{theorem}
+
+\begin{proof}
+To bound the depth, round up before combining rates. Put
+\[
+ v_i=\frac{\lceil nh_i/h_{\max}\rceil}{n},\qquad
+ N'=\sum_i v_i,\qquad g_i=v_i/N',\qquad m=\lfloor N'\rfloor .
+\]
+We have $0\le v_i-h_i/h_{\max}<1/n$ and $1/n\le v_i\le1$.
+Thus $N\le N'<N+1$, $1\le m\le n$, and
+$1/(nN')\le g_i\le1/m$. The $g_i$ sum to one.
+Use the construction of \eqref{eq:gu-general} for these rates.
+For a leaf $i$ at depth $h$ below root $j$,
+\[
+ 2^h g_i\le u_j\le1/m,\qquad
+ 2^h\le nN'/m\le2n .
+\]
+The root word has length $O(m^2)$, so the repeated and split
+word has length $O(nN^2)$. As $h_i\le h_{\max} v_i$,
+\[
+ \frac ZH=\max_i\frac{h_i\gamma_i}{H}
+ \le\frac{N'}N\max_i g_i\gamma_i
+ \le(1+1/N)\left(1+O\left(\frac{\log^3(2m)}m\right)\right).
+\]
+Since $m=N+O(1)$, this gives the stated bound.
+
+We compute the ceilings by exact rational comparisons. The rounded
+numerators are at most $n$ and sum to at most $n^2$. Folding the
+rates and computing the base counts require only rationals of
+polynomial bit length. Since $m\le n$, we can construct the word of
+Theorem~\ref{thm:gu-band} and expand it into a table in polynomial
+bit time. As $N\le n$, a table index needs only $O(\log(2n))$ bits.
+Each cut takes one lookup and a cyclic increment of the index.
+\end{proof}
+
+For real increments, find $h_{\max}$ by comparison and each ceiling
+$\lceil nh_i/h_{\max}\rceil$ by comparing $nh_i$ with $jh_{\max}$
+for $1\le j\le n$. All subsequent arithmetic is rational.

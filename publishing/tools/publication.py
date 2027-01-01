@@ -43,14 +43,13 @@ def read_catalogue(path):
     require(catalogue["works"], "No works in the catalogue")
     require(re.fullmatch(r"/[a-zA-Z0-9_/-]+", catalogue["baseurl"]), "Invalid project baseurl")
     require(".." not in catalogue["baseurl"].split("/"), "Unsafe project baseurl")
-    work_keys, dois = set(), set()
+    work_keys, doi_owners = set(), {}
     for work in catalogue["works"]:
         key = work["key"]
         require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key), f"Invalid work key: {key}")
         require(key not in work_keys, f"Duplicate work: {key}")
         work_keys.add(key)
         require(work["url"] == f"/{key}/", f"Unexpected work URL: {work['url']}")
-        require(work["concept_doi"].startswith("10."), f"Missing concept DOI for {key}")
         versions = set()
         for release in work["releases"]:
             version = release["version"]
@@ -59,7 +58,7 @@ def read_catalogue(path):
             require(version not in versions, f"Duplicate release: {label}")
             versions.add(version)
             require(release["work"] == key, f"Wrong work identity: {label}")
-            for field in ("title", "date", "status", "summary", "abstract", "doi", "zenodo_url", "material_note"):
+            for field in ("title", "date", "status", "summary", "abstract", "doi", "material_note"):
                 require(isinstance(release[field], str) and release[field].strip(), f"Missing {field}: {label}")
             datetime.date.fromisoformat(release["date"])
             subjects = release["subjects"]
@@ -74,12 +73,26 @@ def read_catalogue(path):
                     author["orcid"] is None or author["orcid"].startswith("https://orcid.org/"),
                     f"Invalid author ORCID: {label}",
                 )
-            require(re.fullmatch(r"10\.5281/zenodo\.[0-9]+", release["doi"]), f"Invalid Zenodo DOI: {label}")
-            require(release["doi"] not in dois, f"DOI reused by different releases: {label}")
-            dois.add(release["doi"])
-            require(release["doi"] != work["concept_doi"], f"Concept DOI used as version DOI: {label}")
-            record_id = release["doi"].split("zenodo.", 1)[1]
-            require(release["zenodo_url"] == f"https://zenodo.org/records/{record_id}", f"DOI/record mismatch: {label}")
+            doi = release["doi"]
+            if "arxiv_url" in release:
+                match = re.fullmatch(r"10\.48550/arXiv\.(\d{4}\.\d{4,5})", doi)
+                require(match, f"Invalid arXiv DOI: {label}")
+                expected_url = f"https://arxiv.org/abs/{match[1]}{version}"
+                require(release["arxiv_url"] == expected_url, f"Wrong arXiv version: {label}")
+                if release["zenodo_url"] is not None:
+                    require(re.fullmatch(r"https://zenodo.org/records/[0-9]+", release["zenodo_url"]),
+                            f"Invalid Zenodo record: {label}")
+                require(release["github_package_url"] or release["zenodo_url"], f"No package host: {label}")
+            else:
+                require(isinstance(work["concept_doi"], str) and work["concept_doi"].startswith("10."),
+                        f"Missing concept DOI for {key}")
+                require(re.fullmatch(r"10\.5281/zenodo\.[0-9]+", doi), f"Invalid Zenodo DOI: {label}")
+                require(doi not in doi_owners, f"Duplicate Zenodo DOI: {label}")
+                require(doi != work["concept_doi"], f"Concept DOI used as version DOI: {label}")
+                record_id = doi.split("zenodo.", 1)[1]
+                require(release["zenodo_url"] == f"https://zenodo.org/records/{record_id}", f"DOI/record mismatch: {label}")
+            # One arXiv DOI covers successive versions of the same preprint.
+            require(doi_owners.setdefault(doi, key) == key, f"DOI reused by different works: {label}")
             artifact_suffixes = {
                 "pdf": (f"-{version}.pdf",),
                 "package": (f"-{version}.zip", f"-{version}.tar.gz", f"-{version}-source.tar.gz"),

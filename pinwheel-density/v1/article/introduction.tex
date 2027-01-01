@@ -1,0 +1,320 @@
+\begin{abstract}
+A pinwheel schedule assigns one task to each day. A task of integer
+period $p$ must occur in every block of $p$ days. The density is
+the sum of the reciprocal periods. For every fixed $C>0$ and all
+sufficiently large integers $m$, some instances with minimum period
+$m$ and density below $1-C/m$ admit no schedule.
+
+Let $P_m$ be the infimum of the densities of infeasible instances
+with integer periods at least $m$. For lists of integer periods
+$p_i\in[m,2m]$ of density at most one, let $J(m)$ be the least
+integer $j\ge0$ such that replacing each $p_i$ by $p_i+j$ guarantees
+a schedule. We prove
+\[
+ \frac{\log m}{(\log\log\log m)^2}\ll
+ J(m)\asymp m(1-P_m)\ll(\log m)^3 .
+\]
+The comparison also holds for the real-period density threshold. For the lower bound
+we count visits in overlapping windows. For the upper bound we
+vary the phases of periodic visits.
+
+In discrete Bamboo Garden Trimming we cut one bamboo per day to
+minimize the greatest height reached before cutting. For positive
+rational growth rates summing to one, each at most $1/m$, the
+supremum of the optimal height is $1+\Theta(J(m)/m)$. For rational
+inputs we give a deterministic polynomial-time algorithm with
+approximation ratio \mbox{$1+O(x\log^3(2/x))=1+o(\sqrt x)$} as the
+largest share $x$ of total growth tends to zero.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A pinwheel schedule visits one label each day. We call the period $p_i$
+of label $i$ its deadline. Every block of $p_i$ days must contain a
+visit to $i$. For a nonempty list of $n$ positive integer deadlines, the density
+$\rho=\sum_{i=1}^n 1/p_i$ cannot exceed one in a feasible schedule,
+since label $i$ needs at least $\lfloor d/p_i\rfloor$ visits in $d$ days.
+A rotation of $m$ labels with deadline $m$ attains equality.
+
+In Kawamura's example,
+one label keeps deadline $m$ and the other $m-1$ labels get
+deadline $m+1$, where $m\ge2$. The new density is
+\[
+ c(m)=\frac1m+\frac{m-1}{m+1}=1-\frac{m-1}{m(m+1)}.
+\]
+There is still no room for even one visit to an extra label in the
+interior of a schedule. Such a visit would lie between two successive
+visits to the first label, at distance at most $m$ from each other.
+A window of $m+1$ days containing both would have to contain the
+extra visit and all $m-1$ other labels as well.
+
+As the deadline of the extra label grows, the density of this
+infeasible list approaches $c(m)$ from above.
+Kawamura conjectured that $c(m)$ suffices at minimum deadline $m$
+\cite[Conjecture~1]{kawamura25}, \cite[Conjecture~8]{kawamura}. Arisan proved the formula at
+four and five and refuted it at every $m\ge6$
+\cite[Theorems~1.2--1.4]{arisan}. In his examples the density falls
+short of one by an amount of order $1/m$. Whether the same holds
+for the threshold remained open \cite[Section~4]{arisan}.
+
+We show that the deficit at the threshold, measured in units of $1/m$, tends
+to infinity. Its order is determined by the number of days we must
+add to every deadline to guarantee a schedule for all lists of
+density at most one with deadlines in $[m,2m]$.
+
+\subsection{Four measures of the loss}\label{sec:quantities}
+
+All lists are finite and nonempty, with a distinct label for each
+entry. We index pinwheel schedules by $\Z$. A schedule starting on day one
+also suffices. Translate days tending to infinity to the origin and
+take a subsequence eventually constant on each finite interval.
+Every required window survives in the limit.
+
+\stephead{Density.}
+For each positive integer $m$ let $P_m$ be the infimum of $\rho$
+over infeasible integer lists with all $p_i\ge m$. It is also the
+supremum of all $b$ for which every integer list with all $p_i\ge m$
+and $\rho\le b$ is feasible. We need no assumption on feasibility
+at the infimum.
+
+For positive real rates $r_i\le1/m$, require at least
+$\lfloor d r_i\rfloor$ visits to $i$ in every interval of $d$
+consecutive days, for every positive integer $d$. This is equivalent
+to requiring $k$ visits in every $\lceil k/r_i\rceil$ consecutive
+days for every positive integer $k$ \cite{fmo}. Let $\rho_m$ be the
+infimum of $\sum_i r_i$ over infeasible lists of these rates.
+For $r_i=1/p_i$ with $p_i$ integral, the quota for $d=p_i$ is
+the deadline condition, and disjoint blocks of $p_i$ days give
+all other quotas. Thus $\rho_m\le P_m$.
+
+\stephead{Extra days.}
+Let $J(m)$ be the least integer $j\ge0$ such that the deadlines
+$p_i+j$ admit a cyclic schedule for every integer list in $[m,2m]$
+of density at most one. There are at most $2m$ labels, so rotation
+gives $J(m)\le m$.
+
+\stephead{Trimming.}
+In discrete Bamboo Garden Trimming, the bamboos start at height
+zero. Each day they grow by $h_1,\ldots,h_n>0$, we measure the
+greatest height, and then we cut one bamboo to zero. The cost
+is the supremum of the measured heights. Write $\mathrm{OPT}$
+for the infimum over schedules, $H=\sum_i h_i$ for total daily
+growth and $h_{\max}=\max_i h_i$. We have $\mathrm{OPT}\ge H$,
+as shown in Section~\ref{sec:recover}. For $0<x\le1$ let
+$G(x)$ be the supremum of $\mathrm{OPT}$ over positive rational
+increments with $H=1$ and $h_{\max}\le x$.
+
+\begin{theorem}\label{thm:main}
+There are constants $c,C>0$ such that for all large integers $m$,
+\[
+ c\,\frac{\log m}{(\log\log\log m)^2}\le J(m)\le C(\log m)^3 .
+\]
+For each such $m$ we have
+\[
+ \frac{J(m)}{2}-1\le A\le J(m)+3
+ \quad\text{for each }\;
+ A\in\bigl\{m(1-P_m),\ m(1-\rho_m),\ m(G(1/m)-1)\bigr\}.
+\]
+\end{theorem}
+
+Both density deficits are $m^{-1+o(1)}$ and eventually exceed
+every fixed multiple of $1/m$. Even in $[m,m+\lfloor\sqrt m\rfloor]$,
+some lists of density below one require at least
+$c'\log m/(\log\log\log m)^2$ extra days for an absolute $c'>0$
+(Theorem~\ref{thm:garden-low}).
+
+For $x=h_{\max}/H$, Theorem~\ref{thm:gu-garden} gives a schedule of
+period $O(n/x^2)$ and cost $Z$ with
+\[
+ Z/\mathrm{OPT}\le Z/H\le 1+O\bigl(x\log^3(2/x)\bigr).
+\]
+For rational inputs the construction is deterministic and takes
+polynomial bit time. A table of one period gives constant time per
+cut on a word RAM. For real inputs only the initial comparisons
+need the original values.
+
+\subsection{Earlier bounds}\label{sec:previous}
+
+For integer periods Kawamura \cite[Theorem~1]{kawamura} proved
+that $5/6$ suffices. The opening example at $m=2$ shows sharpness.
+For real periods, Fujiwara, Gutowski, Ouchi
+and Wolff \cite[Theorems~3--5]{fgow} proved the sharp bounds
+$5/6$ in general, $17/20$ for periods at least four and $13/15$
+for periods at least five.
+
+For large $m$, the density bound of Kawamura, Kobayashi and Kusano \cite{kkk},
+as stated for real periods in \cite[Theorem~5]{fmo} and for integer
+periods in \cite[Lemma~A.3]{km}, gives
+\[
+ 1-P_m\le 1-\rho_m
+ \le \frac{1+\log 2}{1+\sqrt m}+\frac{3}{2m}.
+\]
+Thus $J(m)=O(\sqrt m)$. Adding $u$ days to each deadline in $[m,2m]$
+multiplies the density by at most $2m/(2m+u)$, so
+$u=\lceil 6\sqrt m\rceil$ suffices for large $m$. Arisan's second
+family gives $1-P_m\ge 7/(6m)-O(1/m^2)$ \cite[Section~4]{arisan}.
+Mishra, Rho and Kleinberg \cite[Section~1.2]{mrk} attribute the
+asymptotic conjecture to \cite{kkk}. In Arisan's formulation
+\cite{arisan}, $G(m)$ is our $P_m$.
+
+G\k{a}sieniec et al.\ \cite[Sections~3--4]{bgt} used pinwheel schedules
+for trimming and derived $P_m\ge1-3/\sqrt m$ from their trimming
+algorithm. They asked whether its approximation ratio of $1+3\sqrt x$
+can be improved to $1+O(x)$ or at least $1+o(\sqrt x)$
+\cite[Theorem~1 and Section~7]{bgt}. Theorem~\ref{thm:gu-garden}
+achieves the latter with constant time per cut on a word RAM.
+Our polynomial bound on preprocessing time has high degree.
+Kleinberg and Mishra's scheme \cite[Section~3]{km} allows a fixed
+relative error in pinwheel deadlines. Its time bound grows as a tower
+in the reciprocal error and gives no polynomial bound in $n$ for our
+vanishing tolerance.
+
+Kempe, Schulman and Tamuz \cite[Algorithm~3]{kst} give each label an
+independent random phase, space its visits evenly on a circle and match
+the visits to time slots. For prescribed limiting frequencies, Frisch,
+Hann-Caruthers and Vahidi Ferdowsi \cite[Theorem~1.3]{fhv} show that
+each label's ratio of longest to shortest gap can tend to one as the
+largest frequency tends to zero. Here the frequencies can vary and we
+control the longest gaps directly.
+
+All logarithms without an indicated base are natural. We use
+$\lesssim$ and $\ll$ for inequalities up to a constant factor,
+and $\asymp$ for two such inequalities in opposite directions.
+
+\section{From extra days to density and height}\label{sec:consequences}
+
+Write $j=J(m)$. Give the extra label in the opening example
+deadline $2m$. For $m\ge3$ this infeasible list has density
+$c(m)+1/(2m)\le1$. Adding one day to each deadline allows a rotation through all
+$m+1$ labels. Hence $j\ge1$. Section~\ref{sec:previous} gives $j=O(\sqrt m)$.
+
+\subsection{Recovering the extra days}\label{sec:recover}
+
+In any cyclic schedule on at least two labels, erase all days
+assigned to one label with the shortest deadline. After a visit to any
+other label of deadline $p$, the next $p$ days of the original
+schedule contain both a return to that label and a day we erase.
+The return is among the first $p-1$ surviving days.
+
+Suppose $1/(2m)\le u_i\le1/m$ and $\sum_i u_i\le1-(j+1)/m$.
+Give the labels deadlines $p_i=\lceil 1/u_i\rceil$ and add $j+1$
+auxiliary labels of deadline $m$. All deadlines lie in $[m,2m]$
+and the density is at most $\sum_i u_i+(j+1)/m\le1$.
+By definition of $j$, adding $j$ days to every deadline gives
+a cyclic schedule. Erase the auxiliary labels one at a time,
+reducing every surviving deadline by one after each erasure.
+The remaining auxiliary labels still have the shortest deadline.
+The largest distance $\gamma_i$ between successive visits to $i$,
+including the gap
+across the end of the word, now satisfies
+\[
+ \gamma_i\le(p_i+j)-(j+1)=p_i-1<1/u_i .
+\]
+The first $j$ erasures recover the extra days. The last accounts
+for rounding up the deadlines.
+
+\stephead{Smaller rates.}
+For large $m$ let $q=1-(j+2)/m>0$. Take rates $0<r_i\le1/m$
+of total $D_0\le q$. Fold as in \cite[Lemmas~4--5]{kawamura}.
+While at least two rates lie below $1/(2m)$, replace the two smallest
+$a\le b$ by a parent of rate $2b$. The total rises by $b-a$ and
+the minimum by at least $b-a$. Raise any last rate below $1/(2m)$
+to $1/(2m)$. Again the total minus the minimum does not increase.
+The resulting roots have rates $u_i\in[1/(2m),1/m]$ and total
+$U\le D_0+1/m\le1-(j+1)/m$. They therefore admit a cycle with
+$u_i\gamma_i\le1$.
+
+Alternate the children at successive visits to their parent.
+Each child gap spans two parent gaps and the child rate is at most half the parent rate, so
+the largest weighted gap cannot increase. For maximum leaf depth
+$h_*$, repeat the root word $2^{h_*}$ times before splitting.
+Each node at depth $h$ receives $2^{h_*-h}$ times its root's
+original count. This is even at every internal node, so all
+alternations close. Restoring any raised rate only helps.
+Thus $r_i\gamma_i\le1$ for every original label.
+
+\stephead{Density and height.}
+Every block of $p_i=\lfloor1/r_i\rfloor$ days contains a visit to
+$i$. Counting disjoint blocks gives at least
+$\lfloor d/p_i\rfloor\ge\lfloor d r_i\rfloor$ visits in any $d$
+consecutive days. Hence $\rho_m\ge q$.
+
+In a cyclic trimming schedule bamboo $i$ reaches its greatest
+height $h_i\gamma_i$ at the end of a longest gap \cite[proof of Lemma~1]{bgt}.
+Its first wait is no longer than this gap. For a garden in the
+definition of $G(1/m)$ put $r_i=q h_i$. Then $q h_i\gamma_i\le1$,
+so $G(1/m)\le1/q$. Any schedule of finite cost $Z$ makes at least
+$th_i/Z-1$ cuts of $i$ in $t$ days, since the unfinished growth
+interval also contributes at most $Z$. Summing and letting
+$t$ tend to infinity gives $\mathrm{OPT}\ge H$.
+
+\subsection{A list that needs all the extra days}\label{sec:necessary}
+
+By minimality of $j$, some integer list in $[m,2m]$ of density at
+most one admits no cycle after adding $j-1$ days. It admits no
+schedule at all with those deadlines. Once every label has appeared,
+the vector of times since the last visits takes finitely many values.
+Between two equal states every label recurs and we can repeat the intervening word
+\cite[Theorem~2.1]{holte}. The extended deadlines are at least
+$m$ and their density satisfies
+\[
+ \sum_i\frac{1}{p_i+j-1}\le\frac{2m}{2m+j-1}\sum_i\frac{1}{p_i}
+ \le\frac{2m}{2m+j-1}.
+\]
+Thus $m(1-P_m)\ge m(j-1)/(2m+j-1)$. For the corresponding
+height bound, count the growth on the day after a missed interval.
+
+\begin{lemma}\label{lem:height}
+Let an integer list of density at most one have minimum $a$ and
+maximum $M>a$. Suppose it is infeasible even after adding an
+integer $u\ge0$ to every deadline. There are positive rational
+increments of sum one, minimum $1/M$ and maximum $1/a$ for which
+\[
+ \mathrm{OPT}\ge 1+\frac{u+1}{M}.
+\]
+\end{lemma}
+
+\begin{proof}
+The list has $n>a$ labels, since otherwise rotation would work.
+Start with $h_i=1/p_i$ and keep one entry $1/M$ fixed. The remaining
+entries could sum to $(n-1)/a\ge1$ if all were raised to $1/a$.
+Raise them one at a time up to this cap, stopping when the total
+reaches one. The entries stay rational and both extremes are preserved.
+
+In any cutting schedule some bamboo $i$ goes uncut for $p_i+u$
+consecutive days. Otherwise the cuts would serve all the extended
+deadlines. On the following day it grows once more before the cut,
+so its height is at least
+\[
+ (p_i+u+1)h_i\ge 1+\frac{u+1}{p_i}\ge 1+\frac{u+1}{M}.
+\]
+This holds even if the missed interval starts on day one.
+\end{proof}
+
+The original deadlines cannot all be equal, since then rotation
+would work. Lemma~\ref{lem:height} with $u=j-1$, $a\ge m$ and
+$M\le2m$ gives $m(G(1/m)-1)\ge j/2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combining the two directions gives
+\[
+ \frac{m(j-1)}{2m+j-1}\le m(1-P_m)\le m(1-\rho_m)\le j+2,
+ \qquad
+ \frac j2\le m(G(1/m)-1)\le\frac{j+2}{q}.
+\]
+For $j\ge2$ the leftmost term is at least $j/6$ since $j\le m$.
+For $j=1$ use $m(1-P_m)\ge m(1-c(m))=(m-1)/(m+1)$ from
+Section~\ref{sec:intro}. As $q\to1$, all four quantities have the same order.
+
+It remains to bound $j$. Theorem~\ref{thm:garden-low} with $W=m$
+gives $j\gg\log m/(\log\log\log m)^2$. Theorem~\ref{thm:gu-band}
+with $u_i=1/p_i$ gives $j=O(\log^3 m)$.
+Since $j^2/m=o(1)$, the leftmost bound is $(j-1)/2-o(1)$
+and the rightmost bound is $j+2+o(1)$. This proves the theorem.
+\end{proof}
+
+As a window moves, a gain of one visit to a label costs a visit to
+another. In Section~\ref{sec:garden-low} we force fluctuations that
+the other labels cannot offset. In Section~\ref{sec:gu-band} we place
+visits on a circle and adjust their phases in pairs to cancel the
+low Fourier modes of the counting error.

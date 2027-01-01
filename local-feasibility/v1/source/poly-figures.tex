@@ -1,0 +1,503 @@
+% A fixed display keeps each caption with its evidence and the proof beside it.
+% Hyperlinks land at the top of the display.
+\newenvironment{displayblock}[1]{%
+  \par\addvspace{6pt plus 1pt minus 1pt}\noindent
+  \begin{minipage}{\linewidth}%
+  \normalfont\centering\captionsetup{type=#1,position=bottom}%
+}{%
+  \end{minipage}\par\addvspace{7pt plus 1pt minus 1pt}%
+  \ignorespacesafterend}
+\captionsetup{font=small,labelfont=bf,labelsep=period,format=hang,skip=4pt}
+\newcommand{\figref}[1]{\hyperref[fig:#1]{Figure~\ref*{fig:#1}}}
+\newcommand{\tabref}[1]{\hyperref[tab:#1]{Table~\ref*{tab:#1}}}
+
+% Figures use ordinary LaTeX picture coordinates in big points.
+\definecolor{ink}{rgb}{.10,.20,.27}
+\definecolor{jade}{rgb}{.00,.38,.38}
+\definecolor{rust}{rgb}{.65,.21,.10}
+\newcommand{\artline}[1]{\put(0,0){\pdfliteral{q 0.1 0.2 0.27 RG 1.15 w 1 J 1 j #1 Q}}}
+\newcommand{\artlabel}[3]{\put(#1,#2){\makebox(0,0){#3}}}
+\newcommand{\artnode}[2]{\put(#1,#2){\color{ink}\circle*{4.6}}}
+\newcommand{\pathdiagram}{\begingroup\small\setlength{\unitlength}{1bp}%
+\begin{picture}(450,79)
+\artline{ 14 23 m 222 23 l S}
+\artline{.65 .21 .10 RG [3 3] 0 d 66 23 m 78 65 158 65 170 23 c S}
+\artnode{14}{23}
+\artlabel{14}{12}{\color{ink}$p$}
+\artnode{66}{23}
+\artlabel{66}{12}{\color{ink}$q$}
+\artnode{118}{23}
+\artlabel{118}{12}{\color{ink}$r$}
+\artnode{170}{23}
+\artlabel{170}{12}{\color{ink}$s$}
+\artnode{222}{23}
+\artlabel{222}{12}{\color{ink}$t$}
+\artlabel{40}{33}{\color{jade}$A\,{:}\,2$}
+\artlabel{92}{33}{\color{jade}$B\,{:}\,4$}
+\artlabel{144}{33}{\color{jade}$D\,{:}\,4$}
+\artlabel{196}{33}{\color{jade}$E\,{:}\,2$}
+\artlabel{118}{66}{\color{rust}$Z\,{:}\,M$}
+\pathcalendar
+\end{picture}\endgroup}
+\newcommand{\firstdiagram}{\begingroup\small\setlength{\unitlength}{1bp}%
+\begin{picture}(450,90)
+\artline{ 14 29 m 222 29 l S}
+\artline{.65 .21 .10 RG [3 3] 0 d 66 29 m 78 71 158 71 170 29 c S}
+\artnode{14}{29}
+\artlabel{14}{18}{\color{ink}$p$}
+\artnode{66}{29}
+\artlabel{66}{18}{\color{ink}$q$}
+\artnode{118}{29}
+\artlabel{118}{18}{\color{ink}$r$}
+\artnode{170}{29}
+\artlabel{170}{18}{\color{ink}$s$}
+\artnode{222}{29}
+\artlabel{222}{18}{\color{ink}$t$}
+\artlabel{40}{39}{\color{jade}$A\,{:}\,2$}
+\artlabel{92}{39}{\color{jade}$B\,{:}\,4$}
+\artlabel{141}{39}{\color{jade}$D\,{:}\,4\to\mathbf{5}$}
+\artlabel{196}{39}{\color{jade}$E\,{:}\,2$}
+\artlabel{118}{72}{\color{rust}$Z\,{:}\,M$}
+\artline{.78 .83 .85 RG .45 w 276 73 m 443 73 l 292 2 m 292 89 l S}
+\artlabel{307}{81}{\color{ink}$-2$}
+\artlabel{337}{81}{\color{ink}$-1$}
+\artlabel{367}{81}{\color{ink}$0$}
+\artlabel{397}{81}{\color{ink}$1$}
+\artlabel{427}{81}{\color{ink}$2$}
+\artlabel{280}{66}{\color{rust}$Z$}
+\artlabel{367}{66}{\color{rust}$\blacksquare$}
+\artlabel{280}{52}{\color{ink}$A$}
+\artlabel{337}{52}{\color{jade}$\bullet$}
+\artlabel{367}{52}{\color{ink}$\times$}
+\artlabel{397}{52}{\color{jade}$\bullet$}
+\artlabel{280}{38}{\color{ink}$E$}
+\artlabel{337}{38}{\color{jade}$\bullet$}
+\artlabel{367}{38}{\color{ink}$\times$}
+\artlabel{397}{38}{\color{jade}$\bullet$}
+\artlabel{280}{24}{\color{ink}$B$}
+\artlabel{307}{24}{\color{jade}$\bullet$}
+\artlabel{337}{24}{\color{ink}$\times$}
+\artlabel{367}{24}{\color{ink}$\times$}
+\artlabel{397}{24}{\color{ink}$\times$}
+\artlabel{427}{24}{\color{jade}$\bullet$}
+\artlabel{280}{10}{\color{ink}$D$}
+\artlabel{307}{10}{\color{ink}$\times$}
+\artlabel{337}{10}{\color{ink}$\times$}
+\artlabel{367}{10}{\color{ink}$\times$}
+\artlabel{397}{10}{\color{ink}$\times$}
+\artlabel{427}{10}{\color{ink}$\times$}
+\end{picture}\endgroup}
+\newcommand{\seconddiagram}{\begingroup\small\setlength{\unitlength}{1bp}%
+\begin{picture}(450,90)
+\artline{.65 .21 .10 RG [3 3] 0 d 125 69 m 125 20 l S}
+\artline{ 125 69 m 43 69 l 43 20 l 125 20 l 210 20 l S}
+\artnode{125}{69}
+\artlabel{134}{74}{\color{ink}$p$}
+\artnode{43}{69}
+\artlabel{34}{74}{\color{ink}$q$}
+\artnode{43}{20}
+\artlabel{34}{15}{\color{ink}$r$}
+\artnode{125}{20}
+\artlabel{125}{10}{\color{ink}$s$}
+\artnode{210}{20}
+\artlabel{210}{10}{\color{ink}$t$}
+\artlabel{84}{80}{\color{jade}$X\,{:}\,3$}
+\artlabel{23}{44}{\color{jade}$A\,{:}\,2$}
+\artlabel{84}{9}{\color{jade}$Y\,{:}\,4$}
+\artlabel{168}{31}{\color{jade}$B\,{:}\,2$}
+\artlabel{148}{47}{\color{rust}$Z\,{:}\,M$}
+\artline{.78 .83 .85 RG .45 w 276 73 m 443 73 l 292 2 m 292 89 l S}
+\artlabel{307}{81}{\color{ink}$-2$}
+\artlabel{337}{81}{\color{ink}$-1$}
+\artlabel{367}{81}{\color{ink}$0$}
+\artlabel{397}{81}{\color{ink}$1$}
+\artlabel{427}{81}{\color{ink}$2$}
+\artlabel{280}{66}{\color{rust}$Z$}
+\artlabel{367}{66}{\color{rust}$\blacksquare$}
+\artlabel{280}{52}{\color{ink}$B$}
+\artlabel{337}{52}{\color{jade}$\bullet$}
+\artlabel{367}{52}{\color{ink}$\times$}
+\artlabel{397}{52}{\color{jade}$\bullet$}
+\artlabel{280}{38}{\color{ink}$Y$}
+\artlabel{307}{38}{\color{jade}$\bullet$}
+\artlabel{337}{38}{\color{ink}$\times$}
+\artlabel{367}{38}{\color{ink}$\times$}
+\artlabel{397}{38}{\color{ink}$\times$}
+\artlabel{427}{38}{\color{jade}$\bullet$}
+\artlabel{280}{24}{\color{ink}$A$}
+\artlabel{307}{24}{\color{ink}$\times$}
+\artlabel{337}{24}{\color{jade}$\bullet$}
+\artlabel{397}{24}{\color{jade}$\bullet$}
+\artlabel{427}{24}{\color{ink}$\times$}
+\artlabel{280}{10}{\color{ink}$X$}
+\artlabel{337}{10}{\color{ink}$\times$}
+\artlabel{367}{10}{\color{ink}$\times$}
+\artlabel{397}{10}{\color{ink}$\times$}
+\end{picture}\endgroup}
+\newcommand{\familydiagram}{\begingroup\small\setlength{\unitlength}{1bp}%
+\begin{picture}(450,91)
+\artlabel{57}{6}{\color{ink}$\mathrm{I}$}
+\artline{ 15 41 m 99 41 l S}
+\artnode{57}{74}
+\artlabel{57}{84}{\color{ink}$Z$}
+\artline{ 57 74 m 15 41 l S}
+\artline{.23 .33 .38 RG 1.35 w [0.2 3.1] 0 d 57 74 m 71 41 l S}
+\artline{ 57 74 m 99 41 l S}
+\artnode{15}{41}
+\artlabel{15}{31}{\color{ink}$1$}
+\artnode{43}{41}
+\artlabel{43}{31}{\color{ink}$2$}
+\artnode{71}{41}
+\artlabel{71}{31}{\color{ink}$3$}
+\artnode{99}{41}
+\artlabel{99}{31}{\color{ink}$4$}
+\artlabel{169}{6}{\color{ink}$\mathrm{II}$}
+\artline{ 127 41 m 211 41 l S}
+\artnode{169}{74}
+\artlabel{169}{84}{\color{ink}$Z$}
+\artline{ 169 74 m 127 41 l S}
+\artline{ 169 74 m 155 41 l S}
+\artline{ 169 74 m 183 41 l S}
+\artline{ 169 74 m 211 41 l S}
+\artnode{127}{41}
+\artlabel{127}{31}{\color{ink}$1$}
+\artnode{155}{41}
+\artlabel{155}{31}{\color{ink}$2$}
+\artnode{183}{41}
+\artlabel{183}{31}{\color{ink}$3$}
+\artnode{211}{41}
+\artlabel{211}{31}{\color{ink}$4$}
+\artlabel{281}{6}{\color{ink}$\mathrm{III}$}
+\artline{ 239 41 m 323 41 l S}
+\artnode{281}{74}
+\artlabel{281}{84}{\color{ink}$Z$}
+\artline{ 281 74 m 239 41 l S}
+\artline{ 281 74 m 267 41 l S}
+\artline{ 281 74 m 295 41 l S}
+\artline{ 281 74 m 323 41 l S}
+\artnode{239}{41}
+\artlabel{239}{31}{\color{ink}$1$}
+\artnode{267}{41}
+\artlabel{267}{31}{\color{ink}$2$}
+\artnode{295}{41}
+\artlabel{295}{31}{\color{ink}$3$}
+\artnode{323}{41}
+\artlabel{323}{31}{\color{ink}$4$}
+\artlabel{393}{6}{\color{ink}$\mathrm{IV}$}
+\artline{ 351 41 m 435 41 l S}
+\artline{ 379 41 m 384 12 426 12 435 41 c S}
+\artnode{393}{74}
+\artlabel{393}{84}{\color{ink}$Z$}
+\artline{ 393 74 m 351 41 l S}
+\artline{ 393 74 m 379 41 l S}
+\artline{ 393 74 m 407 41 l S}
+\artline{ 393 74 m 435 41 l S}
+\artnode{351}{41}
+\artlabel{351}{31}{\color{ink}$1$}
+\artnode{379}{41}
+\artlabel{373}{31}{\color{ink}$2$}
+\artnode{407}{41}
+\artlabel{407}{31}{\color{ink}$3$}
+\artnode{435}{41}
+\artlabel{441}{31}{\color{ink}$4$}
+\end{picture}\endgroup}
+% A copper mark fixes day zero. Muted shading spans the days used together.
+% The calendars below are input to the example checker as well as the figures.
+\makeatletter
+\newcount\dayoffset
+\newcommand{\shortrow}[4]{%
+  \artlabel{10}{#2}{$G_{#1}$}%
+  \dayoffset=-#3\relax
+  \def\showday##1{\@tfor\dayedge:=##1\do{\if X\dayedge\textcolor{rust}{\mathbf{X}}\else\dayedge\fi}}%
+  \@for\daypair:=#4\do{%
+    \artlabel{\the\numexpr236+22*\dayoffset\relax}{#2}{%
+      $\expandafter\showday\expandafter{\daypair}$}%
+    \advance\dayoffset by 1\relax}}
+\newcommand{\shortblocks}{\begingroup\small\color{ink}\setlength{\unitlength}{1bp}%
+\begin{picture}(450,62)
+\artline{.72 .79 .81 RG .4 w 23 38 m 131 38 l 23 23 m 153 23 l S}
+\artline{.936 .964 .968 rg 137 31 198 14 re f 159 16 154 14 re f 27 1 418 14 re f}
+\artline{.99 .938 .902 rg 225 1 22 44 re f .65 .21 .10 RG .7 w 225 1 22 44 re S}
+\@for\tick:=-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9\do{%
+  \artlabel{\the\numexpr236+22*\tick\relax}{54}{\footnotesize$\tick$}}
+\shortrow{1}{38}{4}{A,BC,BD,A,X,BC,A,-,BE}
+\shortrow{2}{23}{3}{AB,CD,AB,BX,AC,AB,D}
+\shortrow{3}{8}{9}{CD,AE,BF,AC,BD,AC,AE,BD,AC,BX,AC,BD,AE,AC,BD,AC,BF,AC,DE}
+\end{picture}\endgroup}
+% A symmetric block is specified once, from the middle to the right endpoint.
+\def\rowA{24}\def\rowB{16}\def\rowC{8}\def\rowD{0}%
+\def\rowE{-8}\def\rowF{-16}\def\rowG{-24}%
+\newcommand{\visitdot}[4]{%
+  \begingroup
+  \def\visitmark{\color{jade}\circle*{3.1}}%
+  \ifnum\dayoffset=0\relax\if#1#4%
+    \def\visitmark{\color{rust}\makebox(0,0){\rule{4.3bp}{4.3bp}}}%
+  \fi\fi
+  \put(#2,\the\numexpr#3+\csname row#1\endcsname\relax){\visitmark}%
+  \endgroup}
+\def\showpair#1#2#3#4#5{%
+  \visitdot{#1}{#3}{#4}{#5}\visitdot{#2}{#3}{#4}{#5}}
+\newcommand{\symrow}[4]{%
+  \artlabel{6}{#2}{$#1$}%
+  \@tfor\lettername:=ABCDEFG\do{%
+    \artlabel{23}{\the\numexpr#2+\csname row\lettername\endcsname\relax}{\footnotesize$\lettername$}}%
+  \dayoffset=0\relax
+  \@for\daypair:=#4\do{%
+    \expandafter\showpair\daypair{\the\numexpr239+9*\dayoffset\relax}{#2}{#3}%
+    \ifnum\dayoffset>0
+      \expandafter\showpair\daypair{\the\numexpr239-9*\dayoffset\relax}{#2}{#3}%
+    \fi
+    \advance\dayoffset by 1\relax}}
+\newcommand{\reflectedblocks}{\begingroup\small\color{ink}\setlength{\unitlength}{1bp}%
+\begin{picture}(450,136)
+\artline{.96 .976 .978 rg 36.5 64 405 56 re f 45.5 2 387 56 re f}
+\artline{.886 .934 .93 rg 198.5 64 81 56 re f 198.5 2 81 56 re f}
+\artline{.99 .92 .88 rg 234.5 64 9 56 re f 234.5 2 9 56 re f}
+\artline{.74 .82 .83 RG .4 w 198.5 64 81 56 re S 198.5 2 81 56 re S}
+\artline{.65 .21 .10 RG .65 w 234.5 64 9 56 re S 234.5 2 9 56 re S}
+\@for\tick:=-22,-16,-12,-8,-4,0,4,8,12,16,22\do{%
+  \artlabel{\the\numexpr239+9*\tick\relax}{129}{\footnotesize$\tick$}}
+\symrow{\alpha}{92}{E}{DE,AG,CF,AG,BC,AD,AG,AC,CF,AG,DE,AG,BC,AG,CF,AD,AG,CF,AD,AG,BE,AC,AG}
+\symrow{\beta}{30}{B}{BC,AD,CF,AG,DE,AC,CF,AD,BC,AG,CF,AD,DE,AC,CF,AG,AD,CF,AD,BE,AC,AG}
+\end{picture}\endgroup}
+\makeatother
+\newcommand{\pairdiagram}{\begingroup\small\setlength{\unitlength}{1bp}%
+\begin{picture}(450,112)
+\artline{.65 .21 .10 RG [3 3] 0 d 48 92 m 119 20 l 155 56 m 48 20 l S}
+\artline{ 12 56 m 48 92 l 119 92 l 155 56 l 119 20 l 48 20 l 12 56 l S}
+\artnode{12}{56}
+\artlabel{4}{56}{\color{ink}$p$}
+\artnode{48}{92}
+\artlabel{41}{100}{\color{ink}$a$}
+\artnode{119}{92}
+\artlabel{126}{100}{\color{ink}$A$}
+\artnode{155}{56}
+\artlabel{164}{56}{\color{ink}$q$}
+\artnode{119}{20}
+\artlabel{124}{10}{\color{ink}$B$}
+\artnode{48}{20}
+\artlabel{43}{10}{\color{ink}$b$}
+\artlabel{20}{82}{\color{jade}$4$}
+\artlabel{20}{31}{\color{jade}$4$}
+\artlabel{147}{82}{\color{jade}$4$}
+\artlabel{147}{31}{\color{jade}$4$}
+\artlabel{83}{102}{\color{jade}$2$}
+\artlabel{83}{10}{\color{jade}$2$}
+\artlabel{60}{65}{\color{rust}$X$}
+\artlabel{118}{34}{\color{rust}$Y$}
+\artlabel{320}{56}{\begin{tabular}{@{}ccc@{}}\toprule
+Day & Omit $X$ & Omit $Y$\\\midrule
+1 & $pb,Bq,aA$ & $pa,Bq$\\
+2 & $pa,Aq,bB$ & $aA,bB$\\
+3 & $aA,Y$ & $pb,Aq,X$\\
+4 & $pa,Aq,bB$ & $aA,bB$\\\bottomrule
+\end{tabular}}
+\end{picture}\endgroup}
+\newcommand{\cyclediagram}{\begingroup\small\setlength{\unitlength}{1bp}%
+\begin{picture}(450,123)
+\artline{.65 .21 .10 RG [3 3] 0 d 132 42 m 190 42 l S}
+\artline{ 15 61 m 42 98 l 103 98 l 132 76 l 132 42 l 90 17 l 37 17 l 15 61 l S}
+\artnode{15}{61}
+\artlabel{6}{61}{\color{ink}$0$}
+\artnode{42}{98}
+\artlabel{37}{107}{\color{ink}$1$}
+\artnode{103}{98}
+\artlabel{109}{107}{\color{ink}$2$}
+\artnode{132}{76}
+\artlabel{142}{81}{\color{ink}$3$}
+\artnode{132}{42}
+\artlabel{137}{32}{\color{ink}$4$}
+\artnode{90}{17}
+\artlabel{90}{7}{\color{ink}$5$}
+\artnode{37}{17}
+\artlabel{31}{7}{\color{ink}$6$}
+\artnode{190}{42}
+\artlabel{199}{42}{\color{ink}$7$}
+\artlabel{15}{93}{\color{jade}$A\,{:}\,5$}
+\artlabel{72}{109}{\color{jade}$U\,{:}\,2$}
+\artlabel{102}{77}{\color{jade}$C\,{:}\,3$}
+\artlabel{154}{60}{\color{jade}$D\,{:}\,4$}
+\artlabel{97}{38}{\color{jade}$W\,{:}\,2$}
+\artlabel{64}{7}{\color{jade}$B\,{:}\,5$}
+\artlabel{44}{47}{\color{jade}$V\,{:}\,2$}
+\artlabel{171}{31}{\color{rust}$X\,{:}\,M$}
+\artlabel{335}{62}{\begin{tabular}{@{}c@{\quad}ccccc@{}}\toprule
+Centre & \multicolumn{5}{c@{}}{Repeat outwards}\\\cmidrule(l){2-6}
+0 & 1 & 2 & 3 & 4 & 5\\
+$\color{rust}ABCX$ & -- & $BD$ & $C$ & $D$ & $AC$\\\bottomrule
+\multicolumn{6}{c}{\footnotesize $U,V,W$ omitted}
+\end{tabular}}
+\end{picture}\endgroup}
+
+% These are implications. A blank cell places no requirement on that day.
+\newcommand{\nextvisit}[1]{\textcolor{jade}{\mathbf{#1}}}
+\newcommand{\startdays}{%
+\begingroup\small\setlength{\arraycolsep}{4.5pt}
+$\begin{array}{l|*{9}{c}}
+\text{Day}&t-1&t&t+1&t+2&t+3&t+4&t+5&t+6&t+7\\ \hline
+X\text{ at }t,\ A\text{ at }t+3&&ACX&&\nextvisit{D}&\nextvisit{A}C&&&&\\
+X\text{ at }t,\ A\text{ absent at }t+3&&ACX&&D&C&\nextvisit{D}&\nextvisit{A}C&&B\\
+\text{Start at }t&D&AC&&BD&C&\nextvisit{D}&\nextvisit{A}C&&B
+\end{array}$\endgroup}
+
+% The two stars are joined through p.
+\newcommand{\treediagram}{\begingroup\small\setlength{\unitlength}{1bp}%
+\begin{picture}(450,105)
+\artline{32 98 m 134 50 l 32 66 l S 32 34 m 134 50 l 32 2 l S
+ 134 50 m 322 50 l S 418 85 m 322 50 l 418 15 l S}
+\artnode{134}{50}\artnode{228}{50}\artnode{322}{50}
+\artnode{32}{98}\artnode{32}{66}\artnode{32}{34}\artnode{32}{2}
+\artnode{418}{85}\artnode{418}{15}
+\artlabel{142}{36}{\color{ink}$a$}
+\artlabel{228}{36}{\color{ink}$p$}
+\artlabel{314}{36}{\color{ink}$b$}
+\artlabel{71}{91}{\color{jade}$A\,{:}\,6$}
+\artlabel{61}{71}{\color{jade}$B\,{:}\,13$}
+\artlabel{61}{29}{\color{jade}$C\,{:}\,19$}
+\artlabel{71}{9}{\color{rust}$D\,{:}\,27$}
+\artlabel{181}{61}{\color{jade}$G\,{:}\,2$}
+\artlabel{275}{61}{\color{jade}$H\,{:}\,3$}
+\artlabel{371}{79}{\color{jade}$E\,{:}\,3$}
+\artlabel{371}{21}{\color{jade}$F\,{:}\,6$}
+\end{picture}\endgroup}
+
+% Both rows partition the same forty gaps. Width represents gap count.
+\newcommand{\gapdiagram}{\begingroup\small\setlength{\unitlength}{1bp}%
+\begin{picture}(450,58)
+\artlabel{30}{45}{\color{jade}$5\times8$}
+\artlabel{30}{13}{\color{rust}$8\times5$}
+\artlabel{426}{45}{\color{jade}$\le 95$}
+\artlabel{426}{13}{\color{rust}$\ge 96$}
+\multiput(65,36)(64,0){5}{\color{jade!9!white}\rule{63bp}{18bp}}
+\multiput(65,4)(40,0){8}{\color{rust!8!white}\rule{39bp}{18bp}}
+\multiput(65,36)(64,0){6}{\color{jade}\rule{.65bp}{18bp}}
+\multiput(65,4)(40,0){9}{\color{rust}\rule{.65bp}{18bp}}
+\multiput(65,26)(8,0){41}{\color{ink!65!white}\rule{.55bp}{6bp}}
+\multiput(97,45)(64,0){5}{\makebox(0,0){\color{jade}$\le 19$}}
+\multiput(85,13)(40,0){8}{\makebox(0,0){\color{rust}$\ge 12$}}
+\end{picture}\endgroup}
+
+\newcommand{\ninediagram}{\begingroup\small\setlength{\unitlength}{1bp}%
+\begin{picture}(450,145)
+\artline{430 72 m 340 72 l S}
+\artline{183 131 m 26 72 l S}
+\artline{183 72 m 183 42 l S}
+\artline{183 72 m 26 72 l S}
+\artline{183 13 m 183 42 l S}
+\artline{183 13 m 26 72 l S}
+\artline{183 13 m 340 72 l S}
+\artline{.65 .21 .10 RG [3 3] 0 d 183 131 m 340 72 l S}
+\artline{.65 .21 .10 RG [3 3] 0 d 183 72 m 340 72 l S}
+\artnode{430}{72}\artlabel{441}{72}{\color{ink}$0$}
+\artnode{183}{131}\artlabel{183}{141}{\color{ink}$1$}
+\artnode{183}{72}\artlabel{183}{83}{\color{ink}$2$}
+\artnode{183}{13}\artlabel{183}{2}{\color{ink}$3$}
+\artnode{183}{42}\artlabel{171}{42}{\color{ink}$4$}
+\artnode{26}{72}\artlabel{15}{72}{\color{ink}$5$}
+\artnode{340}{72}\artlabel{340}{61}{\color{ink}$6$}
+\artlabel{386}{82}{\color{jade}$A\,{:}\,2$}
+\artlabel{96}{111}{\color{jade}$B\,{:}\,4$}
+\artlabel{204}{57}{\color{jade}$C\,{:}\,2$}
+\artlabel{101}{82}{\color{jade}$D\,{:}\,4$}
+\artlabel{204}{28}{\color{jade}$E\,{:}\,4$}
+\artlabel{96}{32}{\color{jade}$F\,{:}\,3$}
+\artlabel{268}{32}{\color{jade}$G\,{:}\,4$}
+\artlabel{270}{111}{\color{rust}$R\,{:}\,M$}
+\artlabel{263}{82}{\color{rust}$S\,{:}\,M$}
+\end{picture}\endgroup}
+\newcommand{\alphadays}{%
+\begingroup\renewcommand{\arraystretch}{1.12}\setlength{\arraycolsep}{6pt}
+$\begin{array}{l|*{7}{c}}
+\text{Day}&0&1&2&3&4&5&6\\ \hline
+B\text{ on day }2&DE&AG&\textcolor{jade}{\mathbf{BC}}&AG&CF&AD&AG\\
+B\text{ on day }4&DE&AG&CF&AG&\textcolor{jade}{\mathbf{BC}}&AD&AG
+\end{array}$\endgroup}
+\newcommand{\betadays}{%
+\begingroup\renewcommand{\arraystretch}{1.12}\setlength{\arraycolsep}{6pt}
+$\begin{array}{l|*{9}{c}}
+\text{Day}&0&1&2&3&4&5&6&7&8\\ \hline
+G\text{ on day }3&BC&AD&CF&\textcolor{jade}{\mathbf{AG}}&DE&AC&CF&AD&BC\\
+G\text{ on day }5&BC&AD&CF&AC&DE&\textcolor{jade}{\mathbf{AG}}&CF&AD&BC
+\end{array}$\endgroup}
+
+% The four-day path schedule is shared between the opening and Section 6.
+\newcommand{\pathcalendar}{%
+\artline{.78 .83 .85 RG .45 w 290 61 m 432 61 l 307 2 m 307 76 l S}
+\artlabel{327}{70}{\color{ink}$1$}
+\artlabel{357}{70}{\color{ink}$2$}
+\artlabel{387}{70}{\color{ink}$3$}
+\artlabel{417}{70}{\color{ink}$4$}
+\artlabel{295}{53}{\color{ink}$A$}
+\artlabel{327}{53}{\color{jade}$\bullet$}
+\artlabel{387}{53}{\color{jade}$\bullet$}
+\artlabel{295}{38}{\color{ink}$B$}
+\artlabel{357}{38}{\color{jade}$\bullet$}
+\artlabel{295}{23}{\color{ink}$D$}
+\artlabel{327}{23}{\color{jade}$\bullet$}
+\artlabel{295}{8}{\color{ink}$E$}
+\artlabel{357}{8}{\color{jade}$\bullet$}
+\artlabel{417}{8}{\color{jade}$\bullet$}
+}
+\newcommand{\boxdiagram}{\begingroup\small\color{ink}\setlength{\unitlength}{1bp}%
+\begin{picture}(450,80)
+\put(-275,0){\pathcalendar}
+\artline{.78 .83 .85 RG .45 w 157 61 m 207 61 l 162 2 m 162 76 l S}
+\artlabel{185}{70}{Max. gap}
+\artlabel{185}{53}{$2$}
+\artlabel{185}{38}{\color{jade}$4$}
+\artlabel{185}{23}{\color{jade}$4$}
+\artlabel{185}{8}{$2$}
+\artline{.12 .29 .34 RG .85 w 218 39 m 252 39 l S 247 42 m 252 39 l 247 36 l S}
+\artline{.92 .96 .96 rg 304 19 88 50 re f .58 .73 .74 RG .55 w 304 19 88 50 re S 304 44 m 392 44 l 348 19 m 348 69 l S}
+\artlabel{269}{44}{$f_D$}
+\artlabel{289}{19}{$4$}
+\artlabel{289}{44}{$5$}
+\artlabel{289}{69}{$6$}
+\artlabel{304}{7}{$4$}
+\artlabel{348}{7}{$5$}
+\artlabel{392}{7}{$6$}
+\artlabel{412}{7}{$f_B$}
+\multiput(304,19)(44,0){3}{\multiput(0,0)(0,25){3}{\color{jade}\circle*{4.6}}}
+\artlabel{316}{27}{$a$}
+\artlabel{380}{61}{$h$}
+\end{picture}\endgroup}
+
+% pdfLaTeX keeps the vector drawings above. For HTML, use the same drawings
+% typeset by pdfLaTeX, since the PDF path commands are lost in conversion.
+\usepackage{ifpdf}
+\ifpdf\else
+\let\originalblock\displayblock
+\let\endoriginalblock\enddisplayblock
+\newcommand{\showfigure}{\begin{figure}\centering}
+\newcommand{\showtable}{\originalblock{table}}
+\newcommand{\closefigure}{\end{figure}}
+\newcommand{\closetable}{\endoriginalblock}
+\renewenvironment{displayblock}[1]{%
+  \def\closeblock{\csname close#1\endcsname}%
+  \csname show#1\endcsname
+}{\closeblock}
+\renewcommand{\pathdiagram}{%
+  \includegraphics[width=560pt,alt={Path p to t with deadlines 2, 4, 4, 2 and a dashed edge Z from q to s. The four columns show AD, BE, A and E.}]{poly-fig-01.png}}
+\renewcommand{\seconddiagram}{%
+  \includegraphics[width=560pt,alt={Square with edges A, X, Z and Y and a leaf edge B at s. Z on day zero forces B and A on both neighbouring days. X is crossed out on days minus one, zero and one.}]{poly-fig-02.png}}
+\renewcommand{\shortblocks}{%
+  \includegraphics[width=560pt,alt={Three calendars aligned at day zero. The central matching is X for G1 and BX for G2 and G3. The rows extend four, three and nine days each way.}]{poly-fig-03.png}}
+\renewcommand{\reflectedblocks}{%
+  \includegraphics[width=560pt,alt={Symmetric calendars for alpha and beta. The nine central days meet every row. The central squares mark E for alpha and B for beta.}]{poly-fig-04.png}}
+\renewcommand{\pairdiagram}{%
+  \includegraphics[width=560pt,alt={Six-cycle p, a, A, q, B, b with chords X from a to B and Y from q to b. Two four-day calendars use one chord each on day three.}]{poly-fig-05.png}}
+\renewcommand{\cyclediagram}{%
+  \includegraphics[width=560pt,alt={From vertex 0 around the cycle the edges and deadlines are A 5, U 2, C 3, D 4, W 2, B 5, V 2. Edge X joins 4 to 7 with deadline M. Omitting U, V and W leaves ABCX at the centre, then an empty day, BD, C, D and AC.}]{poly-fig-06.png}}
+\renewcommand{\treediagram}{%
+  \includegraphics[width=560pt,alt={Path a, p, b with deadlines 2 and 3. Leaf deadlines at a are 6, 13, 19 and 27. Leaf deadlines at b are 3 and 6.}]{poly-fig-07.png}}
+\renewcommand{\gapdiagram}{%
+  \includegraphics[width=560pt,alt={Forty gaps partitioned into five groups of eight above and eight groups of five below. The upper total is at most 95 and the lower total at least 96.}]{poly-fig-08.png}}
+\renewcommand{\ninediagram}{%
+  \includegraphics[width=560pt,alt={Dashed edges R from 1 to 6 and S from 2 to 6 meet A at 6. S meets C at 2. Edges A and C both have deadline two.}]{poly-fig-09.png}}
+\renewcommand{\boxdiagram}{%
+  \includegraphics[width=560pt,alt={Calendar AD, BE, A, E with maximum gaps 2, 4, 4, 2. A three by three grid shows deadlines for B and D from 4 to 6.}]{poly-fig-10.png}}
+\renewcommand{\firstdiagram}{%
+  \includegraphics[width=560pt,alt={Path p to t with a dashed chord Z from q to s. Increasing the deadline of D from four to five still leaves D excluded on all five days.}]{poly-fig-s1.png}}
+\renewcommand{\familydiagram}{%
+  \includegraphics[width=560pt,alt={All four graphs contain the path 1, 2, 3, 4. In I, Z meets 1 and 4 and optionally 3. In II, III and IV, Z meets all four vertices. IV also joins 2 to 4.}]{poly-fig-s3.png}}
+\fi

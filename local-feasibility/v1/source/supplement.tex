@@ -1,0 +1,477 @@
+% Included by main.tex. The supplement has its own numbering and references.
+\setcounter{section}{0}
+\setcounter{equation}{0}
+\setcounter{theorem}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\renewcommand{\theHsection}{supp.\arabic{section}}
+\renewcommand{\theHequation}{supp.\arabic{equation}}
+\renewcommand{\theHtheorem}{supp.\arabic{theorem}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\bookmark[level=0,page=\thepage]{Supplement: Five edges and five days}
+\null\vskip 2em
+\begin{center}
+  {\LARGE Five edges and five days\\[3pt]\large Supplement to \emph{Local feasibility in Polyamorous Scheduling}\par}
+  \vskip 1.5em
+  {\large\lineskip .5em\begin{tabular}[t]{c}Fabian Fetik\end{tabular}\par}
+  \vskip 1em
+  {\large 31 December 2026}
+\end{center}
+\par\vskip 1.5em
+
+\begin{abstract}
+We give a combinatorial classification of the infeasible instances with at most five edges and poly density at most $5/6$. In this range a single five-day test at any edge of largest deadline decides feasibility, with no assumption on the remaining graph. A feasible instance admits a schedule of period at most eight, except that a five-spoke star may require sixteen days. Both bounds are sharp. Appendices~E and~F prove the local obstructions in five examples from the article, each with six or seven edges.
+\end{abstract}
+
+\section{Schedules and density}
+Each edge $e$ of a finite simple graph $G=(V,E)$ has a positive integer deadline $f_e$. A schedule is a sequence of matchings on days $0,1,\dots$ in which each edge $e$ occurs at least once in every $f_e$ consecutive days. A calendar is a finite list of matchings. Its periodic repetition is a schedule precisely when each edge occurs and has maximum cyclic gap at most its deadline. If an edge occurs only once, its cyclic gap is the length of the period.
+
+A calendar is \emph{locally valid} if, for each edge $e$, every window of $f_e$ days within the calendar contains a visit to $e$. For positive odd $l$, the condition $C_e(l)$ means that some locally valid calendar of length $l$ has $e$ on its middle day. In a schedule any sufficiently late visit supplies such a centre.
+
+For the set $\mathcal M$ of matchings and rates $r_e=1/f_e$, the \emph{poly density} is
+\[
+ d=\min\left\{\sum_{Q\in\mathcal M}w_Q :
+      w_Q\ge0,\quad\sum_{Q\ni e}w_Q\ge r_e\quad(e\in E)\right\}.
+\]
+This is the matching-cover formulation in~\cite[Sections~6.1--6.2]{supp-fun}.
+If every matching meets $S\subseteq E$ in at most $b$ edges, summing the cover constraints gives
+\begin{equation}\label{supp-rank}
+                 \sum_{e\in S}r_e\le b d .
+\end{equation}
+In particular the load $\ell(v)=\sum_{e\ni v}r_e$ at any vertex is at most $d$. For bipartite graphs equality holds at a vertex of maximum load. Indeed, if $N$ clears the denominators of the rates, replacing each edge $e$ by $Nr_e$ parallel copies gives a bipartite multigraph of maximum degree $N\max_v\ell(v)$. By K\H{o}nig's edge colouring theorem its edges partition into that many matchings, each of which receives weight $1/N$ in the cover.
+
+\stephead{Local obstructions and periodic schedules.}
+In the four families of Section~\ref{families}, a visit to the edge of largest deadline forces a contradiction within five days, as in the two examples of Section~\ref{base}. All other instances with at most five edges and $d\le5/6$ admit short periodic schedules. Appendix~A reduces the possible conflicts to a short list. Appendices~B and~C give the calendars and Appendix~D proves sharpness of the period bounds.
+
+\newpage
+\section{Two examples of the five-day test}\label{base}
+In both examples $M\ge12$ and $u=1/M$. Mack's example consists of a path $p,q,r,s,t$ with successive edges $A,B,D,E$ of deadlines $2,4,4,2$ and an extra edge $Z=qs$ of deadline $M$. In Figures~\ref{fig:mack} and~\ref{fig:square}, a square marks the prescribed visit, a dot a forced visit and a cross an exclusion.
+
+\begin{proposition}\label{first}
+In this graph, the density is $3/4+u$ and $C_Z(5)$ fails. Both conclusions still hold if the deadline of $D$ increases from four to five.
+\end{proposition}
+\begin{displayblock}{figure}
+\firstdiagram
+\caption{Centring $Z$ rules out $D$ on all five days, whether its deadline is four or five.}\label{fig:mack}
+\end{displayblock}
+\begin{proof}
+The load at $q$ is $3/4+u$. Weights $1/4,1/4,1/4,u$ on $AD,BE,AE,Z$ attain this bound for either deadline of $D$. Mack~\cite{supp-mack} gives a four-day contradiction for $f_D=4$ and reports infeasibility for $f_D=5$ at $M=100$. The same five-day argument applies to both cases.
+
+Since $Z$ excludes $A$ and $E$ on day zero, both occur on days $-1$ and $1$. Thus $B$ is absent on days $-1,0,1$. Its four-day windows $[-2,1]$ and $[-1,2]$ force it on days $-2$ and $2$, respectively. The occurrences of $B,E,Z,E,B$ on these five days exclude $D$ throughout.
+\end{proof}
+
+\begin{proposition}\label{supp-second}
+Let $X=pq,A=qr,Y=rs,Z=sp$ form a cycle and let $B=st$ be a pendant edge. If $X,A,Y,Z,B$ have deadlines $3,2,4,M,2$, respectively, then the instance is bipartite, has density $5/6$ and fails $C_Z(5)$.
+\end{proposition}
+\begin{displayblock}{figure}
+\seconddiagram
+\caption{The visits to $A$ on days $-1$ and $1$, together with $Z$ on day zero, exclude $X$ for three days.}\label{fig:square}
+\end{displayblock}
+\begin{proof}
+The graph has bipartition $\{p,r,t\},\{q,s\}$. Since $X$ and $A$ meet at $q$, their rates give $d\ge5/6$. The matchings $AZ,AB,XB,XY$ attain this bound with weights $u,1/2-u,u,1/3-u$, respectively. These weights cover $Y$ because $1/3-u\ge1/4$ and meet the other four rates exactly.
+
+The occurrence of $Z$ forces $B$ on days $-1$ and $1$, excluding $Y$ throughout $[-1,1]$. Thus $Y$ must occur on days $-2$ and $2$. Since $A$ meets $Y$ and has deadline two, it must occur on days $-1$ and $1$. Together with $Z$ it excludes $X$ for three consecutive days.
+\end{proof}
+
+In both graphs a schedule would require arbitrarily late visits to $Z$, so the five-day contradiction proves infeasibility. In the bipartite example the three-day block $XB,AZ,XB$ centres $Z$. Alternating $XY$ and $AB$ supplies the other three-day centres and gives a schedule after deleting $Z$. Thus even a three-day test at every edge fails to detect this obstruction.
+
+\newpage
+\section{Classification of infeasible instances}\label{families}
+The \emph{conflict graph} $H=L(G)$ has the edges of $G$ as vertices, called tasks. Tasks conflict if their edges meet. Matchings in $G$ are independent sets in $H$. By~\eqref{supp-rank}, each clique has total rate at most $d$.
+
+The path $1,2,3,4$ in \figref{families} represents $X,A,Y,B$ in family~I (Proposition~\ref{supp-second}) and $A,B,D,E$ in family~II (Proposition~\ref{first}). The deadline of $Z$ is $M$.
+
+\begin{theorem}\label{classification}
+Suppose $|E|\le5$ and $d\le5/6$. An instance is infeasible if and only if its conflict graph and deadlines belong, up to relabelling, to one of the families I--IV in \figref{families} and \tabref{families}. Every feasible instance admits a schedule of period at most 16, and one of period at most eight unless the edges form a five-spoke star.
+\end{theorem}
+\begin{displayblock}{figure}
+\familydiagram
+\caption{The dotted edge in I is optional. II and III have the same edges. Only IV has the chord $2$--$4$.}\label{fig:families}
+\end{displayblock}
+
+\begin{displayblock}{table}
+\begin{tabular}{@{}cllll@{}}\toprule
+Case & Deadlines in path order & Neighbours of $Z$ & Range & Density\\\midrule
+I & $3,2,4,2$ & $\{1,4\}$ or $\{1,3,4\}$ & $M\ge12$ & $5/6$\\
+II & $2,4,4,2$ or $2,4,5,2$ & all & $M\ge12$ & $3/4+1/M$\\
+III & $2,4,3,3$ & all & $M\ge12$ & $3/4+1/M$\\
+IV & $2,4,3,5$ & all & $M\ge20$ & $47/60+1/M$\\\bottomrule
+\end{tabular}
+\caption{The bound $d\le5/6$ holds exactly for $M\ge12$ in families I--III and for $M\ge20$ in IV.}\label{tab:families}
+\end{displayblock}
+
+At $M=12$ both forms of I, case II with two fours and case III fall within Mack's five-vertex search~\cite{supp-mack}. In each family, a central visit to $Z$ forces a violation within five days.
+
+\stephead{Proof of the exclusions.}
+Family~I with the conflict $ZY$ is Proposition~\ref{supp-second}. Removing this conflict preserves the cover and the lower bound from $A,X$. If $Y$ is absent on day zero, the same proof applies. Otherwise $Y$ forces $A$ on both adjacent days, again excluding $X$ for three days. Since at most two tasks fit in a matching, $1/3+1/2+1/4+1/2+1/M\le 2(5/6)$, so $M\ge12$. Case II is Proposition~\ref{first}.
+
+In III and IV, task 1 is forced on days $\pm1$, hence task 2 on days $\pm2$. Task 3 misses days $-2,0,2$, so its windows $[-2,0]$ and $[0,2]$ force it on days $-1,1$. Together with $Z$ it excludes task 4 for three days in III. In IV the chord extends the exclusion to both outer days.
+
+Here $13$ denotes the pair of tasks 1 and 3, and similarly for the other pairs. In III the cover assigning weights $1/3,1/6,1/4,1/M$ to $13,14,24,Z$ attains the lower bound from the clique $1,2,Z$. In IV the corresponding clique is $2,3,4,Z$, and the cover assigns weights $1/4,1/3,1/5,1/M$ to $2,13,14,Z$. In II--IV the restriction $d\le5/6$ now gives precisely the ranges of $M$ in \tabref{families}.
+
+A five-cycle realises I without the optional conflict, and Proposition~\ref{first} gives the graph for III. In IV the edges $2,3,4,Z$ form a star and edge 1 joins the tips of $2,Z$.
+
+Appendices~A--C construct the claimed schedules outside these families.
+
+\begin{corollary}\label{c5}
+If $1\le |E|\le5$ and $d\le5/6$, then for any edge $z$ of largest deadline the instance is feasible if and only if $C_z(5)$ holds.
+\end{corollary}
+\begin{proof}
+A schedule supplies the required centre. In each infeasible family $Z$ is the unique edge of largest deadline and a central visit to $Z$ gives a contradiction within five days.
+\end{proof}
+\newpage\appendix
+\section{Reduction to connected conflict graphs on five tasks}
+Repeating a calendar gives a schedule if every task occurs and its largest cyclic gap meets its deadline. Tables~\ref{tab:four}--\ref{tab:five} list the gaps in alphabetical order. For example, repeating \texttt{ABAC} gives gaps $(2,4,4)$ and so meets deadlines $(2,5,7)$ as well. In \texttt{C AD BE} spaces separate days.
+
+Throughout Appendices A--C, $d\le5/6$. The clique bound gives every task a deadline of at least two. No two adjacent tasks can both have deadline two. If one task in a triangle has deadline two, the other two have deadlines at least four.
+
+\textbf{At most four tasks.} A triangle-free graph on at most four vertices is bipartite, so its two parts can alternate. A triangle admits \texttt{ABC} if all deadlines are at least three, and \texttt{ABAC} if $A$ has deadline two. A fourth task with at most one neighbour can occur whenever no neighbour occurs. If it has two neighbours, merging it with the remaining triangle task under the smaller deadline gives a triangle schedule serving the two merged tasks together.
+
+For a four-clique with tasks $A,B,C,D$ in order of deadlines $a\le b\le c\le h$, the first applicable row of \tabref{four} gives a schedule.
+
+\begin{displayblock}{table}
+\small
+\begin{tabular}{@{}lll@{}}\toprule
+Condition & Maximum gaps & Calendar\\ \midrule
+$a\ge4$ & \calendar{4,4,4,4}{ABCD}\\
+$a=2,\ b\ge6$ & \calendar{2,6,6,6}{ABACAD}\\
+$a=2,\ b\le5$ & \calendar{2,4,8,8}{ABACABAD}\\
+$a=b=3$ & \calendar{3,3,6,6}{ABCABD}\\
+$a=3,\ b=4,\ c=5$ & \calendar{3,4,5,8}{ABDACBAC}\\
+$a=3,\ b=4,\ c\ge6$ & \calendar{3,4,6,6}{ABCADB}\\
+$a=3,\ b\ge5$ & \calendar{3,5,5,5}{ABACD}\\
+\bottomrule\end{tabular}
+\caption{Each period has at most eight days. In every row at least three distinct tasks occur in any four consecutive days, even across a period boundary.}\label{tab:four}
+\end{displayblock}
+If $a=2$, then $1/b+1/c+1/h\le1/3$, so $b\ge4$ and $b\le5$ implies $c\ge8$. If $a=b=3$, then $1/c+1/h\le1/6$. For $a=3,b=4$ the same sum is at most $1/4$, giving $c\ge5$ and $h\ge20$ when $c=5$.
+
+\textbf{Disconnected graphs and leaves.} An isolated task can run every day, so the eight-day bound still applies. Without isolated tasks, a disconnected five-task graph has components of sizes two and three. The pair can alternate. The other three admit a schedule of period two, three or four. Thus a common period of at most six suffices.
+
+Deleting a leaf $L$ from a connected five-task graph gives a connected graph on four tasks. If $T$, the neighbour of $L$, never occurs on consecutive days, $L$ can occur on every day without $T$. Only one case needs special care. In the four-task graph, $T$ is itself a leaf attached to a triangle. In \texttt{ABAC} its neighbour on the triangle occurs only on days of one parity, so $T$ can use the other parity. In \texttt{ABC} two days per period are available to $T$. One suffices if its deadline is at least three. Otherwise $T$ needs both, but then $L$ has deadline at least three and can take the remaining day.
+
+\textbf{Reduction.} The remaining conflict graphs $H$ are connected on five tasks with minimum degree at least two. Ignoring isolated vertices of $G$, maximum degree two or five in $G$ gives a five-cycle or a star, respectively. For maximum degree four the fifth edge joins two spoke tips, so its task meets exactly two members of a four-clique.
+
+For maximum degree three, let $ox,oy,oz$ be the three spokes at a vertex $o$. Each remaining edge must meet a spoke tip, or it would have at most one conflict. An \emph{inner} edge joins two tips. Two inner edges give $H$ isomorphic to $K_5$ minus two disjoint edges. Merging each nonadjacent pair with the smaller deadline reduces this case to a triangle. With one inner edge the other edge must meet one of its endpoints. For extra edges $xy,xw$, the tasks $xw,xy,oy,oz$ form a path and $ox$ is universal. With no inner edges the two extra edges must meet. A shared tip gives two triangles with a common task, whereas a shared outside endpoint gives a five-cycle with one chord.
+
+Appendix~B covers the remaining cases with a compatible pair and Appendix~C the star.
+
+\newpage
+\section{Five tasks with a compatible pair}
+
+The deadlines of $A,B,C,D,E$ are denoted by $a,b,c,h,e$, respectively, with $d$ reserved for density. A task of deadline two leaves at most $1/3$ for the sum of the other rates in each clique containing it. Its position often determines which calendar applies.
+
+\subsection{\texorpdfstring{Two triangles $ABC$ and $CDE$}{Two triangles}}
+
+\begin{displayblock}{table}
+\small
+\begin{tabular}{@{}lll@{}}\toprule
+Row & Maximum gaps & Calendar\\ \midrule
+1 & \calendar{3,3,3,3,3}{C AD BE}\\
+2 & \calendar{4,4,2,4,4}{C AD C BE}\\
+3 & \calendar{2,4,4,2,4}{C AD BE AD}\\
+4 & \calendar{2,4,4,3,3}{C AD BE AD C AE BD AE}\\
+\bottomrule\end{tabular}
+\caption{The shared task $C$ occurs alone. Each other day pairs one of $A,B$ with one of $D,E$.}\label{tab:triangles}
+\end{displayblock}
+When all deadlines are at least three, the first row of \tabref{triangles} gives $C$, $AD$ and $BE$ one day each. If $c=2$, a second visit to $C$ separates the two pairs. The two triangle bounds give $a,b,h,e\ge4$, as required by row~2.
+
+Otherwise, by symmetry, $A$ has deadline two and $b,c\ge4$. If a second task has deadline two it can only be $D$ or $E$, say $D$. This forces $e\ge4$ and gives row~3. With only $A$ at deadline two, $h,e\ge3$ and row~4 applies.
+
+\subsection{\texorpdfstring{The cycle $A,B,D,E,C,A$ with or without the chord $CD$}{Cycle with optional chord}}
+
+\begin{displayblock}{table}
+\small
+\begin{tabular}{@{}lll@{}}\toprule
+Row & Maximum gaps & Calendar\\ \midrule
+1 & \calendar{2,2,2,4,4}{BC AD BC AE}\\
+2 & \calendar{2,3,3,3,3}{BC AD AE}\\
+3 & \calendar{3,3,4,4,2}{BC AE AD BE}\\
+4 & \calendar{2,4,4,4,2}{BC AE AD AE}\\
+5 & \calendar{2,3,5,5,2}{BC AE AD BE AE}\\
+6 & \calendar{2,3,6,4,2}{BC AE AD BE AD AE}\\
+7 & \calendar{2,4,2,4,2}{AE CD AE BC}\\
+\bottomrule\end{tabular}
+\caption{Only row 7 pairs $C$ with $D$. The other six calendars work with or without the chord $CD$.}\label{tab:cycle}
+\end{displayblock}
+Row~2 of \tabref{cycle} works whenever all five deadlines are at least three. If the cycle has no chord and just one task has deadline two, a rotation of the cycle puts that task at $A$, so the same row applies.
+
+With the chord present, reflection interchanges $A$ with $B$ and $C$ with $D$. Thus if either $C$ or $D$ has deadline two, it suffices to treat $c=2$. The triangle $CDE$ gives $h,e\ge4$, so row~1 applies even if $b=2$. If only $E$ has deadline two, then $c,h\ge4$ and row~3 applies. If $A$ or $B$ alone has deadline two, row~2 applies up to reflection.
+
+At most two tasks can have deadline two, since they form an independent set. All nonadjacent pairs on the chordless cycle are equivalent by symmetry. With the chord, reflection interchanges the remaining pairs $A,E$ and $B,E$. Thus $a=e=2$ represents all remaining cases. The subset bound on all five tasks gives
+\[1/b+1/c+1/h\le 2/3.\]
+If $c=3$, the chord is impossible and $b,h\ge4$, so row~7 applies. Suppose $c\ge4$. Row~4 covers $b,h\ge4$. If either $b$ or $h$ is three, we may assume $b=3$. On the chordless cycle a reflection fixing $C$ interchanges $B$ and $D$. With the chord, $e=2$ forces $h\ge4$ in the triangle $CDE$. We then have $1/c+1/h\le1/3$. Row~5 covers $c,h\ge5$, while $h=4$ forces $c\ge12$ and gives row~6. The remaining possibility $c=4$ forces $h\ge12$, which is \textbf{case~I} with path $B,A,C,E$ and $Z=D$.
+
+\newpage
+\subsection{\texorpdfstring{Path $A,B,D,E$ with universal task $C$}{Path with universal task}}
+
+\begin{displayblock}{table}
+\small
+\begin{tabular}{@{}lll@{}}\toprule
+Row & Maximum gaps & Calendar\\ \midrule
+1 & \calendar{3,3,3,3,3}{C AD BE}\\
+2 & \calendar{4,4,2,4,4}{C AD C BE}\\
+3 & \calendar{2,4,4,2,4}{C AD BE AD}\\
+4 & \calendar{2,4,4,4,3}{C AD BE AE}\\
+5 & \calendar{2,5,5,3,3}{C AD BE AD AE}\\
+6 & \calendar{2,8,4,3,3}{C AD BE AD C AE AD AE}\\
+7 & \calendar{2,4,6,6,2}{C AE BE AD BE AE}\\
+8 & \calendar{2,5,5,5,2}{C AE AD BE AE}\\
+9 & \calendar{2,8,4,8,2}{C AE AD AE C AE BE AE}\\
+\bottomrule\end{tabular}
+\caption{The universal task $C$ occurs alone. Each other day pairs two tasks of the path.}\label{tab:universal}
+\end{displayblock}
+Row~1 of \tabref{universal} applies when all deadlines are at least three. If $c=2$, the triangles containing $C$ force all four other deadlines to be at least four, so row~2 applies. The two interior tasks of the path are symmetric. If one has deadline two, say $D$, the triangles through $D$ give $b,c,e\ge4$, so row~3 applies even if $a=2$.
+
+Suppose only one endpoint has deadline two, say $A$, and all other deadlines are larger. The triangle $ABC$ gives $1/b+1/c\le1/3$. Rows~3 and~4 cover $e\ge4$ and $h\ge4$, respectively. When $h=e=3$, row~5 covers $b,c\ge5$ and row~6 covers $c=4$, which forces $b\ge12$. This leaves $b=4$ and $c\ge12$, precisely \textbf{case~III}.
+
+If $a=e=2$, we may assume $b\le h$ by reflection. The two end triangles give $1/b+1/c\le1/3$ and $1/h+1/c\le1/3$. For $c=4$ these imply $b,h\ge12$, giving row~9. Row~8 covers $b,c\ge5$. Otherwise $b=4$ and $c\ge12$, so row~7 applies for $h\ge6$. The remaining values $h=4,5$ give \textbf{case~II}. In both II and III the task $C$ plays the role of $Z$.
+
+\subsection{\texorpdfstring{Four-clique $BCDE$ and task $A$ adjacent only to $B,C$}{Four-clique and a fifth task}}
+
+On days used by the clique, $A$ can occur only with $D$ or $E$. By symmetry $b\le c$ and $h\le e$. Ordering the four clique tasks by deadline gives a calendar from \tabref{four}. If $a\ge h$, $A$ can accompany every visit to $D$. If $a\ge4$, it suffices to add $A$ to every visit to $D$ or $E$. Indeed, at least three distinct clique tasks occur in any four consecutive days, so at least one of $D,E$ occurs.
+
+For $a=3<h$, the triangle $ABC$ gives $b\ge3$. Row~1 of \tabref{clique} covers $b\ge4$. If $b=3$, then $c\ge6$, so row~5 applies for $h\ge5$. For $h=4$ the clique gives $1/c+1/e\le1/4$, forcing $e\ge5$. Row~6 covers $e\ge6$, while $e=5$ forces $c\ge20$ and gives row~7.
+
+The remaining case is $a=2<h$. Again $1/b+1/c\le1/3$, so $b,c\ge4$.
+
+\begin{displayblock}{table}
+\small
+\begin{tabular}{@{}lll@{}}\toprule
+Row & Maximum gaps & Calendar\\ \midrule
+1 & \calendar{2,4,4,4,4}{B AD C AE}\\
+2 & \calendar{2,4,8,3,6}{B AD C AD B AE AD AE}\\
+3 & \calendar{2,5,8,3,4}{B AD C AE AD B AD AE}\\
+4 & \calendar{2,6,6,3,3}{B AD AE C AD AE}\\
+5 & \calendar{3,3,5,5,5}{B AD B C AE}\\
+6 & \calendar{3,3,6,4,6}{B AD C B AE AD}\\
+7 & \calendar{3,3,8,4,5}{B AD C B AE AD B AE}\\
+\bottomrule\end{tabular}
+\caption{Every visit to $A$ coincides with $D$ or $E$. The largest gap for $A$ is two days in rows 1--4 and three days in rows 5--7.}\label{tab:clique}
+\end{displayblock}
+If $h\ge4$, row~1 alternates visits to $A$ with visits to its neighbours. For $h=3$ the clique gives $1/b+1/c+1/e\le1/2$. If $b=4$, the triangle bound gives $c\ge12$ and the clique bound gives $e\ge5$. Row~2 covers $e\ge6$, but $e=5$ forces $c\ge20$, giving \textbf{case~IV} with path $A,B,D,E$ and $Z=C$. For $b=5$, $c\ge8$ and $e\ge4$ give row~3. Row~4 covers $b\ge6$.
+
+\newpage\section{Five spokes}
+
+When $H$ is complete, at most one task can occur each day. G\k{a}sieniec, Smith and Wild~\cite[Table~1]{supp-pin} give all fourteen calendars in \tabref{five}, up to cyclic shifts, reversal and permutations of tasks with equal bounds. Their table also includes the four-task pattern $(3,4,5,8)$ of Appendix~A. It remains to show that for every admissible deadline vector, some row of \tabref{five} meets all five deadlines.
+
+For $a\le b\le c\le h\le e$, the clique bound gives $1/a+1/b+1/c+1/h+1/e\le5/6$.
+
+\begin{displayblock}{table}
+\small
+\begin{tabular}{@{}lll@{}}\toprule
+Row & Maximum gaps & Calendar\\ \midrule
+1 & \calendar{2,4,8,16,16}{ABACABADABACABAE}\\
+2 & \calendar{2,6,6,12,12}{ABACADABACAE}\\
+3 & \calendar{2,6,8,10,16}{ABADABACADABAEAC}\\
+4 & \calendar{2,8,8,8,8}{ABACADAE}\\
+5 & \calendar{3,3,6,12,12}{ABCABDABCABE}\\
+6 & \calendar{3,4,5,14,14}{ACABDACBABCAEB}\\
+7 & \calendar{3,4,6,10,16}{ACABDACBAEABCADB}\\
+8 & \calendar{3,4,8,8,8}{ACABDAEB}\\
+9 & \calendar{3,5,5,9,9}{ABCADBACE}\\
+10 & \calendar{3,5,6,7,12}{ABDABCADBAEC}\\
+11 & \calendar{4,4,4,8,8}{ABCDABCE}\\
+12 & \calendar{4,4,6,6,6}{ACBDAEBCADBE}\\
+13 & \calendar{4,5,5,6,10}{ADABCDAEBC}\\
+14 & \calendar{5,5,5,5,5}{ABCDE}\\
+\bottomrule\end{tabular}
+\caption{Five-spoke star calendars of period at most sixteen for the gap vectors in~\cite[Table~1]{supp-pin}.}\label{tab:five}
+\end{displayblock}
+\stephead{Shortest deadline two.}
+Here $b\ge4$. If $b\le5$, the last three rates sum to at most $2/15$, forcing $c\ge8$ and $h\ge16$ (row~1). When $b=6$ we have $h>12$, so row~2 applies. The same row covers $b=7$ and $h\ge12$. If $b=7$ and $h\le11$, then $1/c+1/h<4/21$ forces $c=h=11$, leaving $e\ge16$ (row~3). Row~4 covers $b\ge8$.
+
+\stephead{Shortest deadline three.}
+For $a=b=3$ we have $c>6$ and $h>12$ (row~5). If $a=3$ and $b=4$, the last three rates sum to at most $1/4$. Thus $c\ge5$, with $h>20$ when $c=5$ (row~6). For $c\in\{6,7\}$ we have $h\ge10$. Row~5 applies again if $h\ge12$. A smaller $h$ leaves so little capacity for $E$ that $1/e\le1/4-1/7-1/11<1/16$, giving row~7. Row~8 covers $c\ge8$.
+
+When $a=3$ and $b\ge5$, row~8 covers $c\ge8$ and row~9 covers $h\ge9$. Otherwise $7\le h\le8$ since $h\le6$ would imply $1/b+1/c+1/h\ge1/2$, leaving no positive rate for $E$. Here $c=5$ would give $1/b+1/c+1/h\ge2/5+1/8>1/2$. Thus $6\le c\le7$ and $1/e\le1/2-2/7-1/8<1/11$, giving row 10.
+
+\stephead{Shortest deadline at least four.}
+For $a=4$, rows~11 and~12 cover $h\ge8$ and $c\ge6$, respectively. Otherwise $c\le5$ and $h\le7$. If $b=4$, then $1/c+1/h\ge1/5+1/7>1/3$, contradicting the clique bound. Hence $b=c=5$, so $1/h+1/e\le11/60$. This gives $h\ge6$ and $1/e\le11/60-1/7<1/10$ (row~13). Finally, row~14 covers $a\ge5$.
+
+Every schedule constructed in Appendices A and B has period at most eight. Five pairwise incident edges in a simple graph share a vertex, so only a five-spoke star can require a longer period. This completes the proof of Theorem~\ref{classification}.
+\newpage
+\section{Sharp period bounds and minimal obstructions}
+\begin{proposition}
+Both period bounds in Theorem~\ref{classification} are sharp, even on connected bipartite graphs.
+\end{proposition}
+\begin{proof}
+The five-spoke star with deadlines $(2,5,8,240,240)$ on $A,B,C,D,E$ has density $5/6$. Indeed, a matching contains at most one spoke, so the density equals the sum of the five rates.
+
+The second graph has four spokes $A,B,C,D$ of deadlines $(2,4,24,24)$ and an edge $E$ of deadline 24 attached at the tip of $C$. The spokes alone have density $5/6$. Pairing $E$ with $D$ in their fractional cover preserves this value.
+
+Repeating the rows of \tabref{periods} gives schedules of periods 16 and eight, respectively.
+\begin{displayblock}{table}
+$\begin{array}{@{}*{16}{c}@{}}
+A&B&A&C&A&B&A&D&A&B&A&C&A&B&A&E\\
+A&B&A&C&A&B&A&DE
+\end{array}$
+\caption{On the five-spoke star $D$ and $E$ require separate days. In the second graph they share the eighth day, completing the shorter period.}\label{tab:periods}
+\end{displayblock}
+
+The deadlines of $A$ and $B$ limit how often the other spokes can occur. In a schedule of period $t$, a day is \emph{marked} if it serves a spoke other than $A$ or $B$. In the second graph $E$ is not a spoke. Two marked days cannot be consecutive, since $A$ has deadline two. If they were two or three days apart, $A$ would have to occur immediately before and after each of them. This would exclude $B$ from the day before the first marked day through the day after the second, a run of at least five days. Yet $B$ has deadline five in the first graph and four in the second.
+
+Marked days are therefore at least four days apart, including across period boundaries. Their cyclic gaps sum to $t$, so there are at most $t/4$ marked days per period. In the first example $C$ occurs at least $t/8$ times per period, and $D$ and $E$ each require a further day. In the second example $C$ and $D$ require distinct days. Thus the respective bounds are
+\[
+  \frac{t}{4}\ge \frac{t}{8}+2 \quad\Longrightarrow\quad t\ge16,
+  \qquad
+  \frac{t}{4}\ge 2 \quad\Longrightarrow\quad t\ge8. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+The small star cases were settled earlier~\cite{supp-ding,supp-pin}. The lower bounds also follow from~\cite[Table~1 and Section~7]{supp-pin}. A shorter period would yield a schedule for $(2,5,8,15,15)$ or, on the four spokes, $(2,4,7,7)$, since no cyclic gap exceeds the period. In each case every gap vector of the corresponding size in their Table~1 exceeds at least one deadline.
+\end{remark}
+
+\stephead{Density and size.}
+By Theorem~\ref{classification}, at $d\le5/6$ every infeasible instance with at most five edges has exactly five and satisfies $d>3/4$. The densities in Proposition~\ref{first} approach $3/4$ as $M$ grows. Both examples of Section~\ref{base} also minimise the number of vertices. Indeed, any graph on at most four vertices embeds in $K_4$, whose edges fall into three pairs of opposite edges. An edge of shortest deadline from each nonempty group gives at most three pairwise incident tasks of total rate at most $d$. In their schedule from Appendix~A, each visit can serve the entire group.
+
+In a bipartite graph the conflict neighbours of each edge split into two cliques, one per endpoint, with no cross edges. This excludes II--IV, where the neighbourhood of $Z$ is connected but incomplete. In I a chordless five-cycle of conflicts forces a five-cycle in $G$, as successive conflicts use opposite ends. With the optional conflict, $Y,B,Z$ are three spokes, and $A,X$ attach to the tips of $Y,Z$ and meet at a new vertex. Thus the square with one leaf is the only bipartite obstruction up to isolated vertices and the choice of $M$. Its density is exactly $5/6$.
+
+\newpage
+\section{\texorpdfstring{The first failed tests for $G_1,G_2,G_3$}{The first failed tests for G1, G2, G3}}\label{supp-short}
+In each case of \tabref{supp-short}, the prescribed visit to $X$ falls on day zero. The interval extends one day beyond each end of the corresponding block in Figure~3 of the article. The numbers in parentheses give the deadlines.
+\begin{displayblock}{table}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+& $A$ & $B$ & $C$ & $D$ & $E$ & $F$ & $X$ & Days\\\midrule
+$G_1$ & $oa(3)$ & $ax(3)$ & $oc(4)$ & $od(7)$ & $oe(10)$ & & $ox(140)$ & $[-5,5]$\\
+$G_2$ & $oa(2)$ & $db(2)$ & $bx(3)$ & $od(5)$ & $oe(8)$ & & $ox(120)$ & $[-4,4]$\\
+$G_3$ & $oa(2)$ & $ab(3)$ & $bc(3)$ & $od(4)$ & $bx(6)$ & $of(19)$ & $ox(60)$ & $[-10,10]$\\
+\bottomrule
+\end{tabular}
+\caption{A visit to $X$ on day zero forces ten days without $E$ in $G_1$, eight without $E$ in $G_2$ and nineteen without $F$ in $G_3$. Each absence violates the corresponding deadline.}\label{tab:supp-short}
+\end{displayblock}
+
+\stephead{$G_1$. Ten days without $E$.}
+Neither $A$ nor $B$ occurs on day zero. Since they conflict and both have deadline three, each of the pairs $\{-2,-1\},\{-1,1\},\{1,2\}$ contains one visit to each edge. Up to reflection, $A$ occurs at $-1,2$ and $B$ at $-2,1$. In $[-1,2]$ only day 1 remains for $C$. Thus $o$ is occupied throughout $[-1,2]$.
+
+The three days $[-4,-2]$ must serve $A,C,D$ by the windows $[-4,-2],[-3,0],[-4,2]$, respectively. Likewise $[3,5]$ must serve $A,C,D$ by the windows $[3,5],[2,5],[-1,5]$. All three use $o$. Hence $E$ misses the ten days $[-4,5]$.
+
+\stephead{$G_2$. Eight days without $E$.}
+The central visit to $X$ forces $A$ on both neighbouring days and $C$ on at least one of them, say day 1 by symmetry. Then $B$ occurs on days 0 and 2, so $D$ misses $[-1,2]$. Its deadline forces visits at $-2,3$ and hence visits to $A$ at $-3,-1,2,4$. Together with $A$ at 1 and $X$ at 0 these occupy $o$ on all eight days $[-3,4]$, excluding $E$.
+
+\stephead{$G_3$. Nineteen days without $F$.}
+A day carrying $X$ or $F$ is \emph{special}. As in the tree construction of~\cite{supp-tree}, a special day $t$ forces $A$ on each adjacent day in the block. If the block contains $[t-3,t+3]$, the four-day windows for $D$ force $D$ at $t\pm2$, hence $A$ at $t\pm3$. This leaves only $t,t\pm2$ for $B$ in its three-day windows. Near an endpoint the argument still works in one direction. For example, on $[t-1,t+3]$ the visits to $A$ at $t-1,t+1$ force $D$ at $t+2$ and hence $A$ at $t+3$. Thus $B$ must occur at $t$ and $t+2$.
+
+Since day zero is special, $B$ occurs at $-2,0,2$, forcing $C$ at $-1,1$. Hence $E$ misses $[-2,2]$ and occurs at 3. Now $B$ at 2 and $E$ at 3 force $C$ at 4 and therefore $B$ at 5. Consecutive visits to $B$ would exclude $A$ for two days, so $B$ misses 6.
+
+Among days 1 to 9, the first three carry $A,D,A$. Day 4 cannot be special since $B$ misses it. A special day at 5, 6 or 8 would force $B$ at 3, 4 or 6 respectively, all of which are excluded.
+
+Only days 7 and 9 remain. If either is special, $B$ must occur on both. Together with $B$ at 5 this forces $C$ at 6 and 8. Since $C$ occurs at 4, every day in $[4,9]$ now excludes $E$, a contradiction.
+
+Thus none of days 1 through 9 can be special. By reflection the same holds on the left. The central $X$ excludes $F$, so $F$ misses all nineteen days in $[-9,9]$.
+\newpage
+\section{\texorpdfstring{Local obstructions for $\alpha$ and $\beta$}{Local obstructions for alpha and beta}}\label{seven}
+For the graph in \tabref{seven} (Section~3.1 of the article), no locally valid 39-day block in $\alpha$ can have $B$ at its centre. In $\beta$ no locally valid 37-day block can have $E$ at its centre.
+\begin{displayblock}{table}
+$\begin{array}{c|rrrrrrr}
+      &A&B&C&D&E&F&G\\\hline
+ \text{edge} &02&04&13&14&23&24&34\\
+ \alpha&2&8&4&5&11&6&3\\
+ \beta &2&11&3&4&8&5&6
+\end{array}
+\qquad
+\begin{array}{c}
+\text{Maximal matchings}\\[3pt]
+ AC,\ BC,\ AD,\ BE,\\
+ DE,\ CF,\ AG
+\end{array}$
+\caption{Each pair of digits denotes an edge. The largest deadline belongs to $E$ in $\alpha$ and to $B$ in $\beta$.}\label{tab:seven}
+\end{displayblock}
+Adding compatible visits preserves local validity, so each day may be assumed to carry a maximal matching. Since $A$ has deadline two, days without $A$ cannot be consecutive. The \emph{depth} of a day is the number of days on its shorter side. For an edge absent on day zero, the distances to its nearest visits on the left and right sum to at most its deadline. This remains true with a virtual visit one day beyond each end, since all intervening days lie inside the block.
+
+In $\alpha$ a central $B$ requires an $E$ within five days, since $E$ has deadline eleven. The visits on either side of this $E$ limit how far the block can extend. In $\beta$ the roles of $B$ and $E$ are reversed.
+
+\stephead{Separation of $B$ and $E$ in the interior.}
+Suppose $BE$ occurs on day zero at depth at least three. Both adjacent days carry $A$ and hence exclude $F$. In $\alpha$, each side needs $G$ within two days. If $F$ occurs at distance two, say on the right, days 1 and 2 carry $AG,CF$. Thus $D$ must occur on day $-1$ or $-2$. These two days must serve $D$ and $G$, so $C$ misses $[-2,1]$.
+
+Otherwise the deadline of six forces $F$ on both days $-3$ and 3. On at least one side, say the right, $C$ occurs within two days. Then $C,G$ fill days 1 and 2. Thus $D$ must occur at $-1$, forcing $G$ at $-2$ and hence at 1. Again $C$ misses $[-2,1]$.
+
+In $\beta$, $F$ occurs at distance two or three on each side and $C$ occurs on at least one adjacent day, say day 1. Since $D$ has deadline four, $C,F,D$ fill days 1 to 3. Thus $G$ and $D$ occupy days $-2$ and $-1$, leaving $[-2,0]$ without $C$. This excludes $BE$ in both assignments at depth at least three.
+
+\stephead{The two sides of $E$ in $\alpha$.}
+A visit to $E$ at depth at least six occurs in $DE$. On each side the days are numbered outwards from this visit. Let $b,f$ be the distances to the nearest $B,F$ on one side and $b',f'$ the corresponding distances on the other. The deadlines give
+\[
+                     b+b'\le8,\qquad f+f'\le6 .
+\]
+All four distances are at least two, since both adjacent days carry $A$. Thus all four visits lie inside the block. On either side $B$ and $F$ are at least two days apart, since they conflict and both exclude $A$.
+
+If $F$ comes first on both sides, then $b,b'\ge4$, forcing $b=b'=4$ and $f=f'=2$. If $B$ comes first on one side, say $b<f$, then $f\ge4$. Hence $f=4$, $b=2$ and $f'=2$.
+
+On each side day 2 therefore carries $BC$ or $CF$, forcing $G$ on day 1. When $B,F$ occupy days 2 and 4 in either order on a side of length at least thirteen, $G$ is due on day 3. This leaves only day 5 for $D$ in $[1,5]$, forcing $G$ on day 6.
+\begin{displayblock}{table}
+\alphadays
+\caption{Candidate continuations after $DE$ in $\alpha$. The first row cannot extend to day 13.}\label{tab:alpha}
+\end{displayblock}
+If the first row of \tabref{alpha} extended to day 13, the depth bound would exclude $BE$ through day 10. Since $B,F,D$ are due by day 10 and $E$ by day 11, the visits to $B,F,E$ need three distinct days without $A$ in $[7,11]$. These must be 7, 9 and 11, with $E$ last. Days 8 and 10 must then carry $G$, leaving no day for $D$. Hence a side with $B$ on day 2 has length at most twelve.
+
+\newpage
+\stephead{Excluding a central $B$ in $\alpha$.}
+At depth at least thirteen, $E$ forces the second row of \tabref{alpha} on both sides. If the right side reaches day 23, $F$ is due on 7 or 8, excluding $B$ and $E$ on both days. The next $E$ occurs on day $h$ with $9\le h\le11$.
+
+More than twelve days precede this second $E$, so $F$ comes first on its left, at $h-2$. If $F$ came first on both sides, $B$ would occur at $h-4$, impossible on days 5 to 7. Thus $B$ comes first on the right, at $h+2$. At most twelve days can follow $h$, so $23\le h+12$ forces $h=11$.
+
+Now $F$ at 9 excludes $B$ on days 8 to 10, and $DE$ at 11 excludes it on 11 and 12. Together with days 5 to 7 this gives eight consecutive days without $B$.
+
+A central $B$ at depth 19 requires an $E$ within five days, at depth at least 14. The second row puts them four days apart, giving $E$ a side of length $19+4=23$, a contradiction.
+
+\stephead{The interval between visits to $B$ in $\beta$.}
+For a visit to $B$ at depth at least three, the two distances to $F$ are at least two and sum to at most five. Thus $F$ occurs on day 2 or 3 on each side. Since $B,E,F$ all exclude $A$, this leaves no $E$ within three days. Both distances to $E$ must equal four by its deadline of eight, counting virtual visits.
+
+If day 4 lies in the block, $E$ at 4 forces $F$ at 2. If the side reaches day 7, $F$ is next due on 6 or 7, excluding $B$ and $E$ on days 5 to 7. With at least 14 days on the right, the next $B$ falls on day $h$ with $8\le h\le11$. It has depth at least three, forcing $E$ at $h-4$. Only day 4 is possible, so $h=8$.
+
+Days 2 and 6 carry $F$ and day 4 carries $DE$. The four-day windows for $D$ require it on 1 or 3 and on 5 or 7. The window $[3,5]$ forces $C$ on 3 or 5. If $D$ occurs on 3, then $C$ occurs on 5 and $D$ on 7, leaving no $G$ on days 2 to 7. Reflection excludes $D$ on 5. Thus $D$ occurs on 1 and 7, leaving days 3 and 5 for $C$ and $G$.
+\begin{displayblock}{table}
+\betadays
+\caption{The second row on one side of $B$ and either row on the other give a gap of at least eight days between visits to $G$.}\label{tab:beta}
+\end{displayblock}
+\stephead{Excluding a central $E$ in $\beta$.}
+At depth at least fourteen, \tabref{beta} applies on both sides of $B$. The distances to $G$ sum to at most six, so both are three. If the right side reached day 22, the table would apply again from day 8. The next $G$ after day 3 would fall on day 11 or 13, violating its deadline of six.
+
+A central $E$ at depth 18 forces a $B$ within five days, hence at depth at least 13. The distance must then be four, giving $B$ depth 14 and $18+4=22$ days on one side, a contradiction.
+\begingroup
+\small
+\par\smallskip\noindent\textbf{Use of AI tools.}\enspace
+ChatGPT and Codex were used to develop and review the mathematical
+arguments, check the references, and prepare the manuscript and
+the accompanying scripts.
+
+\par\smallskip\noindent\textbf{License.}\enspace
+This supplement is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The software is licensed under \href{https://opensource.org/license/mit}{MIT}.
+\par\endgroup
+
+\begin{thebibliography}{99}\small
+\pdfbookmark[1]{References}{supp-refs}
+\setlength{\itemsep}{3pt plus 1pt}\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{supp-ding}
+Wei Ding.
+\emph{A branch-and-cut approach to examining the maximum density guarantee for pinwheel schedulability of low-dimensional vectors}.
+Real-Time Systems \textbf{56} (2020), 293--314. \href{https://doi.org/10.1007/s11241-020-09349-w}{doi:\nolinkurl{10.1007/s11241-020-09349-w}}.
+
+\bibitem{supp-pin}
+Leszek G\k{a}sieniec, Benjamin Smith and Sebastian Wild.
+\emph{Towards the 5/6-Density Conjecture of Pinwheel Scheduling}.
+ALENEX 2022, SIAM, 91--103. \href{https://doi.org/10.1137/1.9781611977042.8}{doi:\nolinkurl{10.1137/1.9781611977042.8}}. See
+\href{https://arxiv.org/pdf/2111.01784v1#page=3}{arXiv:2111.01784v1}, Table~1 and Section~7.
+
+\bibitem{supp-fun}
+Leszek G\k{a}sieniec, Benjamin Smith and Sebastian Wild.
+\emph{Polyamorous Scheduling}.
+FUN 2024, LIPIcs \textbf{291}, article 15. \href{https://doi.org/10.4230/LIPIcs.FUN.2024.15}{doi:\nolinkurl{10.4230/LIPIcs.FUN.2024.15}}.
+
+\bibitem{supp-mack}
+Gabriel Alan Mack.
+\emph{The 5/6-Poly-Density Question has answer no (Lean-verified)}.
+Version 1.1, Zenodo, 12 October 2026. \href{https://doi.org/10.5281/zenodo.23320182}{doi:\nolinkurl{10.5281/zenodo.23320182}}.
+\href{https://github.com/GabeeeM/poly-density-5-6/blob/v1.1/README.md}{Proof},
+\href{https://github.com/GabeeeM/poly-density-5-6/blob/v1.1/reproduce.jl#L100-L157}{code} and
+\href{https://github.com/GabeeeM/poly-density-5-6/blob/v1.1/output.txt}{results}.
+
+\bibitem{supp-tree}
+Math with AI (curated by muhammadsqlan).
+\href{https://github.com/muhammadsqlan/math-with-ai/blob/752dcb6187e45a4a07614a8681878cc79da15d49/results/1055/audit/report.md}{\emph{An eighteen-day obstruction in polyamorous scheduling}}.
+Open Math 1055, December 2026.
+
+\end{thebibliography}

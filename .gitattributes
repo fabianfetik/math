@@ -6,3 +6,5 @@
 /interval-schedules/v1/** -text
 /ewens-common-sums/v1/** -text
 /ferrers-ideals/v1/** -text
+/local-feasibility/v1/** -text
+/pinwheel-density/v1/** -text

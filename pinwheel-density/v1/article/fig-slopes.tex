@@ -1,0 +1,34 @@
+% Compare a ray with the dashed parent in each panel. Five later grid
+% values before omissions. Both fans extrapolate to x=-55 locally.
+% The parent in w has slope 3/2. Enlarge 1/P to 1/2 for visibility.
+% In nu the vertical unit is 36/105 times the horizontal unit.
+\begin{tikzpicture}[illustration]
+  \node[paneltitle,anchor=base] at (32,0) {Child rays (schematic)};
+  \node[paneltitle,anchor=base] at (117,0) {Slopes in the new coordinates};
+  \foreach \offset/\ordinate/\abscissa in {0/w_2/w_1,84/\nu_2/\nu_1}{
+    \begin{scope}[shift={(\offset,0)}]
+      \draw[guide,->] (0,32) -- (0,4) node[left=1mm] {$\ordinate$};
+      \draw[guide,->] (5,37) -- (55,37) node[right=1mm] {$\abscissa$};
+      \ifnum\offset=0
+        \def\start{24}\def\finish{9}\def\gap{1.458333}
+      \else
+        \def\start{18}\def\finish{18}\def\gap{4.5}
+      \fi
+      \draw[cut] (5,\start) -- (50,\finish);
+      \foreach \i in {-3,-2,2,3}
+        \draw[figMuted] (5,\start-4*\i*\gap/7) -- (50,\finish-\i*\gap);
+      \draw[figBlue,line width=1.2pt] (5,\start-4*\gap/7) -- (50,\finish-\gap);
+      \fill[figBlue] (50,\finish-\gap) circle[radius=.65mm];
+    \end{scope}
+  }
+  \node[anchor=west,text=figBlue] at (52,7.54) {$vt$};
+  \draw[guide] (50,9) -- (57,16);
+  \node[anchor=west] at (58,16) {$v$};
+  \foreach \i/\num/\den in {-3/-3/8,-2/-1/4,2/1/4,3/3/8}
+    \node[anchor=west] at (136,18-4.5*\i) {$\num/\den$};
+  \node[anchor=west,text=figBlue] at (136,13.5) {$t=1/8$};
+  \node[anchor=west] at (136,18) {$0$};
+  \draw[intervention,->] (65,18) -- (77,18);
+  \node[anchor=base] at (32,45) {$w_2/w_1=a_v+t/P$};
+  \node[anchor=base] at (117,45) {$\nu_2/\nu_1=P(w_2/w_1-a_v)=t$};
+\end{tikzpicture}

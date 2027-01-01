@@ -1,0 +1,611 @@
+% Run pdfLaTeX twice on main.tex. The supplement follows the article.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs,graphicx,xcolor}
+\usepackage{caption}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdflang={en-GB},pdfdisplaydoctitle=true}
+\urlstyle{same}
+
+\input{font-licenses}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000
+\clubpenalty=10000
+\allowdisplaybreaks[1]
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\stephead}[1]{\par\addvspace{3pt plus 1pt minus 1pt}%
+  \noindent\textit{#1}\enspace\ignorespaces}
+
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\hypersetup{pdftitle={Local feasibility in Polyamorous Scheduling},pdfauthor={Fabian Fetik},pdfsubject={Centred tests for recurring matchings}}
+\title{Local feasibility in Polyamorous Scheduling}
+\author{Fabian Fetik}
+\date{31 December 2026}
+\newcommand{\calendar}[2]{$#1$ & \texttt{#2}}
+\input{poly-figures}
+\raggedbottom
+\begin{document}
+\maketitle
+\bookmark[level=0,page=1]{Local feasibility in Polyamorous Scheduling}
+\begin{abstract}
+In Polyamorous Scheduling, each edge $e$ of a graph has a positive integer deadline $f_e$. A schedule is a sequence of matchings in which each edge $e$ occurs at least once in every $f_e$ consecutive days.
+
+A finite block of matchings is locally valid if the same condition holds for every window contained in the block. Suppose each edge can occur on the middle day of some locally valid block. Different edges may use different blocks. How long must these blocks be to guarantee a schedule?
+
+When the poly density is at most $5/6$, the sharp bound for graphs with up to seven edges is 39 days. With eight edges no uniform bound exists. On a seven-cycle with suitable deadlines, a schedule on the integers allows a pendant edge to be inserted once, yet no such schedule allows two insertions.
+
+For bipartite graphs with at most eight edges, the sharp length is 15 days when the poly density is strictly below $5/6$. Allowing equality raises it to 105 days. A tree attains this bound. We prove the finite upper bounds with computer assistance. For graph classes closed under edge deletion and with a bounded number of edges, we characterise when a uniform test length exists at a given poly density bound. If no such length exists, the required length grows linearly with the largest allowed deadline.
+\end{abstract}
+
+\section{Local feasibility}\label{intro}
+The path in Mack's example~\cite{mack} admits a schedule of period four, shown in \figref{path}. If the dashed edge $Z=qs$ has deadline $M=1\,000\,000$, the first $999\,999$ days of this schedule satisfy every window condition. No window of length $M$ fits in the block.
+\begin{displayblock}{figure}
+\pathdiagram
+\caption{Repeating $AD,BE,A,E$ meets all four path deadlines and omits the dashed edge $Z$.}\label{fig:path}
+\end{displayblock}
+Yet the enlarged graph admits no schedule. If $Z$ occurs on day $i\ge1$, both $A$ and $E$ must occur on days $i-1$ and $i+1$. Neither inner edge can occur on any of these three days. Both are therefore due on day $i+2$, but they share the vertex $r$.
+
+These four days fit inside a five-day block centred on a visit to $Z$. How many days on either side of a visit suffice to detect infeasibility in general? In Section~\ref{single} a single visit is compatible with every other deadline on the whole integer line, yet a second visit is impossible.
+
+Throughout, $G=(V,E)$ is a finite simple undirected graph with positive integer deadlines $f_e$ on its edges. A \emph{schedule} is a sequence of matchings on days $0,1,\dots$ in which each edge $e$ occurs at least once in every $f_e$ consecutive days. An instance is \emph{feasible} if it admits a schedule. A finite list of matchings is a \emph{calendar}. It is \emph{locally valid} if, for each edge $e$, every window of $f_e$ days within the calendar contains a visit to $e$. A deadline longer than the block imposes no condition.
+
+\newpage
+\subsection{Two tests for feasibility}
+For each positive odd integer $l$, the condition $C_e(l)$ means that some locally valid block of $l$ days has $e$ on its middle day.
+\begin{itemize}
+\item The \emph{separate test} asks for $C_e(l)$ for every edge $e$. Each edge may use its own block.
+\item We call an edge of largest deadline a \emph{maximum}. The \emph{maximum test} requires both $C_z(l)$ and feasibility of $G-z$ for one chosen maximum $z$. Ties may be broken arbitrarily.
+\end{itemize}
+Every feasible instance passes both tests at every odd length, since a sufficiently late visit to each edge supplies the required centre. The converse asks whether passing a test guarantees a schedule. The blocks used to pass the test need not extend to one.
+
+When $M=12$ in \figref{path}, every twelve days must include at least six visits each to $A$ and $E$, three each to $B$ and $D$, and one to $Z$. Ten matchings suffice to meet these counts. In the notation $AD=\{A,D\}$, three copies each of $AD,BE,AE$ and one of $Z$ give the required visits. Ten are necessary since $A,B,Z$ meet at $q$. The counts leave two days to spare, yet no ordering works indefinitely.
+
+The \emph{poly density} measures the fraction of time needed to cover the required rates without regard to order. With $\mathcal M$ the set of matchings and $r_e=1/f_e$, it is
+\[
+ d=\min\left\{\sum_{Q\in\mathcal M}w_Q :
+      w_Q\ge0,\quad\sum_{Q\ni e}w_Q\ge r_e\quad(e\in E)\right\}.
+\]
+
+\begin{theorem}\label{main}
+Suppose $d\le5/6$. For graphs with one to $m$ edges, \tabref{bounds} gives the least positive odd lengths at which each test implies feasibility. The symbol $\infty$ means that no length works uniformly over the deadlines.
+\begin{displayblock}{table}
+\begin{tabular}{@{}c cc cc@{}}
+\toprule
+&\multicolumn{2}{c}{All graphs}&\multicolumn{2}{c}{Bipartite graphs}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$m$ & Separate & Maximum & Separate & Maximum\\ \midrule
+5 & 5 & 5 & 5 & 5\\
+6 & 11 & 11 & 9 & 9\\
+7 & 39 & 47 & 21 & 21\\
+8 & $\infty$ & $\infty$ & 105 & 105\\
+$\ge9$ & $\infty$ & $\infty$ & $\infty$ & $\infty$\\
+\bottomrule
+\end{tabular}
+\caption{Sharp test lengths in days for at most $m$ edges and $d\le5/6$. For general graphs with $m=7$, the maximum test needs eight more days than the separate test.}\label{tab:bounds}
+\end{displayblock}
+For bipartite graphs with one to eight edges, restricting the density to $d<5/6$ reduces both sharp lengths from 105 to 15.
+\end{theorem}
+
+A single infeasible instance in Section~\ref{gap} passes the separate test at 37 days and the maximum test at 45. It accounts for both lower bounds in the seven-edge row, since the next odd lengths are 39 and 47. The difference of eight days is as large as the second largest deadline permits.
+
+The bipartite bound of 105 days concerns the location of a visit. The tree in Section~\ref{tree} admits a valid block of 123 days, but its edge of largest deadline cannot occur in the middle of any 105-day block.
+
+\stephead{Successive maximum tests.}
+For $d\le5/6$ and at most seven edges, feasibility can be decided by adding edges in order of nondecreasing deadline. Each new edge is then a maximum. Five days suffice for each of the first five tests, 11 for the sixth and 47 for the seventh. Each success establishes the deletion hypothesis for the next test, and all subgraphs satisfy the density bound.
+
+\newpage
+\subsection{Poly density}
+The definition of $d$ uses the matching-cover formulation in~\cite[Sections~6.1--6.2]{fun}. For nonempty $E$ its value agrees with the matching score in~\cite[Definitions 2.2 and 4.4]{poly}. There the density is the maximum of $1/F(z)$ over probability vectors on $E$, where $F(z)=\max_Q\sum_{e\in Q}z_e f_e$. Maximal matchings suffice since the terms are nonnegative. By linear programming duality, $d$ is the maximum of $s=\sum_e r_e y_e$ over $y\ge0$ with $\sum_{e\in Q}y_e\le1$ for every $Q$. For $s>0$ the vector $z_e=r_e y_e/s$ satisfies $F(z)\le1/s$. Conversely $y_e=z_e f_e/F(z)$ is feasible with $s=1/F(z)$. See also~\cite[Section~2.2]{cover} for covers in general set systems.
+
+If every matching meets $S\subseteq E$ in at most $b$ edges, summing the cover constraints gives
+\begin{equation}\label{rank}
+                 \sum_{e\in S}r_e\le b d .
+\end{equation}
+In particular the load $\ell(v)=\sum_{e\ni v}r_e$ at any vertex is at most $d$. For bipartite graphs equality holds at a vertex of maximum load. Indeed, if $N$ clears the denominators of the rates, replacing each edge $e$ by $Nr_e$ parallel copies gives a bipartite multigraph of maximum degree $N\max_v\ell(v)$. By K\H{o}nig's edge colouring theorem its edges partition into that many matchings, each of which receives weight $1/N$ in the cover.
+
+Biktairov et al.~\cite[Theorem~1.2 and Question~6.1]{poly} proved that $d\le1/4$ suffices for feasibility and asked whether $5/6$ suffices. On stars the problem reduces to Pinwheel Scheduling and the answer is yes~\cite[Theorem~1]{kawa}. Mack~\cite{mack} answered their question negatively for general graphs. In his example the load at $q$ gives $d\ge3/4+1/M$. Equality follows by assigning weight $1/4$ to each of $AD,BE,AE$ and $1/M$ to $Z$. Taking $M=2^k$ for $k\ge4$ shows that no bound greater than $3/4$ suffices even when all deadlines are powers of two.
+
+\section{A five-day obstruction}\label{five}
+At $d=5/6$ a bipartite graph with 22 edges admits a valid block of 17 days but none of length 18~\cite{tree}. For the first row of \tabref{bounds}, the square with one leaf in \figref{five} suffices.
+\begin{proposition}\label{second}
+Let $X=pq,A=qr,Y=rs,Z=sp$ form a cycle and let $B=st$ be a pendant edge. If $X,A,Y,Z,B$ have deadlines $3,2,4,M,2$, respectively, with $M\ge12$, then the instance is bipartite, has density $5/6$ and fails $C_Z(5)$.
+\end{proposition}
+\begin{displayblock}{figure}
+\seconddiagram
+\caption{The square marks the prescribed visit to $Z$, dots mark forced visits and crosses mark exclusions. The three crosses in the last row violate the deadline of $X$.}\label{fig:five}
+\end{displayblock}
+\begin{proof}
+The bipartition is $\{p,r,t\},\{q,s\}$. The loads at $q$ and $s$ are $5/6$ and $3/4+1/M$, respectively. All other loads are smaller than $5/6$.
+
+The occurrence of $Z$ forces $B$ on days $-1$ and $1$, excluding $Y$ throughout $[-1,1]$. Thus $Y$ must occur on days $-2$ and $2$. Since $A$ meets $Y$ and has deadline two, it must occur on days $-1$ and $1$. Together with $Z$ it excludes $X$ for three consecutive days.
+\end{proof}
+
+The block $XB,AZ,XB$ centres $Z$ in three days. Alternating $XY$ and $AB$ supplies the other centres and a schedule after deleting $Z$. Thus both tests accept this infeasible instance at length three.
+
+\newpage
+\stephead{The deletion hypothesis.}
+Extending the pendant edge $B$ of Proposition~\ref{second} by an edge $W$ of deadline $M+1$ preserves bipartiteness and the maximum load $5/6$. The deletion of $W$ leaves the five-edge obstruction. Yet for every odd $l<M$ the alternation of $XYW$ and $AB$ supplies a block of length $l$ centred on $W$ with no visit to $Z$. Thus $C_W(l)$ alone can hold for arbitrarily large $l$ even at a unique maximum.
+
+By Corollary~4 of the supplement, if $d\le5/6$ and there are at most five edges, $C_z(5)$ alone decides feasibility for any choice of maximum $z$.
+
+\section{Lower bounds on six and seven edges}\label{sharp}
+At the lengths in \tabref{short}, no locally valid block can have $X$ at its centre (Appendix~E of the supplement). Shortening the block by two days makes this possible in each case, as \figref{short} shows.
+\begin{displayblock}{table}
+\small
+\begin{tabular}{@{}lllc@{}}\toprule
+& Edges & Deadlines & Length\\\midrule
+$G_1$ & $oa,ax,oc,od,oe,ox$ & $3,3,4,7,10,140$ & 11\\
+$G_2$ & $oa,db,bx,od,oe,ox$ & $2,2,3,5,8,120$ & 9\\
+$G_3$ & $oa,ab,bc,od,bx,of,ox$ & $2,3,3,4,6,19,60$ & 21\\\bottomrule
+\end{tabular}
+\caption{First failing lengths for both tests. The edge order is $A,B,C,D,E,X$ or $A,B,C,D,E,F,X$.}\label{tab:short}
+\end{displayblock}
+The bipartite graphs $G_2,G_3$ have maximum load $5/6$. In $G_1$ the load at $o$ is $5/6$. Assigning the rates of $A,C,D,E,X$ to $A,BC,BD,BE,X$, respectively, gives a cover of this weight.
+\begin{displayblock}{figure}
+\shortblocks
+\caption{The longest blocks centred on $X$ have 9, 7 and 19 days. A dash marks an empty day.}\label{fig:short}
+\end{displayblock}
+Since the deadline of $X$ exceeds each block length, \tabref{deletion} supplies every other centre.
+\begin{displayblock}{table}
+{\small$\begin{array}{ll}
+G_1& BE\ A\ BC\ BD\ A\ BC\\
+G_2& CE\ AB\ CD\ AB\\
+G_3& BF\ AC\ BD\ AE\ AC\ BD\ AC\ AE\ BD\ AC
+\end{array}$}
+\caption{After deletion of $X$, the rows repeat with periods 6, 4 and 10, respectively.}\label{tab:deletion}
+\end{displayblock}
+
+Repeating a calendar gives a schedule exactly when every edge occurs and all cyclic gaps meet the deadlines. In a valid block, each run of absences is shorter than the corresponding deadline. If the vector of current run lengths repeats, the intervening matchings can repeat indefinitely. Only finitely many vectors are possible, so an infeasible instance has bounded block length.
+
+\begin{lemma}\label{crop}
+If $C_e(l)$ fails, every locally valid block has length at most $l+f_e-2$.
+\end{lemma}
+\begin{proof}
+In a locally valid block of length $l+f_e-1$, the middle $f_e$ days contain a visit to $e$. At least $(l-1)/2$ days lie on either side of this visit, so $C_e(l)$ holds.
+\end{proof}
+
+Suppose $G$ is infeasible but $G-z$ is feasible for a maximum $z$. Let $l,u$ be the first odd lengths at which the separate and maximum tests fail, respectively. If $u>l$, some $e\ne z$ fails $C_e(l)$. Then $f_z\le l$, since otherwise a schedule of $G-z$ would supply the missing centre. Applied to a witness of length $u-2$, Lemma~\ref{crop} gives
+\[
+                   u-l\le f_e\le f_z\le l .
+\]
+If $u-l=f_e$, then $f_e$ is even. Each of the middle $f_e-1$ days in this witness centres an $l$-day block, so all omit $e$. Its deadline forces visits at offsets $\pm f_e/2$ from the middle.
+
+\newpage
+\subsection{The gap between the two tests}\label{gap}
+Both assignments of the same seven deadlines in \tabref{rates} lie within the scope of Mack's computational search~\cite{mack}. Here we determine when each test first fails.
+\begin{displayblock}{table}
+$\begin{array}{c|rrrrrrr}
+      &A&B&C&D&E&F&G\\\hline
+ \text{edge} &02&04&13&14&23&24&34\\
+ \alpha&2&8&4&5&11&6&3\\
+ \beta &2&11&3&4&8&5&6
+\end{array}
+\qquad
+\begin{array}{c|rrrrrrr}
+ &AC&BC&AD&BE&DE&CF&AG\\\hline
+ \alpha&21&199&419&131&109&440&880\\
+ \beta&331&21&549&219&111&528&440
+\end{array}$
+\caption{Both covers meet every rate exactly. The matching weights on the right are in units of $1/2640$.}\label{tab:rates}
+\end{displayblock}
+Each pair of digits denotes an edge. Each cover has weight $2199/2640$. Since a matching has at most two edges,~\eqref{rank} gives the same lower bound. Thus $d=733/880<5/6$ in both cases.
+
+\figref{blocks} shows symmetric blocks of 45 days for $\alpha$ and 43 for $\beta$.
+\begin{displayblock}{figure}
+\reflectedblocks
+\caption{All seven edges occur in the middle nine days of both blocks. The squares mark visits to the edges of largest deadline, $E$ in $\alpha$ and $B$ in $\beta$.}\label{fig:blocks}
+\end{displayblock}
+In $\alpha$ each visit in the shaded interval has at least $22-4=18$ days on either side. Thus every edge can be centred in 37 days, and similarly in 35 days for $\beta$. The blocks restrict to every deletion, so the six-edge bound in Section~\ref{finite} gives feasibility after each deletion. For $\alpha$ without $E$ one period is
+\[
+ AD\ AG\ AC\ CF\ AG\ AD\ BC\ AG\ AD\ CF\ AG\ BC .
+\]
+\stephead{Possible middle matchings.}
+The \emph{age} of an edge starts at zero and increases by one each day it is absent. A visit resets it to zero~\cite[p.~15:9]{fun}. A block is valid if and only if each age stays below its deadline. Adding compatible visits preserves validity, so maximal matchings suffice.
+
+Let $R_t$ be the set of age vectors reachable from zero in $t$ valid days using maximal matchings. A maximal matching $Q$ can occur in the middle of $2t+1$ days if and only if some $a,b\in R_t$ satisfy
+\[
+                 a_i+1+b_i<f_i\qquad (i\notin Q).
+\]
+Reading both halves towards the centre gives $a$ and $b$. For $i\notin Q$ the sum counts consecutive absences across the join. For $i\in Q$ the middle visit breaks the run.
+
+\begin{displayblock}{table}
+\small
+\begin{tabular}{@{}crrl@{}}
+\toprule
+Instance & $2t+1$ & $|R_t|$ & Possible maximal middle matchings\\ \midrule
+$\alpha$ & 37 & 261 & $AG,BC,CF,DE$\\
+         & 39 & 247 & $AG,CF,DE$\\
+$\beta$  & 35 & 311 & $AD,AG,BC,CF,DE$\\
+         & 37 & 307 & $AD,AG,BC,CF$\\ \bottomrule
+\end{tabular}
+\caption{At 39 days in $\alpha$ no middle matching contains $B$. At 37 days in $\beta$ none contains $E$.}\label{tab:middle}
+\end{displayblock}
+Both edges excluded in \tabref{middle} have deadline eight. Lemma~\ref{crop} thus bounds the lengths by $39+8-2=45$ and $37+8-2=43$. The blocks in \figref{blocks} attain both bounds, with $B$ in $\alpha$ and $E$ in $\beta$ at offsets $\pm4$. The maximum test first fails at 47 and 45 days, respectively. The accompanying program \texttt{examples.py} recomputes \tabref{middle} and checks the three exclusions in \tabref{short}. Appendices~E and~F of the supplement prove all five exclusions.
+\newpage
+\section{Obstructions to uniform bounds}
+In Pinwheel Scheduling a cycle through a gap edge in the state graph allows a recurring day off~\cite[Section~2]{pin}. To insert an edge here, only its endpoints need to be free. The following examples realise both obstructions of Theorem~\ref{types} with eight edges and $d\le5/6$.
+
+\subsection{Two edges that cannot recur together}\label{pair}
+In any sufficiently long block on the graph in \figref{chords}, an interior visit to $X$ forces two pairs of edges at $p,q$ to alternate every other day. The intervening days carry $bB$, leaving no day for $Y$.
+
+\begin{theorem}\label{two}
+For every $M\ge12$ there is an infeasible eight-edge graph of poly density $3/4+1/M$ in which each edge can be placed at any prescribed position of a locally valid block shorter than $M$. The longest locally valid block has length $M+1$.
+\end{theorem}
+\begin{displayblock}{figure}
+\pairdiagram
+\caption{Either chord can recur every four days if the other is omitted.}\label{fig:chords}
+\end{displayblock}
+\begin{proof}
+The six-cycle $p,a,A,q,B,b,p$ has deadline four on the edges at $p,q$ and deadline two on $aA,bB$. The chords $X=aB$ and $Y=qb$ both have deadline $M$. The load at $a$ is $3/4+1/M$. A cover attaining this bound assigns weight $1/4$ to each of $U,V,W$ and $1/M$ to $R$, where
+\[
+ U=\{pa,Aq,bB\},\quad V=\{pb,Bq,aA\},\quad W=\{aA,bB\},\quad R=\{X,Y\}.
+\]
+Every edge occurs in at least one calendar in \figref{chords}. Shifting the corresponding periodic schedule places that edge anywhere in a block shorter than $M$, since no window for the omitted chord fits in the block.
+
+Suppose $X$ occurs on an interior day $t$ of a block of at least $M$ days. Both $aA,bB$ occur on the adjacent days. Of the two pairs
+\[
+             P=\{pa,Bq\},\qquad Q=\{pb,Aq\},
+\]
+neither can contribute an edge on those days. Also $X$ excludes $P$ on day $t$. If $t+2$ exists, the four days from $t-1$ to $t+2$ force $P$ on $t+2$ and hence $Q$ on $t$. If $t+2$ lies outside the block, the reflected window gives the same conclusion at $t$.
+
+Each pair occupies $p$ and $q$ and excludes both $aA$ and $bB$. Hence $aA$ and $bB$ must occur on each neighbouring day. The opposite pair is forced two days later whenever the four-day window fits, and likewise in reverse. Iterating from $t$ forces alternating pairs every second day right up to the ends. On days of the same parity as $t$, the vertex $q$ is occupied. On the opposite parity, including any endpoint of that parity, $bB$ occurs. Since $Y=qb$, every day rules out $Y$.
+
+In $M+2$ days the middle $M$ require $X$ and hence exclude $Y$ throughout the block, a contradiction. A block of $M+1$ days is possible with $R$ at both ends, $W$ next to each end and $U,V$ alternating in between. Every four days contain both $U,V$, each two-day window meets both deadline-two requirements, and both $M$-day windows contain $R$.
+\end{proof}
+Increasing only the deadline of $X$ gives a unique maximum. The same local witnesses work, and an interior $X$ still precludes $Y$. Thus even a prescribed choice of maximum with feasible deletion gives no uniform length.
+\newpage
+\subsection{An edge that can occur only once}\label{single}
+A visit to $X$ forces $D$ and $A$ on successive days. The pair then recurs every five days.
+
+\begin{theorem}\label{once}
+On the seven-cycle with the deadlines in \figref{cycle}, some schedule on the integers leaves vertex 4 free on one day. No such schedule leaves it free on two days. Adding the pendant edge $X$ with any deadline $M\ge12$ gives an infeasible instance of poly density $5/6$.
+\end{theorem}
+\begin{displayblock}{figure}
+\cyclediagram
+\caption{The five-day pattern repeats outwards from day zero. Restoring $U,V,W$ whenever free gives $ABCX$, $UVW$ and $BDU$ on days $0,1,2$, respectively.}\label{fig:cycle}
+\end{displayblock}
+\begin{proof}
+Deleting vertex $i$ from the cycle leaves a path with a unique perfect matching $Q_i$. With $X$ added to $Q_4$, weights $(7,7,0,15,5,8,8)/60$ on $Q_0,\ldots,Q_6$ give a cover of weight $5/6$. The edges $A,U,C,D,W,B,V$ receive $(13,30,20,15,30,12,30)/60$ and $X$ receives $5/60$. The load at vertex 2 gives equality.
+
+With no deadline on $X$, the three disjoint edges $U,V,W$ of deadline two can be eliminated. Each remaining letter denotes its set of days. None of the sets
+\begin{equation}\label{unions}
+                 A\cup C,\qquad A\cup B,\qquad B\cup D\cup X
+\end{equation}
+contains consecutive days, since they record when $U,V,W$, respectively, are blocked. Conversely, $U,V,W$ can occur whenever free. The only other conflicts are those of $D$ with $C$ and $X$. The pattern in \figref{cycle} satisfies~\eqref{unions} and every cycle deadline.
+
+On the integers every visit to $A$ forces $C$ on the same day, since~\eqref{unions} excludes $C$ on both neighbouring days. If $X$ occurs on day $t$, then $D$ misses $[t-1,t+1]$ and is due at $t\pm2$. Since $D$ conflicts with $C$, neither day can carry $A$. An $A$ at $t+1$ would exclude $B$ at $t$ and $t+2$, while the two visits to $D$ exclude it at $t-1,t+1,t+3$. This leaves five days without $B$. Reflection rules out $A$ at $t-1$, so $A$ and $C$ occur at $t$.
+\stephead{The next pair.}
+A \emph{start} is a visit to $A$ immediately after $D$. \tabref{starts} shows selected forced visits.
+\begin{displayblock}{table}
+\startdays
+\caption{The next pair $D,A$ (bold) ends three or five days after $X$. Successive starts are five days apart.}\label{tab:starts}
+\end{displayblock}
+At a start $t$, the visits to $D$ and $A$ exclude $B$ throughout $[t-2,t+1]$, forcing $B$ at $t+2$. Then $C$ at $t$ and $B$ at $t+2$ leave only $t+2$ for $D$ in $[t,t+3]$.
+
+If $X$ occurs at $t$ or $t$ is a start, then $A$ and $C$ occur at $t$ and $D$ at $t+2$. The window $[t+1,t+3]$ forces $C$ at $t+3$. An $A$ there gives the next start. This can happen only after $X$, since a start at $t$ forces $B$ at $t+2$ and so excludes $A$ at $t+3$.
+
+Suppose $A$ misses $t+3$. By~\eqref{unions}, $A$ at $t$ rules out $A$ at $t+1$, and $C$ at $t+3$ rules it out at $t+2$ and $t+4$. Thus $A$ is due at $t+5$, and $C$ occurs with it. In $[t+3,t+7]$ the visits to $D$ and $A$ leave only $t+5$ and $t+7$ for $B$. A $B$ at $t+5$ would exclude $D$ at $t+4,t+6$ while $C$ excludes it at $t+3,t+5$. Hence $B$ occurs at $t+7$, excluding $D$ at $t+6$. This forces $D$ at $t+4$ and gives a start at $t+5$.
+
+The first start follows $X$ by three or five days. Later starts are five days apart. After $X$ or a start on day $t$, $D$ occurs at $t+2$ and, in a five-day gap, also at $t+4$. Each $D$ excludes $X$ on that day and its neighbours. This covers every day from $t+1$ through the next start.
+
+If vertex 4 were free twice, we could insert $X$ twice. In a one-sided schedule for all eight edges, some age vector must recur. Repeating the intervening segment in both directions would give infinitely many visits to $X$.
+\end{proof}
+
+The block $[1-M,M-1]$ in \figref{cycle} is locally valid since every $M$-day window in it contains day zero. Each edge occurs on day $0$, $1$ or $2$, with at least $M-3$ days on either side. Thus one block supplies all eight centres at length $2M-5$.
+
+\begin{corollary}[Periodic insertion on at most seven edges]\label{recur}
+Let $G$ have at most seven edges including $X$. Fix the other deadlines and assume $d\le5/6$ for some finite deadline on $X$. If a schedule of $G-X$ on the integers admits one insertion of $X$, then some periodic schedule of $G-X$ admits periodic insertions of $X$.
+\end{corollary}
+\begin{proof}
+Raise the deadline of $X$ to at least 40, preserving the density bound. Any 39 days centred on a visit are locally valid since $X$ has no window. Theorem~\ref{main} gives feasibility, and repetition between equal age vectors gives periodicity.
+\end{proof}
+
+\subsection{A characterisation of unbounded test lengths}\label{dichotomy}
+Fix a nonempty set $R$ of \emph{rare} edges. An \emph{ordinary schedule} meets all deadlines outside $R$. Visits to edges in $R$ are optional. In Sections~\ref{pair} and~\ref{single}, $R$ is $\{X,Y\}$ and $\{X\}$, respectively.
+\begin{theorem}\label{types}
+Fix a poly density bound and a class of nonempty graphs of bounded edge count, closed under deletion down to one edge. For either test, no uniform length suffices if and only if some graph in the class admits a set $R$ and deadlines outside $R$ with the following properties. Some common finite deadline on $R$ respects the density bound. No periodic ordinary schedule visits all of $R$. Moreover, one of the following holds.
+\begin{itemize}
+\item $R$ consists of one edge visited by some ordinary schedule on the integers.
+\item $|R|\ge2$ and for each $e\in R$ some periodic ordinary schedule visits all of $R\setminus\{e\}$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Suppose infeasible instances pass at lengths tending to infinity. Take a minimal infeasible subset of each. Separate witnesses restrict to it, and a maximum with feasible deletion must belong to it. Up to isolated vertices and isomorphism there are only finitely many graphs. Pass to a subsequence with a fixed graph and each deadline constant or tending to infinity. Let $R$ contain precisely the latter edges. A periodic ordinary schedule visiting all of $R$ would eventually meet every deadline. The set $R$ is nonempty, since otherwise a long enough block repeats an age vector and gives a periodic schedule.
+
+Raising all deadlines in $R$ to their maximum in one instance preserves the density bound. Deleting any one rare edge leaves a feasible instance by minimality, hence a periodic schedule visiting all the others. A sole rare edge is eventually the unique maximum. Either test gives arbitrarily long blocks centred on it. Since there are finitely many matchings, a diagonal subsequence stabilises on each fixed interval about the centre. Its limit gives the required schedule on the integers.
+
+Conversely, for a sufficiently large common deadline $M$ on $R$, any schedule would yield a periodic one, which is impossible. In the first case the two-sided schedule supplies a block of every odd length $l<M$ about each required visit. In the second case, for each desired centre we can choose a periodic schedule omitting a rare edge other than the one at the centre. In both cases deleting any rare edge leaves a feasible instance for large $M$. Thus both tests pass at every odd length below $M$.
+\end{proof}
+\newpage
+\section{Bipartite graphs with eight and nine edges}\label{bip}
+For bipartite graphs of poly density at most $5/6$, a tree already requires the full 105 days in the eight-edge row of Theorem~\ref{main}. With one more edge no uniform bound survives.
+
+\subsection{An eight-edge tree}\label{tree}
+In \figref{tree} the path $a,p,b$ joins two stars. The labels give the edge names and deadlines.
+\begin{displayblock}{figure}
+\treediagram
+\caption{The deadlines of $G$ and $H$ leave gaps of two or three days between visits to $H$. The leaves at $a$ and $b$ constrain how often each gap can occur.}\label{fig:tree}
+\end{displayblock}
+The loads at $p$ and $b$ are $5/6$. The load at $a$ is smaller by just $1/13338$. The right end of the path, with deadlines $2,3$ leading into a star with deadlines $3,3,6$, also occurs in the larger tree of~\cite{tree}. Here the four leaves at $a$ impose a second restriction on the spacing of visits to $H$.
+
+\begin{proposition}\label{treeresult}
+The longest locally valid block on the tree has 123 days. The longest odd block centred on $D$ has 103 days, and each other edge can also be centred in a block of this length. Deleting $D$ leaves a feasible instance.
+\end{proposition}
+\begin{proof}
+The two rows of \tabref{tree} give the edges used at $a$ and $b$ on days 0 through 61.
+\begin{displayblock}{table}
+\small
+\begin{tabular}{@{}c@{\quad}l@{}}
+$a$ & \texttt{AGBGCGAGGD GGAGGBGGAG AGGCGAGBGG AGDGGAGBGA GGCGAGGBGA GDGGAGBGGA GC}\\
+$b$ & \texttt{EFHEHEHFEH EEHFEHEFHE HEFHEHEHFE HEHEFHEHEH FEHEHEFHEH EHFEHEHEFH EH}
+\end{tabular}
+\caption{Reflection about day 61 gives a block of 123 days. Spaces separate groups of ten days.}\label{tab:tree}
+\end{displayblock}
+For $A$ through $H$ the first visits fall on days $0,2,4,9,0,1,1,2$ and the largest gaps are $6,13,19,23,3,6,2,3$. All eight edges occur between days 51 and 71 inclusive, so each can be centred in a 103-day block. After deletion of $D$, the periodic rows \texttt{AGGBGGAGGCGG} at $a$ and \texttt{HEF} at $b$ give a schedule.
+
+At the right end of the tree, any five consecutive gaps between visits to $H$ take at least twelve days. At the left end, successive visits to $C$ in a central interval force eight gaps into nineteen days. The two bounds are incompatible over forty consecutive gaps.
+
+\stephead{The lower bound from the right end.}
+In a locally valid block of $n\ge103$ days, any two days carrying a left leaf ($A,B,C,D$) or $H$ are at least two days apart. Indeed, $G$ is incompatible with all five edges and is due every two days. The gaps between visits to $H$ are therefore two or three. An interior visit to a left leaf forces $G$ on both neighbouring days, so the three-day window for $H$ forces $H$ on the leaf day itself.
+
+In a gap of two days, $E$ must occur on the intervening day since it has deadline three and meets $H$. Three successive gaps of two would therefore exclude $F$ for seven days. The only sequence of five gaps with at most one three and no $222$ is $22322$. This puts $H$ on relative days $0,2,4,7,9,11$. The two disjoint six-day windows force $F$ on days 5 and 6, leaving no room for $E$ on days 4 through 6. Thus any five consecutive gaps contain at least two threes.
+\newpage
+\stephead{The spacing imposed by the left leaves.}
+The deadline of $A$ limits how closely visits to $B,C,D$ can follow one another. If two such visits occur on days $x<y$ and $[x,y]$ intersects $[5,n-6]$, then $y-x\ge4$. This holds even if both visits are to the same edge.
+
+Indeed, if $y-x<4$, no $A$ fits between the visits. Since $y\ge5$, the first $A$ is due by day $y$ and must precede $x$. Similarly, $x\le n-6$ forces an $A$ after $y$. The nearest flanking visits to $A$ are at most six days apart by its deadline, and at least six days apart because each of the three intervening gaps is at least two. All three gaps are therefore two. Both flanks are interior days since $y\ge5$ and $x\le n-6$, giving the forbidden sequence $222$ for $H$.
+
+The deadline of $B$ now forces a visit to $B$ between any two visits to $C$ or $D$ in $[5,n-6]$. Otherwise the flanking visits to $B$ would be at most 13 days apart, counting $-1,n$ as virtual visits if necessary. If both flanks carry $H$, each of the three intervening distances spans at least two $H$ gaps by the preceding bound. Six gaps take at least $12+2=14$ days. If the left flank lacks $H$, it is at $-1$ or 0 and the right flank carries $H$. The first distance is at least five and the other two together span at least four gaps, hence at least nine days since $222$ is forbidden. The right end is symmetric.
+
+Thus successive visits to $C$ or $D$ in this interval are at least four $H$ gaps apart. In particular they are at least nine days apart.
+
+\stephead{Eight gaps in nineteen days.}
+The first visit to $D$ in $[5,n-6]$ is due by day 31. If a visit to $C$ precedes it in this interval, the last such visit falls on a day $L\le31-9$. Otherwise $L$ denotes the first visit to $C$ in the interval, which is due by day 23. The symmetric choice of $R$ at the right end gives
+\[
+             L\le23,\qquad R\ge n-1-23 .
+\]
+Between $L$ and $R$ the visits to $C$ and $D$ alternate. A run of two or more $D$'s between $C$'s requires at least twelve $H$ gaps, taking at least $12+12+4=28$ days. This violates the deadline of $C$. The same argument applies to two or more $C$'s between $D$'s, and the choice of the ends removes any surplus initial or final $C$'s.
+
+Each $C,D,C$ segment therefore spans at least eight $H$ gaps in at most 19 days. The first five gaps take at least twelve days and the next three at least seven, so both counts are exact. If there were five consecutive segments, the same forty gaps would admit both partitions in \figref{gaps}. Each tick marks a visit to $H$.
+\begin{displayblock}{figure}
+\gapdiagram
+\caption{Five groups of eight gaps between visits to $H$ would span at most 95 days. Eight groups of five would require at least 96 days.}\label{fig:gaps}
+\end{displayblock}
+Thus at most four such segments fit between $L$ and $R$. Hence $n-1-46\le R-L\le 4\cdot19=76$, giving $n\le123$.
+\stephead{The 105-day bound.}
+A visit to $D$ on day 52 of a 105-day block would force twenty $H$ gaps into 47 days. Indeed, both endpoints of $[L,R]$ carry $C$ and lie at least 29 days from day 52. The visits to $C$ bracketing day 52 are at most 19 days apart, so one is within nine days. In that direction the next two visits to $C$ are within 28 and 47 days. Since the endpoint on that side is itself a $C$ beyond distance 28, the third visit still lies in $[L,R]$.
+
+By alternation these three visits span at least $4+8+8=20$ gaps of $H$ from day 52. These require at least $4\cdot12=48$ days, a contradiction. Every longer odd block with the same centre would contain such a 105-day block.
+\end{proof}
+
+\newpage
+\stephead{Uniqueness on the middle 77 days.}
+When the block has 123 days, every inequality in $n-1-46\le R-L\le76$ is tight. Thus $[L,R]=[23,99]$. Its 32 gaps between $H$ visits and the corresponding 33 visits to left leaves are forced. With exponents denoting repetition, they are
+\[
+                  (22323)^6\,22,\qquad (CABADABA)^4\,C .
+\]
+For each $0\le j\le6$, the first $5j$ and last $5(6-j)$ gaps together take at least $6\cdot12=72$ days. The remaining pair must therefore be $22$. Each triple between successive pairs begins and ends in a three since $222$ is forbidden. The total of 76 forces the remaining entries to be twos.
+
+Each successive pair in the alternating sequence of $C$ and $D$ spans exactly four gaps. The intervening $B$ is two gaps from either end. Every remaining $H$ visit must carry $A$, since omitting it would leave at least $2+4+2$ days between flanking visits to $A$. All other days carry $G$. At each $22$ starting on day $t$, the two intervening days carry $E$, forcing $F$ at $t-1,t+5$ by the six-day windows. This fixes one $F$ in each gap of three, leaving the other free day for $E$. Hence both rows are determined throughout the interval.
+
+\subsection{A nine-edge obstruction}\label{nine}
+In the bipartite graph of \figref{nine}, a visit to $S$ forces a four-day pattern that prevents $R$ from recurring. The two parts are $\{0,1,2,3\}$ and $\{4,5,6\}$.
+\begin{displayblock}{figure}
+\ninediagram
+\caption{The dashed edges $R$ and $S$ have deadline $M\ge24$. Both meet $A$, and $S$ also meets $C$. A visit to $S$ therefore blocks both edges of deadline two.}\label{fig:nine}
+\end{displayblock}
+The largest load is $5/6$, attained in particular at 3 and 5. The following four-day calendars omit $S$ and $R$ respectively.
+\[
+    DER\quad ACF\quad BGC\quad ACF
+    \qquad\qquad
+    DG\quad ACF\quad BES\quad ACF
+\]
+Repeating either calendar gives a schedule after the corresponding deletion. Every edge appears in at least one calendar, so both tests pass at every odd length below $M$.
+
+In any schedule, a visit to $S$ after the first day forces $A,C$ on both neighbouring days. Neither $D$ nor $G$ can occur on these three days, so both are due the next day. Let $i$ denote this day.
+
+Both days adjacent to day $i$ carry $C$. Thus $E$ misses $i-1,i,i+1$ and occurs at $i\pm2$. These visits and $G$ at $i$ force $F$ at $i\pm1$, and hence $B$ at $i+2$. Now $D$ cannot occur next to $E$ since this would exclude $C$ on two consecutive days. It also misses $i+2$ because of $B$. Thus $D$ is due at $i+4$. Since $F$ meets both $E$ and $D$, it must occur at $i+3$, forcing $G$ at $i+4$.
+
+The pattern $DG,F,BE,F$ therefore repeats from day $i$ onwards, possibly with additional edges. On the $DG$ and $BE$ days, $R$ conflicts with $G$ and $B$, respectively. Each intervening day is adjacent to a visit to $G$, so a visit to $R$ then would exclude $A$ on two consecutive days. This excludes $R$ from day $i$ onwards, contrary to its deadline.
+
+\newpage
+\section{The finite upper bounds}\label{finite}
+Throughout this section $d\le5/6$. Two certificates establish the finite upper bounds in Theorem~\ref{main}, one for graphs with at most seven edges and one for bipartite graphs with eight. \tabref{lengths} compares the longest passing lengths with the longest locally valid blocks.
+\begin{displayblock}{table}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Longest passing length}& Longest valid\\
+\cmidrule(lr){2-3}
+Instance & Separate & Maximum & block\\ \midrule
+$\alpha$ (Section~\ref{gap}) & 37 & 45 & 45\\
+$\beta$ (Section~\ref{gap}) & 35 & 43 & 43\\
+Tree (Section~\ref{tree}) & 103 & 103 & 123\\
+\bottomrule
+\end{tabular}
+\caption{In $\alpha$ and $\beta$ a longest block can be centred on the edge of largest deadline. On the tree, requiring $D$ at the centre reduces the longest odd length from 123 to 103 days.}\label{tab:lengths}
+\end{displayblock}
+For each test the next odd length is the first failure. On the tree this is 105 days.
+
+\subsection{Minimal infeasible instances}
+Every infeasible instance contains an inclusion-minimal infeasible subset of edges. A locally valid block centred on $e$ remains so on any subset containing $e$. A maximum whose deletion restores feasibility belongs to every such minimal subset and remains a maximum there. Thus the subset inherits the density bound and any test the instance passes.
+
+In a minimal infeasible instance every deletion restores feasibility. One missing centre suffices for the separate test to fail. For the maximum test to fail regardless of ties, no edge of largest deadline may admit a centre.
+
+The graph is connected apart from isolated vertices, since components can be scheduled independently. Every connected graph can be built from one edge by adding one edge and at most one new vertex at a time, starting with a spanning tree. Up to isomorphism this gives 131 connected types with at most seven edges and 94 bipartite types with eight. The eight-edge star is feasible by~\cite[Theorem~1]{kawa}.
+
+The \emph{conflict graph} $H=L(G)$ has one vertex, or task, for each edge of $G$. Two tasks are adjacent if their edges meet. Matchings in $G$ are independent sets in $H$. If the open neighbourhoods of distinct tasks satisfy $N_i\subseteq N_j$, then $i,j$ are compatible. For $f_i\ge f_j$ a schedule after deletion of $i$ would extend to the full graph by including $i$ on every visit to $j$. Thus minimality forces $f_i<f_j$ and excludes equal neighbourhoods.
+
+The lexicographically least deadline vector under the automorphisms of $H$ satisfies $f_i\le f_{\pi(i)}$ at the first index $i$ moved by each nonidentity automorphism $\pi$. These inequalities retain a representative of every orbit.
+
+\subsection{Finite ranges for the deadlines}
+By~\eqref{rank} each deadline is at least two. The first certificate uses a cap of $K=48$ and the second a cap of $K=64$. The entry $\min\{f_i,K\}$ records $f_i$ exactly below the cap. An entry of $K$ represents \emph{every} deadline at least $K$, so two distinct deadlines may have equal entries.
+
+Such an edge still contributes a positive rate, however large its deadline. Hence for any set $S$ of matching number $b$,~\eqref{rank} gives
+\[
+             \sum_{i\in S,\ f_i<K}\frac1{f_i}\ \le\ \frac{5b}{6},
+      \qquad\text{strict if any entry in $S$ is capped.}
+\]
+Both certificates apply this bound to maximal cliques of $H$, where $b=1$. The first also applies it to sets of at least five edges with matching number two.
+
+\newpage
+\subsection{Certificates for ranges of deadlines}\label{certificate}
+For a graph with $n$ edges the capped deadlines lie in the integer box $[2,K]^n$. In a subbox $[a,h]$ each entry ranges from $a_i$ to $h_i$. The two corners play different roles.
+
+The load bounds are easiest to satisfy at $h$. Failure there excludes the whole box. A value of one coordinate is excluded if a bound fails with all others at their upper endpoints. These checks and the deadline comparisons narrow the ranges.
+
+At $a$ the deadlines are hardest to meet. A periodic calendar for $a$ works throughout the box. \figref{box} illustrates this with the calendar from \figref{path} and fixed deadlines $f_A=f_E=2$.
+\begin{displayblock}{figure}
+\boxdiagram
+\caption{The gaps of four days for $B$ and $D$ give the lower corner $a=(4,4)$. Every step up or to the right relaxes a deadline, so the same calendar works at all nine points.}\label{fig:box}
+\end{displayblock}
+
+A cut in one coordinate splits a box in two. A certificate can also settle a \emph{face} by fixing some coordinates at their lower endpoints. The other points fall into disjoint boxes according to the first of these coordinates that increases.
+
+\stephead{A failed centre on a proper subset.}
+In Section~\ref{five}, the five-day contradiction at $Z$ survives deletion of $W$. More generally, suppose the windows on a set $S$ already rule out a centre at $i$ in $l$ days. If $j\notin S\cup\{i\}$, the instance cannot be minimal. A schedule after deletion of $j$ would supply the missing block around a late visit to $i$.
+
+The same exclusion holds throughout a face fixing the deadlines in $S$. It can even cover a whole box. If $C_i(l)$ fails at $h$ and $h_j>l$ for some $j\ne i$, then $j$ has no window there. After deletion of $j$, tightening the other deadlines cannot restore the missing centre.
+
+\stephead{The maximum test.}
+On the remaining faces the certificates test every maximum. If none can be centred in $l$ days, both tests fail at $l$ and every greater odd length by restriction to the middle $l$ days.
+
+For graphs with at most seven edges, each such face has a length $l<48$ at which every maximum fails at the lower corner $a$. Only entries $a_i\le l$ give rise to windows, and these entries are fixed on the face. If no deadline exceeds $l$, the face is a single point. If just one exceeds $l$, it remains the unique maximum throughout the face. If two or more exceed $l$, one of these edges differs from the tested maximum. Deleting it leaves the same failed centre, excluding minimality.
+
+For bipartite graphs with eight edges the test can reach 105 days, beyond the cap of 64. At least seven entries are fixed below 64. If one entry is free, the certificate tests every value allowed by the load bounds. At the cap this edge is the unique maximum. Every window of at least 64 days contains the middle day, since at most 52 days lie on either side. A visit there meets the deadline for every value at or above the cap.
+
+The centre tests use the age recurrence in Section~\ref{gap}. Any matching on the retained edges extends to a maximal matching of the full graph. Only componentwise minimal age vectors are needed, since decreasing any age preserves every possible continuation and the inequality across the join.
+
+\stephead{Bipartite graphs below $5/6$.}
+For $d<5/6$ the uncapped rates in each clique must sum to less than $5/6$. We need this check only on faces where we test maxima. In the first certificate each sum is smallest at the upper corner of the face, with fixed entries $a_i$ and free entries $h_i$. A sum of at least $5/6$ there excludes the whole face. On every bipartite face left after this check and the minimality test, the maximum test fails at some odd length $l\le7$. On the faces tested for maxima in the second certificate, the recurrence rules out every maximum as a centre in 15 days wherever the strict inequalities hold. Thus 15 days suffice for both tests.
+
+\newpage
+\subsection{The exceptional instances}\label{cap}
+The directories \texttt{verification/finite} and \texttt{verification/bipartite} each contain a certificate and two programs that check its coverage of all cases left by the preceding reductions.
+
+\stephead{At most seven edges.}
+The first certificate gives the upper bounds in Theorem~\ref{main} through six edges and the 21-day bound for bipartite graphs with seven edges. For seven edges, only two faces can still contain an infeasible instance passing the maximum test at 37 days.
+
+Both faces fix all seven deadlines below 48, giving precisely $\alpha$ and $\beta$ of Section~\ref{gap}. The graph of compatible pairs is the five-cycle $A,C,B,E,D,A$ with leaves $F$ at $C$ and $G$ at $A$. Its only nonidentity symmetry swaps $A,C$, $B,D$ and $F,G$. This symmetry is induced by swapping vertices $0,1$ and $2,3$ in the original graph.
+
+By the six-edge bound, any infeasible instance with at most seven edges passing either test at 37 days is already minimal. Thus $\alpha$ and $\beta$ are the only infeasible instances in this range passing the maximum test at 37 days, up to isomorphism and isolated vertices. By Section~\ref{gap} their first failing lengths are $(39,47)$ and $(37,45)$, respectively. Only $\alpha$ passes the separate test at 37 or the maximum test at 45.
+
+\stephead{Bipartite graphs with eight edges.}
+By the 21-day bound, an infeasible bipartite instance with eight edges that passes either test at 103 days must be minimal. The second certificate leaves exactly 17 instances admitting a 103-day block centred on a maximum. All their deadlines are below 64. In each instance every edge can be centred at 103 days and no maximum can be centred at 105.
+
+Up to isomorphism and isolated vertices, these are the tree in \figref{tree} and its variants obtained by identifying left leaf vertices with distinct right leaf vertices. The only forbidden pair consists of the ends of $A$ and $E$.
+The only new conflicts are the chosen pairs. The graph stays bipartite and each new vertex has load at most $1/2$. In the 123-day block a left and a right leaf occur together only on the first and last days, both times as $AE$. No such pair occurs in the calendar without $D$. Thus the 103-day blocks and the deletion schedule remain valid. Adding conflicts cannot restore feasibility or a missing centre.
+
+There are seven single identifications and nine double identifications. Together with the tree these give distinct instances. The vertices of degrees five and three determine $a,b$. At $a$ all deadlines differ. At $b$ exactly one of the two edges of deadline three meets $G$.
+
+The conflicts determine the original graphs. In a simple bipartite graph every clique of three or more edges is a star. The cliques $ABCDG$ and $EFH$ determine distinct centres. Since $G,H$ meet without either meeting all edges of the other star, they share an outside vertex $p$. All further conflicts between stars are leaf identifications.
+
+\stephead{Sharpness below $5/6$.}
+The square $a,p,r,b,a$ has successive edges $B,E,F,D$, with pendant edges $A,C,Z$ at $a$ and $G$ at $b$. The deadlines in the order $A,B,C,D,E,F,G,Z$ are $3,4,7,10,2,5,2,210$. The maximum load is $349/420$ at $a$. Both tests pass at 13 days by \tabref{strict}. Since $f_Z>13$, any edge other than $Z$ can be centred in a 13-day segment of the periodic schedule.
+\begin{displayblock}{table}
+{\small$\begin{array}{l}
+ BG\ DE\ AEG\ CEG\ BF\ AEG\ FZ\ AEG\ BF\ CEG\ AEG\ DE\ BG\\
+ AEG\ BG\ DE\ AEG\ BF\ AEG\ CEG\ BG\ AEG\ CF
+\end{array}$}
+\caption{The first row places $Z$ at the centre of a 13-day block. Repeating the ten days in the second row gives a schedule after deleting $Z$.}\label{tab:strict}
+\end{displayblock}
+The recurrence of Section~\ref{gap} excludes $Z$ at 15 days. This proves Theorem~\ref{main}.\hfill$\square$
+\newpage
+\section{Growth of the test lengths}
+For a class and poly density bound as in Theorem~\ref{types}, let $L(M)$ and $Z(M)$ denote the least sufficient odd lengths for the separate and maximum tests when all deadlines are at most a positive integer $M$. These lengths exist since only finitely many instances remain up to isolated vertices and isomorphism, and every infeasible instance has bounded block length.
+
+\begin{theorem}\label{linear}
+For every $M$,
+\[
+                 L(M)\le Z(M)\le 2L(M)-1 .
+\]
+Either both lengths stay bounded or $L(M),Z(M)=\Theta(M)$ as $M\to\infty$.
+\end{theorem}
+\begin{proof}
+If an infeasible instance passes the separate test, so does any minimal infeasible subset. In that subset every deletion restores feasibility, so the maximum test passes for every choice of maximum. Hence $L(M)\le Z(M)$. For an infeasible instance with a chosen maximum whose deletion is feasible, Section~\ref{sharp} gives $u\le 2l-1$ since $u-l$ is even and $l$ odd. The second inequality follows from $l\le L(M)$.
+
+If no uniform length suffices, the construction in Theorem~\ref{types} passes both tests at every odd length below $M$ for all sufficiently large $M$. Hence $L(M)\ge M$.
+
+Suppose there were infeasible instances with blocks of length $n$ and $n/M$ unbounded. As in Theorem~\ref{types}, some subsequence has a fixed graph, $n/M\to\infty$ and each deadline either fixed or tending to infinity. The fixed deadlines alone give a finite number $P$ of possible age vectors. In one such instance with $n\ge PM$, two of the $P+1$ vectors after $0,M,\ldots,PM$ days must agree. The segment between them can be repeated without violating any fixed deadline. It has length at least $M$, so it contains every edge. The length of this segment is now fixed, while all remaining deadlines tend to infinity. Its repetitions therefore give a schedule for every sufficiently late instance, a contradiction. Even without a prescribed centre, valid blocks on infeasible instances have length $O(M)$.
+\end{proof}
+\begingroup
+\small
+\noindent\textbf{Availability.}\enspace
+The preprint is available at \href{https://doi.org/10.48550/arXiv.2612.51152}{10.48550/arXiv.2612.51152}.
+
+\par\smallskip\noindent\textbf{Use of AI tools.}\enspace
+ChatGPT and Codex were used to develop and review the mathematical
+arguments, check the references, and prepare the manuscript and
+the accompanying scripts.
+
+\par\smallskip\noindent\textbf{License.}\enspace
+The article, supplement, figures, documentation and certificates are licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The accompanying software is licensed under \href{https://opensource.org/license/mit}{MIT}.
+\par\endgroup
+
+\begin{thebibliography}{99}\small
+\pdfbookmark[1]{References}{refs}
+\setlength{\itemsep}{3pt plus 1pt}\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{poly}
+Yuriy Biktairov, Leszek G\k{a}sieniec, Wanchote Po Jiamjitrak, Namrata, Benjamin Smith and Sebastian Wild.
+\emph{Simple approximation algorithms for Polyamorous Scheduling}.
+SOSA 2025, SIAM, 290--314. \href{https://doi.org/10.1137/1.9781611978315.23}{doi:\nolinkurl{10.1137/1.9781611978315.23}}. Numbering follows
+\href{https://arxiv.org/pdf/2411.06292v1}{arXiv:2411.06292v1}.
+
+\bibitem{fun}
+Leszek G\k{a}sieniec, Benjamin Smith and Sebastian Wild.
+\emph{Polyamorous Scheduling}.
+FUN 2024, LIPIcs \textbf{291}, article 15. \href{https://doi.org/10.4230/LIPIcs.FUN.2024.15}{doi:\nolinkurl{10.4230/LIPIcs.FUN.2024.15}}.
+
+\bibitem{pin}
+Leszek G\k{a}sieniec, Benjamin Smith and Sebastian Wild.
+\emph{Towards the 5/6-Density Conjecture of Pinwheel Scheduling}.
+ALENEX 2022, SIAM, 91--103. \href{https://doi.org/10.1137/1.9781611977042.8}{doi:\nolinkurl{10.1137/1.9781611977042.8}}.
+\href{https://arxiv.org/pdf/2111.01784v1#page=3}{arXiv:2111.01784v1}.
+
+\bibitem{kawa}
+Akitoshi Kawamura.
+\emph{Proof of the density threshold conjecture for pinwheel scheduling}.
+PNAS \textbf{123} (32) (2026), e2530214123. \href{https://doi.org/10.1073/pnas.2530214123}{doi:\nolinkurl{10.1073/pnas.2530214123}}.
+\href{https://arxiv.org/pdf/2606.27104v2}{arXiv:2606.27104v2}.
+
+\bibitem{mack}
+Gabriel Alan Mack.
+\emph{The 5/6-Poly-Density Question has answer no (Lean-verified)}.
+Version 1.1, Zenodo, 12 October 2026. \href{https://doi.org/10.5281/zenodo.23320182}{doi:\nolinkurl{10.5281/zenodo.23320182}}.
+\href{https://github.com/GabeeeM/poly-density-5-6/blob/v1.1/README.md}{Proof} and
+\href{https://github.com/GabeeeM/poly-density-5-6/blob/v1.1/output.txt}{computational results}.
+
+\bibitem{tree}
+Math with AI (curated by muhammadsqlan).
+\href{https://github.com/muhammadsqlan/math-with-ai/blob/752dcb6187e45a4a07614a8681878cc79da15d49/results/1055/audit/report.md}{\emph{An eighteen-day obstruction in polyamorous scheduling}}.
+Open Math 1055, December 2026.
+
+\bibitem{cover}
+Mirabel Mendoza-Cadena, Arturo Merino, Mads Anker Nielsen and Kevin Schewior.
+\emph{Combinatorial Perpetual Scheduling: Existence and Computation of Low-Height Schedules}.
+ICALP 2026, LIPIcs \textbf{374}, article 142. \href{https://doi.org/10.4230/LIPIcs.ICALP.2026.142}{doi:\nolinkurl{10.4230/LIPIcs.ICALP.2026.142}}.
+
+\end{thebibliography}
+\clearpage
+\input{supplement}
+\end{document}

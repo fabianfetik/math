@@ -1,0 +1,78 @@
+---
+{
+  "key": "local-feasibility",
+  "header_image": {
+    "path": "/assets/local-feasibility-header.svg",
+    "width": 2100,
+    "height": 600
+  },
+  "current": "v1",
+  "concept_doi": null,
+  "releases": [
+    {
+      "work": "local-feasibility",
+      "version": "v1",
+      "title": "Local feasibility in Polyamorous Scheduling",
+      "date": "2026-12-31",
+      "status": "Preprint",
+      "subjects": [
+        "math.CO",
+        "cs.DM"
+      ],
+      "authors": [
+        {
+          "name": "Fabian Fetik",
+          "citation_name": "Fetik, F.",
+          "orcid": "https://orcid.org/0009-0002-2527-5396"
+        }
+      ],
+      "summary": "Suppose each edge can appear midway through its own locally valid block. At poly density at most 5/6, blocks of 39 days guarantee a schedule for graphs with up to seven edges. With eight edges no uniform length suffices.",
+      "abstract": "In Polyamorous Scheduling, each edge e of a graph has a positive integer deadline fₑ. A schedule is a sequence of matchings in which each edge e occurs at least once in every fₑ consecutive days. A finite block of matchings is locally valid if the same condition holds for every window contained in the block. Suppose each edge can occur on the middle day of some locally valid block. Different edges may use different blocks. How long must these blocks be to guarantee a schedule? When the poly density is at most 5/6, the sharp bound for graphs with up to seven edges is 39 days. With eight edges no uniform bound exists. On a seven-cycle with suitable deadlines, a schedule on the integers allows a pendant edge to be inserted once, yet no such schedule allows two insertions. For bipartite graphs with at most eight edges, the sharp length is 15 days when the poly density is strictly below 5/6. Allowing equality raises it to 105 days. A tree attains this bound. We prove the finite upper bounds with computer assistance. For graph classes closed under edge deletion and with a bounded number of edges, we characterise when a uniform test length exists at a given poly density bound. If no such length exists, the required length grows linearly with the largest allowed deadline.",
+      "doi": "10.48550/arXiv.2612.51152",
+      "zenodo_url": null,
+      "pdf": "local-feasibility/local-feasibility-v1.pdf",
+      "pdf_sha256": "2c9ae2de1cc8b2d3dab3f1862b1bc72065c5eb40731cacfcbefe231eff935317",
+      "package": "local-feasibility/local-feasibility-v1.zip",
+      "package_sha256": "64662cd2c3953cb3129e12e663a6c52090c78064916c6fde496319cab9ea6c84",
+      "github_release_url": "https://github.com/fabianfetik/math/releases/tag/local-feasibility-v1",
+      "github_package_url": "https://github.com/fabianfetik/math/releases/download/local-feasibility-v1/local-feasibility-v1.zip",
+      "source_ref": "local-feasibility-v1",
+      "source_root": "local-feasibility",
+      "materials": [
+        {
+          "label": "Manuscript sources",
+          "path": "local-feasibility/v1/source",
+          "kind": "directory",
+          "description": "LaTeX sources and figures for the article and supplement"
+        },
+        {
+          "label": "Verification guide",
+          "path": "local-feasibility/v1/source/anc/README.md",
+          "kind": "file",
+          "description": "Instructions for checking the finite bounds"
+        },
+        {
+          "label": "Programs and certificates",
+          "path": "local-feasibility/v1/source/anc/verification",
+          "kind": "directory",
+          "description": "Python and C++ programs, certificates and witnesses"
+        },
+        {
+          "label": "Reproduction guide",
+          "path": "local-feasibility/v1/README.md",
+          "kind": "file",
+          "description": "Build instructions, integrity checks and license notices"
+        }
+      ],
+      "material_intro": "The PDF includes the 11-page supplement. The ZIP also contains the LaTeX sources, verification programs and certificates.",
+      "material_note": "The verification guide explains how to check the computer-assisted bounds.",
+      "license_note": "The article, supplement, figures, documentation and data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The verification programs are licensed under [MIT](v1/licenses/MIT.txt). See the [license notices](v1/LICENSE.md).",
+      "arxiv_url": "https://arxiv.org/abs/2612.51152v1"
+    }
+  ]
+}
+---
+<p>In Polyamorous Scheduling, each edge <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="e"><mi>e</mi></math> of a graph has a positive integer deadline <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="fₑ"><msub><mi>f</mi><mi>e</mi></msub></math>.</span> A schedule is a sequence of matchings in which each edge <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="e"><mi>e</mi></math> occurs at least once in every <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="fₑ"><msub><mi>f</mi><mi>e</mi></msub></math> consecutive days. A finite block of matchings is locally valid if the same condition holds for every window contained in the block. Suppose each edge can occur on the middle day of some locally valid block. Different edges may use different blocks.</p>
+<p>How long must these blocks be to guarantee a schedule? When the poly density is at most <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="5/6"><mrow><mn>5</mn><mo>/</mo><mn>6</mn></mrow></math>,</span> the sharp bound for graphs with up to seven edges is 39 days. With eight edges no uniform bound exists. On a seven-cycle with suitable deadlines, a schedule on the integers allows a pendant edge to be inserted once, yet no such schedule allows two insertions.</p>
+<p>For bipartite graphs with at most eight edges, the sharp length is 15 days when the poly density is strictly below <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="5/6"><mrow><mn>5</mn><mo>/</mo><mn>6</mn></mrow></math>.</span> Allowing equality raises it to 105 days. A tree attains this bound. We prove the finite upper bounds with computer assistance.</p>
+<p>For graph classes closed under edge deletion and with a bounded number of edges, we characterise when a uniform test length exists at a given poly density bound. If no such length exists, the required length grows linearly with the largest allowed deadline.</p>

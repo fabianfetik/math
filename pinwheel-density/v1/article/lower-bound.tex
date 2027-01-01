@@ -1,0 +1,1111 @@
+\section{A lower bound for a narrow range of deadlines}\label{sec:garden-low}
+
+The construction depends on the width $W$ of the interval of
+deadlines. It works even when $W$ grows arbitrarily slowly
+compared with the minimum deadline $m$.
+
+\begin{theorem}\label{thm:garden-low}
+There is an absolute $c>0$ such that for every sufficiently large
+integer $W$ and every integer $m\ge W$ there is a list of integer
+deadlines with minimum $m$, maximum $m+W$ and density $\rho$
+that remains infeasible after adding $u$ days to each deadline,
+where $u$ is an integer satisfying
+\[
+ u\ge c\,\frac{\log W}{(\log\log\log W)^2},\qquad
+ \frac{u}{2m}\le 1-\rho\le \frac{2u}{m}.
+\]
+\end{theorem}
+
+Taking $W=m$ gives the lower bound for $J(m)$ in Theorem~\ref{thm:main}.
+Now take $W=\lfloor\sqrt m\rfloor$. The lower bound has the same
+order since $\log W\sim(\log m)/2$, yet the ratio of the longest
+to the shortest deadline tends to one. Moreover, all but a vanishing
+fraction of the labels have the longest deadline.
+
+\subsection{Two windows ending on the same day}
+
+Suppose a label occurs every eight days starting on day one.
+It occurs twice on days $1$ to $10$ and once on days $2$ to $11$.
+In both windows the last eight days contain exactly one visit. All
+the variation comes from the first two days. The visit lost when the
+window moves must be offset by a gain among the other labels.
+
+More generally, suppose that $B$ is the longest extended deadline.
+Group the labels by their extended deadline $B-A$. For a group of
+$p$ labels let $S$ indicate a visit to the group, and write
+$W_h S(\tau)=\sum_{j=0}^{h-1}S(\tau-j)$. The two surpluses and their
+difference are
+\begin{equation}\label{eq:gl-windows}
+ E=W_{B-A}S-p,\qquad F=W_BS-p,\qquad V=F-E .
+\end{equation}
+In a valid schedule $E\ge0$ and $F=E+V\ge E$. In Figure~\ref{fig:windows},
+$E=0$ and $F=V$. In general
+each visit contributes to $V$ on an interval of $A$ days. Across groups
+$\sum F=B-\sum p$ is constant, whereas the density bounds the sum of
+the \emph{means} of the $E$'s. This difference is the source of the
+obstruction.
+
+\begin{figure}[!htb]
+\centering
+\input{fig-windows}
+\caption{In each row the frame and its shaded part are the two windows
+ending on day $\tau$. Day 9 stays in both. The circled visit drops out
+of the longer window, so $V$ falls from one to zero.}
+\label{fig:windows}
+\end{figure}
+
+The price of using many scales is interference. In frequency space
+a group with deadline $B-A$ gives the line $\omega=A\xi$ modulo one.
+Even lines with very different slopes can meet.
+We shall count visits for whole intervals of slopes before trying to
+separate individual groups. These counts let us estimate the effect
+of a larger scale on the smaller ones. Suppose we want to fit $n$ scales
+into width $W$. If each step required a factor $n^{100}$, we could
+fit only $O(\log W/\log\log W)$ scales.
+Below we pay for such a jump only once per block. Each extra scale
+then contributes to the number of days the list can withstand.
+
+\subsection{The list of deadlines}\label{sec:gl-list}
+
+Index the $n$ scales by $i$. Write
+\[
+ L=\log n,\quad \Lambda=(\log L)^2,\quad
+ g=C_0\Lambda,\quad t=1+\lfloor L/g\rfloor .
+\]
+A factor denoted by $\mathcal P$ may change from line to line and is
+at most $\exp(O(\Lambda))$, uniformly in the large constant $C_0$.
+Put $b$ equal to the first power of two at least $n^{100}$. Divide
+the scales in order into blocks of $t$, allowing a shorter last block.
+Start at $d_1=b$, multiplying by 4096 within a block and by $b$ at
+each block boundary. Thus $\log(bd_n)=O(L+n+nL/t)$ and $bd_n\le W$
+if we take
+\[
+ n=\left\lfloor c_0\frac{\log W}{(\log\log\log W)^2}\right\rfloor
+\]
+with $c_0$ sufficiently small after $C_0$.
+
+At position $s_i$ in a block, starting at zero, let $k_i$ be the
+largest power of two at most $\exp(8L-s_i g)$. At scale $d_i$ we use
+the centres $a_\ell$ of the $k_i$ equal cells of $[1,2]$, omitting
+at most a tenth as specified below. In particular
+$n^7/2\le k_i\le n^8$, and $k_j/k_i\le 2e^{-(j-i)g}$ for $j>i$
+in the same block. Write $M=m+W$. For each retained direction take
+\[
+ A=a_\ell d_i,\qquad
+ \lfloor\delta M/A\rfloor\ \text{labels of deadline }M-A ,
+\]
+where $\delta>0$ is a small absolute constant. The offsets are
+distinct integers since $2k_i$ divides $b$. Each population is positive,
+and these groups have total density $O(n^9/b)$.
+Add as many labels of deadline $M$ as density one permits. This gives
+$(1-o(1))M$ such labels and leaves a deficit $\zeta/M$, $0\le\zeta<1$.
+Fix a small $\sigma>0$ and put
+$C_*=\sigma n$, $u=\lfloor C_*/20\rfloor$ and $B=M+u$.
+Delete $u+3$ of the added labels and shorten one further deadline from
+$M$ to $m$. Both endpoints occur and $M(1-\rho)=u+3+\zeta-W/m$.
+Since $m\le M\le2m$ and $u\ge4$ eventually, this gives both density inequalities.
+The fraction of labels of deadline $M$ still tends to one, since
+density at most one allows at most $M$ labels. Restoring the
+shortened deadline to $M$ can only help service.
+\stephead{A putative cycle.}
+Suppose the restored list has a schedule after adding $u$ days.
+We may take it periodic, as in Section~\ref{sec:necessary}. Write $\Prob$, $\E$
+and bars for probability and mean on the resulting finite cycle.
+All windows count visits across turns of the cycle, including all
+repetitions.
+
+Use the counts in \eqref{eq:gl-windows} for all groups, indexing the group of
+offset zero by $0$. Summing over all groups gives
+\begin{equation}\label{eq:gl-cost}
+ \sum F=K:=B-\sum p=O(n^9),\qquad
+ 1+\sum\overline E\le C_*,\qquad
+ \overline V_{i\ell}=\delta+o(1)
+\end{equation}
+uniformly in $m$ and the groups with positive offset.
+Indeed $\sum S=1$, and multiplying the restored density by $M$ gives
+$K=2u+3+\zeta+\sum pA/(M-A)$. Each summand is bounded.
+Extending all deadlines reduces the density by at most $u/m$, whence
+\[
+ \sum\frac{\overline E}{B-A}
+ =1-\sum\frac{p}{B-A}\le\frac{u+4}M+\frac um .
+\]
+Since $B\le 2m+u$ and $u=o(m)$, multiplying by $B$ gives the
+second assertion. For the third use
+$\overline V=A\overline S=A(p+\overline E)/(B-A)$ and
+$A/M\le2/b$. Both rounding and the contribution of $\overline E$
+cost $O((1+C_*)/b)$.
+
+Let $e_i=\sum_\ell\overline E_{i\ell}$, with all arrays zero on
+omitted cells. Take a block in which the $e_i$ average at most $\sigma$, so each
+$e_i\le L^3$ there. We work backwards through this block. At any
+one scale write $d=d_i$, $k=k_i$. A packet of size $\mu$ is a
+dyadic interval of $\mu$ consecutive cells. Subscripts on $F,E,V,S$
+can indicate sums over such packets. Starting from the constant total in
+\eqref{eq:gl-cost}, we shall bound a sum of squares over the $k$
+cells. We use this estimate twice.
+\begin{itemize}
+\item At each scale the estimate shows that large local visit counts in
+packets are rare. This lets us pass to the preceding scale.
+\item At a scale with $e_i\le\sigma$, the smoothed values of $F$
+deviate from their means by a fixed amount on a positive fraction of
+all cell and day pairs. This contradicts the bound.
+\end{itemize}
+
+\subsection{Directions with few missing digits}\label{sec:gl-digits}
+
+Arrange the days $\tau+x+By$ in rows indexed by $y$. A step along
+a row advances one day and a step to the next row advances $B$ days.
+In Section~\ref{sec:gl-errors} we may have to discard a few rows.
+The next lemma lets us choose the directions in advance so that
+no such set of rows can carry the entire squared norm.
+
+Write $e(x)=\exp(2\pi\ii x)$ and represent $\T=\R/\Z$ by
+$[-1/2,1/2)$.
+
+\begin{lemma}\label{lem:gl-digit}
+Suppose $H$ is a sufficiently large power of two,
+$\log H\le L'\le H^{1/10}$, $\eps=1/L'$ and $D=\lceil (L')^{10}\rceil$.
+For $t_0\in\{1,-1/2\}$ the grid $t_0+(j+1/2)/H$, $0\le j<H$,
+has a subset $\bT$ of size at least $H(1-C\eps)$ in
+$[t_0+2\eps,t_0+1-2\eps]$ with the following property.
+For every integer $Y'\ge2$ and $1/600\le|\alpha|\le1/5$, suppose
+$g\in\ell^2(\Z)$ has Fourier support in the union over $t\in\bT$ of
+\begin{equation}\label{eq:gl-strips}
+ |Y'\omega'-\alpha t|\le (1-\eps/2)|\alpha|/(2H).
+\end{equation}
+For every set $\bE$ of at most $HY'/\sqrt D$ integers,
+\[
+ \sum_{y\in\bE}|g(y)|^2\le(1-\eps/2)\sum_y|g(y)|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+The adjoint reverses the order of row restriction and frequency
+projection, so we can test the projection on unit vectors supported
+on $\bE$.
+On changing variables $\tau=Y'\omega'$ the integral to bound is
+that of $|f|^2$ on the selected intervals, with
+\[
+ f(\tau)=(Y')^{-1/2}\sum_{y\in\bE}c_y e(-y\tau/Y'),\qquad
+ \sum_y|c_y|^2=1 .
+\]
+Even the full set of intervals is disjoint and contained in $[-1,1]$
+in this variable, and $\int_{-1}^1|f|^2\le1$ by Plancherel since
+$Y'\ge2$. By Cauchy--Schwarz the sum of coefficient moduli is at most $\sqrt h$
+where $h=H/\sqrt D$. In particular $1\le h\le H$ for large $H$.
+
+\stephead{Tests for large values.}
+For fixed $\alpha$ and $v$, the vector
+$u_j=f(\alpha(t_0+(j+1/2)/H)+v/H)$ is a sum of characters of $j$ with
+coefficient moduli summing to at most $\sqrt h$. We allow arbitrary
+real frequencies and complex coefficients with this bound.
+For each dyadic level $1\le l\le\sqrt h$ there is a family of at most
+$\exp(C h l^{-2}{L'}^2)$ sets such that every such vector has a test
+$T$ in the family with
+\[
+ \{j:|u_j|\ge l\}\ \subseteq T\ \subseteq\ \{j:4|u_j|\ge l\}.
+\]
+We use Maurey's empirical method as in
+\cite[proof of Lemma~3.6]{gardenRV}, with separate approximations
+at several levels as in \cite[Section~3]{gardenHR}. Express $u/\sqrt h$ as the expectation
+of either zero or a vector $e(\theta j+\varphi)$ using the
+normalized coefficient moduli as probabilities.
+Take $r=\lceil C_1 h l^{-2}{L'}\rceil$ independent samples.
+The rescaled average approximates every entry within $l/8$ for
+some choice of samples. In fact for a real variable in $[-1,1]$
+the second derivative of the log moment generating function is a
+tilted variance at most one. Exponential Markov then bounds the
+two-sided deviation of a sample average by $2\exp(-r t^2/2)$
+at threshold $t$. Use $t=l/(16\sqrt h)$ for each real and imaginary
+part and sum the failure probabilities over the $H$ entries.
+Rounding both phases modulo one to mesh $H^{-2}$ adds
+$O(\sqrt h/H)\le l/8$ to the uniform error. The list of rounded
+averages has size at most $(1+H^4)^r$. Threshold their rescaled
+moduli at $l/2$ to obtain the asserted tests.
+
+\stephead{Count the omitted digits.}
+Let $b_0$ be the largest power of two at most $L'/512$. It divides
+$H$, and $\beta=1/b_0$ satisfies $512\eps\le\beta<1024\eps$.
+From each consecutive block of $b_0$ indices omit one uniformly and
+independently. Write $S$ for the omitted set. For each test $T$,
+\[
+ \E\exp(-|S\cap T|)
+ =\prod_{\text{blocks }I}\big(1-(1-e^{-1})\beta|I\cap T|\big)
+ \le\exp(-\beta |T|/2),
+\]
+where $e^{-1}=\exp(-1)$. By Markov's inequality and a union bound,
+one $S$ satisfies simultaneously
+\[
+ |S\cap T|\ge(\beta/2)|T|-C_2 h l^{-2} {L'}^2 .
+\]
+Indeed at each level the failure probability is at most
+$\exp(-(C_2-C)h l^{-2}{L'}^2)$ and there are $O({L'})$ levels.
+
+Thus for every allowed vector the count of omitted entries with
+$4|u_j|\ge l$ is at least $\beta/2$ times the full count at $l$,
+less the displayed error. Multiply by $l^2$ and add. For
+$0\le x\le\sqrt h$ the sum of the squared levels through $x$ is
+at least $(x^2-1)/4$, and that through $4x$ is at most $32x^2$.
+Consequently
+\[
+ \frac\beta8\left(\sum_{j<H}|u_j|^2-H\right)
+ \le 32\sum_{j\in S}|u_j|^2+O(h{L'}^3).
+\]
+Integrate over $|v|\le(1-\eps/2)|\alpha|/2$ with measure $\dx v/H$.
+The total length is at most $1/5$, so the full and omitted integrals
+satisfy $(\beta/8)(I-1/5)\le32 I_S+O({L'}^{-2})$. Since $I\le1$,
+we obtain $I-I_S\le1-\beta/320+O({L'}^{-2})
+\le1-\eps/2$. Trimming the two ends to the stated interval can
+only decrease this integral. It removes at most $4\eps H+2$ further
+points. All choices work for every set of rows at once.
+\end{proof}
+
+\stephead{Reading the grid at different resolutions.}
+Write $k=2^p$ locally. Each test reads $a$ binary places, ending at
+$2^a$ packets of $\mu=k/2^a$ cells. For example, resolving three places partitions the grid into eight packets. For the individual test take
+$a=p$ and a large fixed integer $X_0$ as the minimum digit length
+$u_0$. For packet tests take
+\[
+ u_0=\lceil100\log_2 L\rceil,\qquad
+ 40u_0\le a\le p-\lceil12\log_2 L\rceil .
+\]
+With $r$ places remaining, while $r\ge40u_0$ read $\lfloor r/20\rfloor$
+places as one digit. Split the final $38u_0\le r<40u_0$ into twenty
+nearly equal nonincreasing lengths. Thus the successive resolutions
+$H_j$ (two to the digit length) are nonincreasing, $H_j\le n^{2/5}$
+and there are $s=O(\log L)$ of them. Set
+\[
+ P_0=1,\quad P_j=P_{j-1}H_j,\quad
+ L_j=\begin{cases}\log H_j&\text{individual},\\ L^6&\text{packet},\end{cases}
+ \quad\eps_j=1/L_j,\quad D_j=\lceil L_j^{10}\rceil .
+\]
+Each prefix $v$ of length $j-1$ has $H_j$ children with centres
+$a_{vt}=a_v+t/P_{j-1}$, using the lemma's grid with $t_0=1$
+at the root $a_\varnothing=0$ and $t_0=-1/2$ thereafter.
+Omit all cells whose digit is disallowed at any stage in any test.
+For each packet test also delete points within $2\eps_s/P_s$ of
+either endpoint of their final interval. This costs a fraction
+$O(L^{-6}+1/\mu)$ per packet test. Over all tests the total loss
+is $O(1/X_0)+O(L\log L/L^6)$, since the individual digit lengths
+grow geometrically backwards except for the last twenty. Retain all
+formal children with zero inputs on omissions.
+
+At a prefix $v$ of length $j>0$, use a smooth cutoff $\chi_v$ in slope
+$u$, one for $P_j|u-a_v|\le1/2-\eps_j$ and zero from $1/2-\eps_j/2$
+onwards, with a fixed transition rescaled to fit. Put
+$\chi_\varnothing=1$. The active children have disjoint supports
+inside the parent plateau by the trimming and $1/H_j\le\eps_j$.
+Each surviving slope is inside each of its plateaux with margin
+at least $\eps_j/(2P_j)$, by the next digit's trimming or the final
+choice of cells. All shears $a_v d$ are integral.
+The different trees read the same grid. Their digit lengths need not agree. We shall use only the nesting
+of the dyadic intervals themselves.
+
+\subsection{Estimates uniform in the period}\label{sec:gl-lattice}
+
+To shift a window a day at a time and by the full length $B$,
+lift a cycle function $g$ to $g(\tau+x+By)$ on $\Z^2$. We will
+also change coordinates to $X=x+A'y$ for integers $A'$, so that
+the argument becomes $\tau+X+(B-A')y$. The next estimates apply
+to all these lifts.
+
+Use counting measure on $\Z^2$ and normalized counting measure
+on cycles. A convolution with kernel $K$ on the lattice has symbol
+$\sum_{x,y}K(x,y)e(-x\xi-y\omega')$. On a cycle and for an integer
+$c$ it acts by
+\[
+ g(\tau)\longmapsto \sum_{x,y} K(x,y)\,g(\tau-x-cy).
+\]
+Its symbol is sampled at $(\xi,c\xi\bmod 1)$.
+A centred box average uses arguments $\tau+x+cy$. All boxes count
+lattice sites before projection, including repeated dates.
+
+\begin{lemma}\label{lem:gl-weak}
+Fix a power of two $d'\ge1$ and let $Y'$ run through finitely many
+distinct powers of two at least one. Put $N=d'Y'$. Let the symbols of $T_{Y'}$ be smooth functions
+of $(N\xi,Y'\omega')$ supported in the fixed annulus
+$1/300\le |(N\xi,Y'\omega')|\le 1/3$. Assume their derivatives
+through order six in the scaled variables, including order zero,
+are at most $J$. Let $M_{Y'}$ average on the centred box of radii $LN,LY'$, with
+$L\ge1$. On the lattice and on cycles with a common projection $c$, each of
+\[
+ \left|\sum_{Y'}T_{Y'}g\right|,\qquad
+ \left(\sum_{Y'}M_{Y'}|T_{Y'}g|^2\right)^{1/2}
+\]
+exceeds $\lambda>0$ on a set of measure at most
+$CJL^2\|g\|_1/\lambda$. For the first expression one can take $L=1$.
+The maximal average of $|g|$ on any finite nested family of centred boxes
+has the same bound with $JL^2$ replaced by one.
+\end{lemma}
+
+\begin{proof}
+For the maximal average, start with a finite family of boxes on
+which the average of $|g|$ exceeds $\lambda$.
+Select boxes in decreasing order of size, skipping any that meet
+a box already selected. The selected boxes are disjoint, so their
+total area is at most $\|g\|_1/\lambda$. Tripling their radii
+covers every skipped box and increases the area by at most a
+constant factor. For the other two operators, Plancherel and
+bounded overlap of the annuli give an
+$L^2$ bound $O(J)$. For the second, use also that averaging preserves
+the sum of squares.
+
+Write $r(z)=\max(|X|/d',|y|)$ for $z=(X,y)$. Integration by parts
+in the larger scaled displacement gives
+\begin{equation}\label{eq:gl-kernel}
+ |K_{Y'}(z)|\lesssim \frac{J}{NY'}(1+r(z)/Y')^{-6}.
+\end{equation}
+A unit difference in either direction has the additional factor
+$1/N$ or $1/Y'$, by differentiating the rescaled symbol including
+the factor $e(\xi)-1$ or $e(\omega')-1$. With any fixed higher
+smoothness the corresponding decay exponent holds. These coefficient
+bounds also hold on a compact support containing zero. Bounded
+overlap is needed for the $L^2$ estimate.
+
+Regard the second operator as the norm of
+a vector, with kernel entries $K_{Y'}(z+h)/\sqrt{|Q_{Y'}|}$ for
+$h$ in the averaging box $Q_{Y'}$. At a single scale the Euclidean
+norm is bounded by the largest absolute kernel value before division
+by $\sqrt{|Q_{Y'}|}$. Since $r(h)\le LY'$, this gives the bound
+$CJ(NY')^{-1}(1+r(z)/(LY'))^{-6}$, with the same gains for unit
+differences as before.
+
+For a shift of radius $a>0$, sum the norm of the kernel difference
+over $r(z)>4La$. Telescoping along the two coordinates costs
+$O(JL^2a/Y')$ at one scale, since summing the enlarged decay
+profile costs $O(L^2NY')$. If $Y'<a$, sum the two kernels
+separately. Beyond radius $2La$, summing on doubling shells costs
+$O(JL^2(Y'/a)^4)$, as a ball of radius $t\ge1$ has $O(d't^2)$
+points. Both ranges sum geometrically to $O(JL^2)$.
+The original kernels give the scalar estimate with $L=1$.
+
+For $J>0$ decompose a finitely supported $g$ on maximal dyadic
+rectangles of average modulus greater than $\lambda/J$, with side
+lengths $\max(1,d'2^j),\max(1,2^j)$, $j\in\Z$. Use aligned
+partitions down to singletons. A parent has at most four times
+the area. Replacing $g$ on each rectangle by its average gives
+squared norm at most $4\lambda\norm g_1/J$. The $L^2$ bound
+controls its contribution at threshold $\lambda/2$.
+Remove the balls of radius $8L2^j$ about the lower corners.
+Their total area is $O(JL^2\norm g_1/\lambda)$, since each costs
+at most a constant times $L^2$ times the rectangle area, including
+the case of a side of length one. Each remaining input difference
+has sum zero on its rectangle. Subtract the kernel at the corner
+and use the shift estimate just proved with $a\le2^j$. The sum
+of the input masses is at most $2\norm g_1$, so Markov's inequality
+finishes the proof on the lattice. Summable inputs follow by
+truncation.
+
+For transfer, restrict $g(\tau+x+cy)$ to a large square and average
+the lattice bound over uniform $\tau$. The expected input mass is
+the area times $\norm g_1$ on the cycle. At an interior site the
+unrestricted output has the cycle distribution and the restriction
+changes it by at most $\norm g_\infty$ times the kernel tails
+beyond the boundary margin. First let the square grow at fixed
+margin, then let the margin grow and the threshold approach
+$\lambda$ from below. There are finitely many summable kernels,
+and the argument for the maximal average needs only a margin
+containing all its boxes.
+\end{proof}
+
+\stephead{Many directions at once.}
+Fix the projection onto the cycle and an aspect ratio $\kappa>0$.
+Consider boxes $|y|\le h$, $|x+Ay|\le\kappa h$ with $|A|\le M_0$,
+$A$ integral, $h\ge1$, $\kappa h\ge s_0\ge1$.
+The maximum of the averages of $|f|$ over these boxes has $L^2$ norm at most
+\begin{equation}\label{eq:dir}
+ C(1+M_0/s_0)\log(2+M_0/\kappa)\norm f_2 .
+\end{equation}
+Indeed, let $K$ be the supremum of the operator norms for aspect
+ratios $\kappa'\ge\kappa$, finite on the fixed cycle. At one $\kappa'$ select
+one box per centre and call the averaging operator $T$. The kernel
+of $TT^*$ uses the convolution of two box probabilities, computed
+on the lattice before projection. For heights $h\le H$ each row
+of the overlap has size $O(\kappa'h)$. There are at most
+$2\lfloor h\rfloor+1$ rows. Let $\eta$ be the absolute slope difference.
+For $\eta=0$ this row bound suffices. For $\eta>0$ the horizontal
+intervals can meet on only $O(1+\kappa'H/\eta)$ rows.
+Thus at any shift the convolution is bounded by
+\[
+ \frac{C(1+M_0/s_0)}{H(\kappa'H+\eta h)}
+\]
+inside a box at the taller slope of radii $2\kappa'H+\eta h,2H$ and
+vanishes outside. Round the width up to $2^j(2\kappa'H)$, $j\ge0$.
+There are $O(\log(2+M_0/\kappa))$ choices. For each, the enlarged average
+depends only on the taller box. Positivity therefore bounds $TT^*$
+by the sum of those operators and their adjoints times
+$C(1+M_0/s_0)$. Take norms, approximate the maxima by selections
+and divide the resulting bound on $K^2$ by $K$.
+
+\subsection{Fluctuations near a line}\label{sec:gl-signals}
+
+Use characters $e(\xi\tau)$ of the cycle, so $\xi$ is an integer
+multiple of the reciprocal period modulo one. Set
+$\omega=B\xi\bmod 1$ and $\Delta(z)=1-e(-z)$. We denote an operator
+and its Fourier symbol by the same letter. Sliding either window
+by one day gives $\Delta(\xi)\widehat{W_h S}=\Delta(h\xi)\widehat S$,
+hence
+\begin{equation}\label{eq:gl-identity}
+ \Delta(\xi)\widehat F=\Delta(\omega)\widehat S,\qquad
+ \Delta(\omega-A\xi)\widehat F=\Delta(\omega)\widehat E .
+\end{equation}
+Away from the line $\omega=A\xi$ modulo one we can recover $F$
+from $E$, which has small mean for most groups.
+
+\stephead{Counting visits in packets.}
+We shall need the tails of a smoothing kernel to offset powers of $H$.
+We take smooth bumps with derivatives of order $p$ bounded by
+$C^{p+1}(p!)^2$. A probability bump of arbitrarily small support
+is obtained by convolving uniform densities of widths $c/j^2$,
+$j\ge1$. Differentiate the first $p$ factors once and bound the
+next in supremum norm. Convolving an indicator with such a bump
+gives smooth plateaux. Products and analytic factors on compact
+sets preserve the bounds by Leibniz's rule. Integrating by parts
+$\lfloor c'\sqrt u\rfloor$ times at scaled distance $u$ gives decay
+$C\exp(-c'\sqrt u)$ in \eqref{eq:gl-kernel}, with the same volume
+factor and $c'$ decreased as needed.
+
+Normalize the squared inverse transform of a nonnegative even bump
+in $(-1/1000,1/1000)$ to a probability density $\phi$ on $\R$.
+Then $\phi$ has a positive minimum on $[-12,12]$ by the cosine bound.
+Write $\psi=\widehat\phi$. The multiplier $\psi(d\xi)$ has probability
+weights $\phi(j/d)/d$. For any packet $I$ put
+\[
+ X_I(z)=\sum_{|v|\le10d}S_I(z-B+v).
+ \qquad \psi(d\xi)F_I\ge cX_I .
+\]
+Each counted visit contributes at $A\ge d$ sites within $12d$ to
+the convolution with $V$, proving the inequality. In particular
+$X_{\rm all}=O(n^9)$. Individually, for every actual cell $\ell$ with
+$\overline E_\ell\le\delta/16$ we have
+\begin{equation}\label{eq:fluct}
+ \Prob\{|\psi(d\xi)(F_\ell-\overline F_\ell)|\ge\delta/2\}>1/3 .
+\end{equation}
+Choose $c_1$ so the weight beyond $c_1d$ is at most $1/16$, and
+$\delta$ so small that enlarging all visit intervals by $c_1d$
+at either end covers at most $(1+2c_1)\overline V_\ell<1/4$
+of the cycle. Outside, the smoothed $F_\ell$ has integral at most
+$\overline V_\ell/16+\overline E_\ell\le33\delta/256$, and must
+reach $7\delta/16$ to be within $\delta/2$ of its mean. Apply Markov.
+
+\stephead{Watching a single interval of slopes.}
+Use $\chi_v$ at slope $\omega/(d\xi)$, zero on the vertical axis
+for nonempty $v$. At a terminal cell $I$ of a test,
+$\psi(d\xi)(F_I-\overline F_I)$ differs from $G_I=\psi(d\xi)\chi_I F_I$
+by a function whose weak first norm is at most
+\begin{equation}\label{eq:weakcone}
+ C P_s L_s^7\log(2\mu)\overline E_I .
+\end{equation}
+Here the weak first norm is $\sup_{u>0}u\Prob\{|f|>u\}$.
+For a sum of $q$ functions it is bounded by $C\log(2q)$ times the sum
+of their weak norms. Remove values above $u$ by a union bound, ignore
+those below $u/(2q)$ and integrate tails in between before applying Markov.
+
+For one cell of slope $A/d$ inside $I$ the omitted multiplier on $E$ is
+\[
+ \psi(d\xi)(1-\chi_I)\Delta(\omega)/\Delta(\omega-A\xi)
+\]
+with value zero at the origin and at the removed pole.
+For $|\omega|\ge1/16$ use a smooth partition and bounded kernel
+mass, since $|A\xi|\le1/250$ on the support. Inside $|\omega|\le1/8$
+first apply the smooth factors including the ratio of the two values
+of $\Delta(t)/t$ (continued at zero). They have bounded kernel mass
+in $(d\xi,\omega)$ by \eqref{eq:gl-kernel}. In the sheared coordinates
+$z=((d/P_s)\xi,\omega-A\xi)$ without wrap, the remaining factor is
+$(1-\chi_I)(1+(A/d)P_s z_1/z_2)$.
+The argument of the centred cutoff is $z_2/z_1+P_s(A/d-a_I)$.
+By the plateau margin the product vanishes for
+$|z_2/z_1|<\eps_s/2$ and has derivatives through six on the unit
+circle bounded by $C P_s L_s^7$. It is smooth at the vertical
+axis. Split $0<|z|<1/5$ into dyadic annuli by differencing a smooth
+cutoff equal to one there and supported in $|z|<1/3$. Apply
+Lemma~\ref{lem:gl-weak} with $d'=d/P_s$ and projection $B-A$,
+then sum within $I$. Only finitely many annuli meet the nonzero
+cycle spectrum.
+
+\stephead{Recovering the count with two adjacent windows.}
+Let $Y=2^r$, $r\ge1$, $N=dY$ and $w=(N\xi,Y\omega)$.
+Choose a smooth radial cutoff $\lambda$ equal to one up to $1/32$
+and zero beyond $1/16$. Multiply $\lambda(w/2)-\lambda(w)$ by
+a smooth cutoff selecting slopes $[1/2,3]$ on this annulus,
+supported where $1/300<|w_1|,|w_2|<1/6$, to obtain $\theta$.
+Use the derivative bounds above. For each $r$ define
+\[
+ Q=Q_r(w)=\theta(w)\psi(w_1/Y)
+             \frac{N\Delta(w_1/N)}{\Delta(w_1)^2},
+ \qquad (T_N f)(z)=\frac{W_N f(z)-W_N f(z-N)}N .
+\]
+Extend $Q$ by zero off the support of $\theta$.
+The profiles $Q_r$ have the uniform derivative bounds above, since
+$|w_1|$ stays away from zero and $N\Delta(w_1/N)$ has uniformly
+bounded derivatives of every positive order. The operator $T_N$ takes the difference of the means on two adjacent windows.
+Its symbol is $\Delta(N\xi)^2/(N\Delta(\xi))$, bounded by
+$C\min(N|\xi|,1/(N|\xi|))$ for $\xi\ne0$, zero otherwise.
+For $Z_{v,r}=Q\chi_v F_v$, including the root with $\chi_\varnothing=1$,
+we have
+\begin{equation}\label{eq:recover}
+ G_I=\sum_r T_N Z_{I,r},\qquad
+ \Big\|\sum_r T_N u_r\Big\|_2^2\le C\sum_r\norm{u_r}_2^2 .
+\end{equation}
+Indeed $T_NQ$ has symbol $\theta(w)\psi(d\xi)$.
+The differences of $\lambda$ telescope on the cone since there
+$|(d\xi,\omega)|<1/32$ on the smoothing support. The second assertion
+follows by summing the squared bounds and using Plancherel. Fix any
+common finite cutoff including all relevant radii on the cycle.
+
+\subsection{Separating successive digits}\label{sec:gl-errors}
+We measure the root by a local mean square. For each of our tests
+suppose that off the same set $\Gamma$ we have
+\begin{equation}\label{eq:root}
+ \int_{\Gamma^c}\sum_r M_4|Z_{\varnothing,r}|^2\le k e^{-K_0\Lambda},
+ \qquad |\Gamma|\le n^{-1/2}.
+\end{equation}
+Here $M_4$ is the first average defined just below, $K_0$ is a
+large constant, and $|\cdot|$ on the cycle denotes probability.
+We prove the two conclusions announced in Section~\ref{sec:gl-list}
+under this hypothesis, then verify it by backward induction.
+Fix the stage $j$ and a parent $v$ of length $j-1$. Write
+\[
+ P=P_{j-1},\quad H=H_j,\quad l=L_j,\quad \eps=\eps_j,\quad
+ D=D_j,\quad Y'=PY .
+\]
+Use coordinates $(X,y)=(x+a_vdy,y)$ with projection $X+(B-a_vd)y$.
+Here $N/Y'=d/P$ is a power of two. Use scaled frequencies
+$\nu=(N\xi,Y'\omega')$ with $\omega'=\omega-a_vd\xi\bmod 1$.
+On the support of $Q$ there is no wrap, since
+$|\omega-a_vd\xi|\le3/(6Y)\le1/4$. Thus $\nu_1=w_1$ and
+$\nu_2=P(w_2-a_vw_1)$. A ray of slope $a_{vt}=a_v+t/P$ in $w$
+has slope $t$ in $\nu$, as in Figure~\ref{fig:slopes}.
+
+\begin{figure}[!htb]
+\centering
+\input{fig-slopes}
+\caption{A schematic grid at a later digit ($j>1$), shifted to show simple fractions. Both
+origins lie outside the panels. The left panel exaggerates the separation
+from the dashed parent ray. On the right the slopes are the digits.}
+\label{fig:slopes}
+\end{figure}
+
+Write $M_a$ for the uniform average over
+\[
+ \bB_v(a)=\{(X,y)\in\Z^2: |X|\le aDHN,\ |y|\le aDHY'\}.
+\]
+It depends on $i,v,r$. We suppress $r$ when describing one annulus.
+
+Put $\mathcal S_v=\sum_t Z_{vt}$ and $U_v=Z_v-\mathcal S_v$.
+Since the root includes the actual input, \eqref{eq:gl-identity} gives
+\begin{equation}\label{eq:gl-parent}
+ U_v=\sum_t\sum_{\ell\succeq vt} Q(\chi_v-\chi_{vt})
+        \frac{\Delta(\omega)}{\Delta(\omega-a_\ell d\xi)}E_\ell ,
+\end{equation}
+where $\ell\succeq vt$ ranges over surviving cells with that prefix. For
+$c_\ell=P(a_\ell-a_v)$ the difference multiplier is supported where
+\[
+ |\nu_1|\ge1/300,\qquad |\nu_2|\le1/6,\qquad
+ |\nu_2-c_\ell\nu_1|\ge \eps|\nu_1|/(2H) .
+\]
+The middle bound uses $Q$ at the root and the parent cone elsewhere.
+For the last bound, a smaller distance puts both cutoffs on their
+plateaux by the leaf margin. Thus we extend by zero at the pole.
+The quotient in \eqref{eq:gl-parent} equals
+\[
+ P\frac{Y\Delta((a_v\nu_1+\nu_2/P)/Y)}
+           {Y'\Delta((\nu_2-c_\ell\nu_1)/Y')}.
+\]
+The denominator is $\nu_2-c_\ell\nu_1$ times a uniformly smooth
+factor bounded away from zero since $|\nu_2-c_\ell\nu_1|/Y'\le1/4$.
+Its reciprocal costs $O(Hl)$ and each derivative costs at most
+one more such factor. The numerator $Y\Delta(\omega)$ has bounded derivatives.
+The child cutoff has argument $H(\nu_2/\nu_1-t)$, so derivatives
+of order $h$ cost $O((Hl)^h)$, which covers the parent cutoff too
+since $L_{j-1}\lesssim l$ for $j>1$. The smooth symbols in these
+coordinates agree with the sheared ones throughout the square by
+the no-wrap bound on $Q$. Thus in Lemma~\ref{lem:gl-weak} we can take
+$J\lesssim P(Hl)^7$.
+
+For a parent indexed by $v$ put
+$R_v=(\sum_r M_4|U_v|^2)^{1/2}$. The box factor $4DH$ enters
+squared in the weak estimate. The $\log(2k/P)$ loss for adding the
+terms in one parent is $O(l)$ since $k/P\le H^{22}$ in the
+individual test by construction, while in a packet test
+$\log k\le8L\le l$. Thus
+\begin{equation}\label{eq:raw}
+ \frac1P\sum_v\Prob\{R_v>u\}\le C l^{28}H^9 e_i/u .
+\end{equation}
+
+\stephead{A second local test.}
+To localize without mixing the strips, we need very little control far
+from a centre. For dyadic $a\ge1$ put
+\[
+ R'_v=\sum_a a^{-4}\left(\sum_r M_{8a}|\mathcal S_v|^2\right)^{1/2}.
+\]
+The weak first norm averaged over parents is at most
+$C H^{12}l^{30} k/P$. Indeed apply the same lemma to each
+$Q\chi_{vt}$ in the parent coordinates. Its derivatives cost
+$O((Hl)^6)$ and its input is $F_{vt}$. Sum these means using
+$\sum\overline F_\ell\le k$ at this scale by \eqref{eq:gl-cost} and $e_i\le L^3$. The box cost is
+$O(a^2D^2H^2)$. Even giving each of the $H$ children just a
+$1/H$ share of the threshold costs only $O(a^2H^9l^{26} k/P)$
+in weak first norm before the weight $a^{-4}$.
+Give the summand at $a$ a fraction proportional
+to $1/a$ of the threshold and sum the resulting geometric series.
+In particular, excluding $R'_v>\exp(l^2)$ costs on average
+at most $H^{-100}$ in the individual test and $n^{-100}$ in a
+packet test for sufficiently large $X_0$ and $n$.
+
+\stephead{Which centres to keep.}
+At stage $j$ write $\mathcal C_j$ for failures common to all parents
+and $\mathcal D_v$ for failures specific to parent $v$. A centre
+passes at $v$ if it belongs to $\Omega_v=(\mathcal C_j\cup\mathcal D_v)^c$.
+Put a centre in $\mathcal D_v$ if $R_v>u_j$ or $R'_v>\exp(l^2)$.
+In a packet test start with $\mathcal C_1=\Gamma$ so we can charge
+$\Gamma$ just once for all packets. In the individual test take
+$\mathcal C_1=\varnothing$ and add $\Gamma$ to $\mathcal D_\varnothing$.
+
+At later stages write $v=v^-t_-$ and use the subscript $-$
+for the preceding parameters. For every $r$ consider the box in
+the current coordinates with radii
+\begin{equation}\label{eq:gl-inherit}
+ 40D_-H_-N,\qquad 40D_- H Y' .
+\end{equation}
+If more than $1/(2D_-^2)$ of the box lies in $\mathcal C_{j-1}$,
+put the centre in $\mathcal C_j$, taking the union over all $v$.
+If more than $1/(2D_-^2)$ lies in $\mathcal D_{v^-}$, add the
+centre to $\mathcal D_v$ alone. At a passing centre at most
+$D_-^{-2}$ of the box therefore fails at $v^-$.
+
+In a packet test $|\mathcal C_j|\le\mathcal P|\Gamma|$.
+Indeed \eqref{eq:dir} applies with $M_0=2d$, $s_0=d$ and
+$\kappa=H_-d/(HP)\ge d/k$. Chebyshev costs $L^{O(1)}$ per stage
+and there are $O(\log L)$ stages. For each fixed $v$ the boxes
+are nested in $r$. By Lemma~\ref{lem:gl-weak} the mean
+$b_j=P^{-1}\sum_v|\mathcal D_v|$ satisfies
+\[
+ b_j\lesssim D_-^2 b_{j-1}+l^{28}H^9 e_i/u_j+\eta_j ,
+ \quad
+ \eta_j=\begin{cases}H^{-100}&\text{individual},\\
+                      n^{-100}&\text{packet}.\end{cases}
+\]
+At the root replace the first term by $|\Gamma|$ in the individual
+test and by zero in a packet test.
+The averaging works because all formal parents have equal numbers
+of children.
+
+Retain a child value at each $r$ if $M_1\ind_{\Omega_v}\ge1/2$,
+setting it to zero otherwise. Write $\widetilde Z_{vt}$ for
+this array. By symmetry of the boxes,
+\begin{equation}\label{eq:retain}
+ \norm{\widetilde Z_{vt}}_2^2\le
+ 2\int_{\Omega_v} M_1|Z_{vt}|^2 .
+\end{equation}
+
+\stephead{How many rows can be affected.}
+At a centre in $\Omega_v$ mark every row of $\bB_v(4)$ containing
+a site discarded from $\widetilde Z_v$ at the preceding stage. At the
+root mark none. Otherwise choose one witness on each marked row.
+The preceding unit box has radii $h=D_-H_-N$ and $h'=D_-Y'$.
+In the current coordinates its displacements satisfy
+\[
+ X_v=X_{v^-}+t_-d y/P_{j-2},\qquad |X_v|\le3h,\quad |y|\le h' .
+\]
+This change of coordinates is a lattice bijection. Since
+$D\le D_-$ and $H\le H_-$ the witnesses lie within radii
+$4h,4Hh'$. Thus their translated preceding boxes fit in
+\eqref{eq:gl-inherit}. More than half of each such box projects to
+$\Omega_{v^-}^c$. A lattice site can be counted at most $2h'+1$
+times because the witnesses have distinct row coordinates.
+Figure~\ref{fig:rows} illustrates this count. The rectangle in \eqref{eq:gl-inherit} has at most $1600H$ times the
+cardinality of the preceding unit box. The number of marked rows
+is therefore at most
+\[
+ 3200H(2h'+1)D_-^{-2}\le 9600 H Y'/D_-\le H Y'/\sqrt D
+\]
+for sufficiently large $X_0$. Multiplicities on the cycle have no
+effect on this count.
+
+\begin{figure}[!htb]
+\centering
+\input{fig-rows}
+\caption{With $t_-=3/2$ for illustration, the shear takes the
+dashed square about $p$ to the shaded box. By symmetry, the box
+about $p$ contains $q$ exactly when the box about $q$ contains $p$.
+Six of the eight witnesses lie in the strip and four in the box.}
+\label{fig:rows}
+\end{figure}
+
+\stephead{A window that preserves separation.}
+Fix $\tau\in\Omega_v$ and $r$. Lift every child function $Z_{vt}$
+to $Z_{vt}(\tau+X+(B-a_vd)y)$ on $\Z^2$.
+Let $\bE$ denote the marked rows. We want to estimate both
+$\mathcal S_v$ and the individual children from the values of
+$\mathcal S_v$ off $\bE$.
+
+Convolve the indicator of $\bB_v(2)$ on the lattice with the
+product of the two sampled probability kernels from
+Section~\ref{sec:gl-signals}, at scales
+$10^5 HN/\eps$ and $10^5 HY'/\eps$. The resulting window $\Phi$
+satisfies $0\le\Phi\le1$ and
+\[
+ \Phi\ge1/2 \ \text{on }\bB_v(1),\qquad
+ \Phi^2\lesssim\exp(-c\sqrt{aD\eps})
+   \ \text{on }\bB_v(8a)\setminus\bB_v(4a).
+\]
+Indeed the margin for the first bound is $D\eps/10^5$ in units of
+the kernel scales. On the outer shell at least one coordinate has
+a gap of at least $2aD\eps/10^5$ from the double box in its units.
+Sum the exponential tails, using $D\eps\ge l^9$.
+Each lift is a finite sum of characters. On a child the frequencies
+satisfy $|\nu_2-t\nu_1|\le(1-\eps)|\nu_1|/(2H)$. Multiplication by
+$\Phi$ moves each $\nu$ coordinate by at most $\eta=10^{-5}\eps/H$.
+The new first coordinate $\alpha$ satisfies $1/600\le|\alpha|\le1/5$.
+The new second coordinate differs from $t\alpha$ by at most
+\[
+ (1-\eps)|\alpha|/(2H)+4\eta\le(1-\eps/2)|\alpha|/(2H),
+\]
+since $|t|\le2$. There is no wrap, as the original scaled coordinates
+are bounded by $1/6$ in modulus and $N,Y'\ge2$. The new strips
+\eqref{eq:gl-strips} are disjoint by spacing $1/H$.
+
+The windowed lifts are square summable, so by orthogonality on
+the full lattice,
+\[
+ \norm{\Phi\mathcal S_v}_2^2=\sum_t\norm{\Phi Z_{vt}}_2^2 .
+\]
+Apply Lemma~\ref{lem:gl-digit} to the partial Fourier transform of
+$\Phi\mathcal S_v$ in $X$ for almost every first frequency, then
+integrate. At least $\eps/2$ of the squared norm remains off
+$\bE$, even if the marked rows are removed along their entire
+lengths.
+
+\stephead{Integrated energy.}
+Sum \eqref{eq:retain} over the children and radii at this parent.
+The right side is bounded by $C l$ times the integral over
+$\Omega_v$ of the windowed energy of the sum off the marked rows,
+summed over $r$ and divided at each $r$ by the unit box volume.
+Inside the fourfold box the sum there equals $\widetilde Z_v-U_v$,
+with the actual root used at the first stage. The exterior contributes
+before the factor $C l$ at most
+\[
+ C\sum_{a}a^{10}\exp(-c\sqrt{aD\eps})\,\exp(2l^2)\le H^{-100}
+\]
+by the second local test and the shell volume ratio $O(a^2)$.
+Thus if $A_j$ is the sum of all retained squared norms at stage $j$
+over nodes and radii divided by $k$, then
+\begin{equation}\label{eq:energy}
+ A_j\lesssim l\left(A_{j-1}+\frac Pk
+ \left[H^{-100}+\min\{u_j^2,C l^{28}H^9 e_i u_j\}\right]\right).
+\end{equation}
+Use $A_0=e^{-K_0\Lambda}$ by \eqref{eq:root}. Later, integrate
+the retained parent over the full cycle. The minimum follows from
+the first test and integration of \eqref{eq:raw} up to $u_j$.
+
+For a terminal $I$ with last parent $v$ exclude output centres where
+$M_2\ind_{\mathcal C_s}>1/32$ or $M_2\ind_{\mathcal D_v}>1/32$
+at any radius.
+The common union again costs at most $\mathcal P|\Gamma|$ and the
+mean individual loss is $O(b_s)$. At a passing centre each unit
+box translated by one of the $2N$ shifts of $T_N$ lies in the
+double box of at most four times its volume. The failure fraction
+in the translated box is at most $4(2/32)=1/4$, so the value is retained.
+Thus \eqref{eq:recover} gives
+\begin{equation}\label{eq:out}
+ \sum_I\int_{\text{passing outputs for }I}|G_I|^2\le C k A_s .
+\end{equation}
+
+\subsection{Two consequences of the same estimate}
+
+\stephead{Individual directions.}
+Assume $e_i\le\sigma$. Use $u_j=H^{-1/4}\sqrt{k/P}$. Then
+$H^{20}\lesssim_{X_0}k/P\le H^{22}$ by the digit lengths, including
+the last twenty where $H$ is bounded in terms of $X_0$. Thus the
+local contributions to $b_j$ and $A_j$ are at most
+\[
+ C(X_0)\sigma l^{28}H^{-3/4}+C H^{-100},
+ \qquad C l H^{-1/2},
+\]
+respectively. The product $\prod_{h=j}^s C L_h^{40}$ bounds their
+subsequent amplification. It is at most $H_j^{1/4}$ for large $X_0$:
+its logarithm grows at most quadratically in $s-j$ plus
+$O((1+s-j)\log X_0)$, whereas $\log H_j$ grows at least
+geometrically backwards from order $X_0$ outside the last twenty.
+The whole product is also $\mathcal P$. Choose $K_0$ larger than
+its exponential constant. The root terms are then $o(1)$ and
+\[
+ A_s\lesssim\sum_j H_j^{-1/4}+o(1),\qquad
+ b_s\le C(X_0)\sigma+C\sum_jH_j^{-99}+o(1).
+\]
+Choose $X_0$ large and then $\sigma$ small. By \eqref{eq:fluct}
+at least a quarter of the cell and day pairs fluctuate by $\delta/2$,
+since the omissions cost a tenth of the cells and
+$\overline E_\ell>\delta/16$ costs at most $16\sigma/\delta$ cells.
+By \eqref{eq:weakcone}, averaging the discarded probabilities at
+threshold $\delta/4$ costs $O_{X_0}(\sigma)$. Hence the left side
+of \eqref{eq:out} divided by $k$ is at least $(\delta/4)^2/6$,
+a contradiction for these choices.
+
+\stephead{Packets.}
+For each tested size $\mu$ and dyadic $1\le z\le n^{20}$ use
+$u_j=z\mu H^9$. Then
+\[
+ b_s\le\mathcal P/(z\mu),\qquad A_s\le\mathcal P z .
+\]
+Indeed $H^9$ cancels in the first estimate. In the second use the
+linear term of \eqref{eq:energy}. After dividing by $k$, the
+resolution contributes $P H^{18}\mu/k$. This is affordable since
+$P H^{18}\le L^{O(1)}k/\mu$ by the rule for reading digits.
+Indeed before the last twenty digits $H^{20}$ fits within the
+remaining number of terminal packets per parent. At the last twenty
+$H$ is polynomial in $L$.
+Only polynomial factors in $L$ accumulate per step and there are
+$O(\log L)$ steps.
+
+Let $\mathcal C$ be the union of the common output failures for all
+packet tests, independent of $z$. Its measure is $\le\mathcal P|\Gamma|$.
+For an absolute $C_1$ we have
+\[
+ \sum_{|I|=\mu}\Prob\{\mathcal C^c,\ X_I>C_1 z\mu\}
+        \le\mathcal P k/(z\mu^2).
+\]
+Indeed $\psi(d\xi)F_I\ge cX_I$ and $\overline F_I\le\mu+\overline E_I$.
+Charge the excess of the mean by $\sum\overline E_I/(z\mu)$,
+the discarded parts by \eqref{eq:weakcone} with $P_s=k/\mu$,
+the individual failures by $O(b_s k/\mu)$, and the remaining
+events by \eqref{eq:out} at threshold $z\mu$. Summing these tails
+up to the polynomial cap gives
+\begin{equation}\label{eq:pack}
+ \sum_{|I|=\mu}\int_{\mathcal C^c}(X_I-C_1\mu)_+
+           \le\mathcal P k/\mu .
+\end{equation}
+This holds at size one by the means. At any missing dyadic size,
+subdivide into packets of the next smaller available size. Since the ratio is at most $L^{O(1)}$, the estimate extends to
+every dyadic size up to and including $k$, the whole grid.
+
+\subsection{When different slopes coincide modulo one}\label{sec:wrap}
+
+Consider the effect of this scale $d$ on an earlier one $d/q$ in
+the same block. Here $q$ is a power of 4096. Use the earlier
+$Q$, so $N=dY/q$. For $2\le Y\le q$ the lines
+$\omega=A_\ell\xi\bmod 1$ can return many times to the support of $Q$.
+We shall replace $Q V_{\rm all}$ by a function $Z$ with
+\begin{equation}\label{eq:transfer}
+ \norm Z_2^2\le q^{O(1)}\mathcal P k .
+\end{equation}
+Below we specify exactly where the replacement agrees up to $n^{-100}$.
+
+Remove $\mathcal C$ and the sites where the visit count at radius
+$6d$ in place of $10d$ exceeds $2C_1 k$. Call the remaining set $G$.
+Let $w(z)$ be the fraction of the $2d+1$ days centred on $z$
+that belong to $G$, so
+\[
+ w(z)=\frac{1}{2d+1}\sum_{u=-d}^{d}\ind_G(z+u).
+\]
+Since each $V_\ell(z)$ counts visits between $z-B+1$ and
+$z-B+A_\ell$, we have
+\[
+  w V_{\rm all}\le2C_1 k,\qquad
+  \sum_{|I|=\mu}\int(wV_I-C_1\mu)_+\le \mathcal P k/\mu .
+\]
+Indeed each neighbour in $G$ sees all those visits, so we can
+average \eqref{eq:pack} over the same translations.
+
+\stephead{Differences of weighted averages.}
+For each $\ell$ translate by $D=B-A_\ell$ and write
+$\partial_D f(z)=f(z)-f(z-D)$. Sliding the visits by a whole
+deadline costs at most twice the mean surplus. In fact $V_\ell(z)$ counts
+visits from $z-B+1$ to $z-D$, so
+\[
+ \partial_D V_\ell(z)= E_\ell(z-D)-E_\ell(z-B),\qquad
+ \norm{\partial_D V_\ell}_1\le 2\overline E_\ell .
+\]
+At dyadic radii $1\le R\le k$ average $w,wV_\ell$ along this orbit
+with weights $(1-|b|/R)_+/R$ at $z-bD$, obtaining $a_R,b_R$,
+respectively. Where $a_R$ is large, $b_R/a_R$ is a local mean
+using just the available weights. To compare two radii while keeping
+exact cancellation on constants even at small weights, write $a_R^*=\max(a_R,1/2)$ and set
+\[
+ v_{\ell,R}=\frac{a_{2R}b_R-a_R b_{2R}}{a_R^*a_{2R}^*}\quad(R<k),
+ \qquad v_{\ell,k}=b_k/a_k^* .
+\]
+Where every $a_R\ge1/2$ these telescope to $V_\ell$ since the
+radius-one average is the identity. Even elsewhere, putting
+$M=|v_{\ell,R}|+R|\partial_D v_{\ell,R}|$, we have
+\begin{equation}\label{eq:orbit}
+ M(z)\lesssim R^{-1}\sum_{|b|\le3R}(wV_\ell)(z-bD),
+ \qquad \int M\lesssim R\overline E_\ell\quad(R<k).
+\end{equation}
+The pointwise bound includes $R=k$. The averaging coefficients
+are $O(1/R)$ with differences $O(1/R^2)$, and the reciprocal
+denominators are bounded with differences $O(1/R)$. For the
+integral, at both $z$ and $z-D$ subtract the same $V_\ell(z)$
+from all input values of $V_\ell$. For $R<k$ this leaves both
+numerators unchanged. Thus the right side for $M(z)$ can be replaced by
+\[
+ \frac{C}{R}\sum_{|b|\le3R}w(z-bD)|V_\ell(z-bD)-V_\ell(z)|.
+\]
+Bound the weights by one, integrate and telescope at most $3R$
+differences in each summand. This argument counts orbit indices even on short cycles.
+
+\stephead{One radius.}
+Set $Z=\sum_{R,\ell}Qv_{\ell,R}$. At fixed $R$, group the cells in
+packets of size $\mu=k/R$. Choose a representative step $D_I$ in
+each packet and let
+\[
+ Z_I=Q\sum_{\ell\in I}v_{\ell,R},\qquad Z_I'=R\partial_{D_I} Z_I .
+\]
+For either output $f_I=Z_I,Z_I'$ we claim
+\begin{align}
+ \sum_I\norm{f_I}_1&\le q^{O(1)} R(1+e_i),&
+ |f_I|&\le K_I*(wV_I),\qquad \norm{K_I}_1\le q^{O(1)} ,
+ \label{eq:positive}
+\end{align}
+with a nonnegative kernel $K_I$. In fact $|D-D_I|\le d/R$.
+Split the representative difference into the actual orbit difference
+and a horizontal translation difference of length at most $d/R$.
+The latter acts on the kernel of $Q$, so even with the factor $R$
+it costs only $q^{O(1)}$ by \eqref{eq:gl-kernel}, since $d/N=q/Y$.
+Use \eqref{eq:orbit} and, at $R=k$, $\sum\overline V_\ell\le k$.
+For the common kernel replace each shift $bD$ in the pointwise
+bound by $bD_I$, absorbing a horizontal displacement at most $3d$
+in the decay profile. More explicitly, shifting the profile of
+order six by $O(d)$ costs a factor $O((1+d/N)^6)$, also for the
+unit differences used above. The extra orbit shift in splitting
+$\partial_{D_I}$ increases the range to $4R$ at most. Averaging
+these translated profiles gives \eqref{eq:positive}.
+
+The excesses $(wV_I-C_1\mu)_+$ have summed squared norm at most
+$\mathcal P k$. Indeed use the identity
+$(x-a)_+^2=2\int_a^\infty (x-u)_+\,\dx u$. For
+$C_1 m'\le u\le2C_1m'$ with $m'=\mu,2\mu,\ldots,k$, sum first
+inside each ancestor of size $m'$. Positivity bounds that sum by
+the ancestor's excess over $C_1m'$, and the integral costs
+$\mathcal P k$ per level. Above $2C_1k$ nothing remains.
+Splitting the positive majorant at $C_1\mu$ therefore gives
+\[
+ \sum_I \norm{f_I}_2^2
+ \le q^{O(1)}\left(\mu\sum_I\norm{f_I}_1+\mathcal P k\right)
+ \le q^{O(1)}\mathcal P k ,
+\]
+using $x\le a+b\Rightarrow x^2\le2ax+b^2$ for nonnegative values.
+On the support of $Q$,
+\[
+ \sum_I (1+R^2|\Delta(D_I\xi)|^2)^{-1}\lesssim q .
+\]
+Indeed $|d\xi|\asymp q/Y\gtrsim1$. Distance at most $a/R$ to an
+integer selects $O(a)$ of the $R$ equal slope intervals per integer
+for $1\le a\le R$, and $O(q)$ integers. Sum dyadically in $a$.
+Weighted Cauchy--Schwarz and Plancherel now bound
+$\norm{\sum_I Z_I}_2^2$ by $Cq$ times the summed squared norms
+of $Z_I,Z_I'$. Adding $O(L)$ radii proves \eqref{eq:transfer}.
+
+\stephead{Where the replacement agrees.}
+Exclude centres where some $a_R<1/2$ for any direction and any
+shift $(x,y)$ with $|x|\le L^{10}N$, $|y|\le L^{10}Y$ in the
+original lift. On all other centres the telescope is exact on
+this box. The remaining kernel mass is $O(\exp(-cL^5))$.
+All the input sums are polynomially bounded by \eqref{eq:gl-cost}
+and \eqref{eq:orbit}, giving the asserted $n^{-100}$ error.
+
+The exclusion costs at most $(qL)^{O(1)}|G^c|$. The test must allow every position of the kernel at once.
+A failed average has $\gtrsim Rd$ pairs $(b,u)$, $|b|\le R, |u|\le d$, projecting
+into $G^c$ at that shift, since each weight is $O(1/(Rd))$.
+Their lifted sites $(x+u+bA_\ell,y-b)$ are distinct and lie in a
+box at slope $A_\ell$ of radii $10dYL^{10}, R+YL^{10}$.
+The fraction of the box they occupy is at least
+\[
+ c\,\frac{Rd}{dYL^{10}(R+YL^{10})}\ge (qL)^{-O(1)},
+\]
+since $1\le R$ and $Y\le q$. Apply \eqref{eq:dir} with $M_0=2d$,
+$s_0=d$ separately for each $R$, then sum. The ratio of the two
+radii gives $\log(2+M_0/\kappa)=O(L)$.
+
+\subsection{Closing the argument across scales}
+
+A small exceptional set at a later scale must remain small after
+all shifts required in a first box. We allow for these shifts once,
+at the creation of each exception. Let $d_*$ be the largest scale
+in the chosen block and $E^{[a]}$ the union of translates of $E$
+by $x+By$ for $|x|\le a d_*$ and $|y|\le a$. At position $s_i$ use
+radius $r_i=(s_i+1)n^{0.44}\le n^{0.45}$ for large $n$. We prove
+\eqref{eq:root} with $\gamma_i=|\Gamma_i^{[r_i]}|\le n^{-1/2}$.
+
+Two observations control the cost. First, translating a failure of a
+fraction test translates every witness. Thus the enlarged failure set
+is contained in the failure set for the enlarged input. This holds
+through successive common tests, including their unions. Second, a
+fresh exceptional set defined by a high count at scale $d_j$ can be
+enlarged by rounding the horizontal translation to a multiple of
+$d_j$, keeping the vertical translation exact. For radius $r_j$
+the number of resulting pairs is at most
+\[
+ C(1+r_j)(1+r_jd_*/d_j)\le n^{0.9+o(1)},
+\]
+since $d_*/d_j\le4096^t=n^{o(1)}$. Thus for the set $G_j$
+of Section~\ref{sec:wrap},
+\[
+ |(G_j^c)^{[r_j-2]}|\le
+ \mathcal P\left(\gamma_j+n^{0.9+o(1)}/k_j\right).
+\]
+Indeed a high count at radius $6d_j$ forces a high count at radius
+$10d_j$ on the rounded translate. If the latter lies in $\mathcal C$,
+use its single enlargement of radius $r_j$. Otherwise apply
+\eqref{eq:pack} at $\mu=k_j$ and Markov at each grid point.
+The bound for exclusions at the end of Section~\ref{sec:wrap}
+also holds on enlarged inputs, by the first observation.
+
+\stephead{The root at scale $i$.}
+Since $Q$ kills constants, \eqref{eq:gl-cost} writes $Q\sum_\ell F_{i\ell}$
+as the negative of the sum of $QF$ over all other groups. For each later
+scale $j$ in this block with $Y\le q=d_j/d_i$, separate off
+$QV_{j,\rm all}$, leaving $QE_{j,\rm all}$. The remaining terms
+have uniformly smooth multipliers in $w$ acting on inputs of total
+first norm $O(n)$.
+\begin{itemize}
+\item For the group of offset zero use $F=E$. For every earlier
+scale and for each later scale $j$ in this block with $Y>q=d_j/d_i$,
+apply $\Delta(\omega)/\Delta(\omega-A\xi)$ to $E$ on the support of $Q$.
+Indeed $|\omega-A\xi|\gtrsim (1+A/d_i)/Y$ with no wrap. For earlier
+scales $A/d_i\le 2/4096$, and for later ones $A/d_i\ge4096$
+and $Y\ge2q$. These bounds and \eqref{eq:gl-cost} suffice also
+for six scaled derivatives of the quotient, since each factor
+$A/d_i$ from differentiating the denominator is accompanied by
+$1/Y$ and the reciprocal denominator costs $O(Y/(1+A/d_i))$.
+\item For later blocks apply $\Delta(\omega)/(d_i\Delta(\xi))$
+to $d_i S$. The total mean is $O(n^9/b)$ since $A\ge b d_i$.
+\end{itemize}
+Call the sum of these remaining outputs $T_r$. Exclude where
+$(\sum_r M_4|T_r|^2)^{1/2}>e^{-K_0\Lambda}\sqrt{k_i}$ for any first
+box. The enlarged fraction is at most
+\[
+ n^{0.9+o(1)}\,n^{0.8+o(1)} n/\sqrt{k_i}\le n^{-0.8+o(1)} .
+\]
+Round as before, doubling box radii to cover the horizontal error.
+Apply Lemma~\ref{lem:gl-weak} with box factor $n^{0.4+o(1)}$ and
+the weak sum over $O(n^9)$ terms for each of $O(L)$ tests.
+
+Now work backwards, starting with no later scale in the block. For
+each separated term exclude centres where any shift in any first
+box fails the agreement test of Section~\ref{sec:wrap}. These shifts
+have radii at most $n^{0.4+o(1)}$ in block units since $Y\le q=n^{o(1)}$.
+Their sum with radius $r_i$ fits within $r_j-2$. Taking the union
+with the preceding exclusions gives
+\[
+ \gamma_i\le n^{-0.8+o(1)}
+       +\sum_{j>i}\mathcal P\,4096^{O(j-i)}(\gamma_j+n^{-6}).
+\]
+An increasing path has total increment at most $t$, and there
+are at most $2^t$ paths from any start. The resulting bound is
+$n^{-0.8+o(1)}\exp(O(t\Lambda))\le n^{-1/2}$ for large $C_0$.
+
+Off $\Gamma_i$ we can use \eqref{eq:transfer} throughout each
+required box. Averages preserve integrals, so Cauchy--Schwarz
+on the $O(L^2)$ separated terms bounds the left side of
+\eqref{eq:root} divided by $k_i$ by
+\[
+ 2e^{-2K_0\Lambda}+O(n^{-100})+
+ \mathcal P\sum_{a\ge1}4096^{O(a)}e^{-a C_0\Lambda}
+ \le e^{-K_0\Lambda}.
+\]
+This completes the induction. Choose $C_0$ large after $K_0$,
+then $c_0$ small. The individual test at a scale with $e_i\le\sigma$
+now rules out the putative cycle, proving Theorem~\ref{thm:garden-low}.
+\hfill$\square$

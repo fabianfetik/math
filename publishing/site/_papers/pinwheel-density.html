@@ -1,0 +1,67 @@
+---
+{
+  "key": "pinwheel-density",
+  "header_image": {
+    "path": "/assets/pinwheel-density-header.svg",
+    "width": 2100,
+    "height": 600
+  },
+  "current": "v1",
+  "concept_doi": null,
+  "releases": [
+    {
+      "work": "pinwheel-density",
+      "version": "v1",
+      "title": "Pinwheel density for large minimum periods and Bamboo Garden Trimming",
+      "date": "2026-12-31",
+      "status": "Preprint",
+      "subjects": [
+        "cs.DM",
+        "cs.DS",
+        "math.CO"
+      ],
+      "authors": [
+        {
+          "name": "Fabian Fetik",
+          "citation_name": "Fetik, F.",
+          "orcid": "https://orcid.org/0009-0002-2527-5396"
+        }
+      ],
+      "summary": "For every fixed C > 0 and all sufficiently large m, some pinwheel instances with minimum period m and density below 1 − C/m admit no schedule. For Bamboo Garden Trimming, we give a polynomial-time algorithm with approximation ratio 1 + o(√x), where x is the largest share of total growth.",
+      "abstract": "A pinwheel schedule assigns one task to each day. A task of integer period p must occur in every block of p days. The density is the sum of the reciprocal periods. For every fixed C > 0 and all sufficiently large integers m, some instances with minimum period m and density below 1 − C/m admit no schedule. Let Pₘ be the infimum of the densities of infeasible instances with integer periods at least m. For lists of integer periods pᵢ ∈ [m, 2m] of density at most one, let J(m) be the least integer j ≥ 0 such that replacing each pᵢ by pᵢ + j guarantees a schedule. We prove (log m)/(log log log m)² ≪ J(m) ≍ m(1 − Pₘ) ≪ (log m)³. The comparison also holds for the real-period density threshold. For the lower bound we count visits in overlapping windows. For the upper bound we vary the phases of periodic visits. In discrete Bamboo Garden Trimming we cut one bamboo per day to minimize the greatest height reached before cutting. For positive rational growth rates summing to one, each at most 1/m, the supremum of the optimal height is 1 + Θ(J(m)/m). For rational inputs we give a deterministic polynomial-time algorithm with approximation ratio 1 + O(x log³(2/x)) = 1 + o(√x) as the largest share x of total growth tends to zero.",
+      "doi": "10.48550/arXiv.2612.50834",
+      "zenodo_url": null,
+      "pdf": "pinwheel-density/pinwheel-density-v1.pdf",
+      "pdf_sha256": "59acaa0db130b246146101b164d029b835d121ab4045d8bf1042372d885d766b",
+      "package": "pinwheel-density/pinwheel-density-v1.zip",
+      "package_sha256": "7a8e3a0791123135329bae72701357050be050fa15123d814eeaa4f344442caf",
+      "github_release_url": "https://github.com/fabianfetik/math/releases/tag/pinwheel-density-v1",
+      "github_package_url": "https://github.com/fabianfetik/math/releases/download/pinwheel-density-v1/pinwheel-density-v1.zip",
+      "source_ref": "pinwheel-density-v1",
+      "source_root": "pinwheel-density",
+      "materials": [
+        {
+          "label": "Manuscript sources",
+          "path": "pinwheel-density/v1/article",
+          "kind": "directory",
+          "description": "LaTeX sources and TikZ figures"
+        },
+        {
+          "label": "Reproduction guide",
+          "path": "pinwheel-density/v1/README.md",
+          "kind": "file",
+          "description": "Build instructions, integrity checks and license notices"
+        }
+      ],
+      "material_intro": "The article, LaTeX sources, four figures, build instructions and checksums.",
+      "material_note": "The figures are drawn in TikZ and compiled with the article.",
+      "license_note": "The article, sources, illustrations and documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [license and font notices](v1/LICENSE.md).",
+      "arxiv_url": "https://arxiv.org/abs/2612.50834v1"
+    }
+  ]
+}
+---
+<p>A pinwheel schedule assigns one task to each day. A task of integer period <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="p"><mi>p</mi></math> must occur in every block of <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="p"><mi>p</mi></math> days. The density is the sum of the reciprocal periods. For every fixed <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="C &gt; 0"><mrow><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow></math> and all sufficiently large integers <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="m"><mi>m</mi></math>,</span> some instances with minimum period <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="m"><mi>m</mi></math> and density below <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="1 − C/m"><mrow><mn>1</mn><mo>−</mo><mi>C</mi><mo>/</mo><mi>m</mi></mrow></math> admit no schedule.</p>
+<p>Let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="Pₘ"><msub><mi>P</mi><mi>m</mi></msub></math> be the infimum of the densities of infeasible instances with integer periods at least <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="m"><mi>m</mi></math>.</span> For lists of integer periods <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="pᵢ ∈ [m, 2m]"><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>m</mi><mo>,</mo><mn>2</mn><mi>m</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow></math> of density at most one, let <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="J(m)"><mrow><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math> be the least integer <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="j ≥ 0"><mrow><mi>j</mi><mo>≥</mo><mn>0</mn></mrow></math> such that replacing each <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="pᵢ"><msub><mi>p</mi><mi>i</mi></msub></math> by <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="pᵢ + j"><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>+</mo><mi>j</mi></mrow></math> guarantees a schedule. We prove <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="(log m)/(log log log m)² ≪ J(m)"><mrow><mfrac><mrow><mo>log</mo><mi>m</mi></mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mo>log</mo><mo>log</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mfrac><mo>≪</mo><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></span> <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="≍ m(1 − Pₘ) ≪ (log m)³"><mrow><mo>≍</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>P</mi><mi>m</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>≪</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>log</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup></mrow></math>.</span> The comparison also holds for the real-period density threshold.</p>
+<p>For the lower bound we count visits in overlapping windows. For the upper bound we vary the phases of periodic visits.</p>
+<p>In discrete Bamboo Garden Trimming we cut one bamboo per day to minimize the greatest height reached before cutting. For positive rational growth rates summing to one, each at most <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="1/m"><mrow><mn>1</mn><mo>/</mo><mi>m</mi></mrow></math>,</span> the supremum of the optimal height is <span class="math-punct"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="1 + Θ(J(m)/m)"><mrow><mn>1</mn><mo>+</mo><mi>Θ</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>J</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>/</mo><mi>m</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math>.</span> For rational inputs we give a deterministic polynomial-time algorithm with approximation ratio <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="1 + O(x log³(2/x)) = 1 + o(√x)"><mrow><mn>1</mn><mo>+</mo><mi>O</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><msup><mo>log</mo><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>/</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mo>+</mo><mi>o</mi><mrow><mo stretchy="true" form="prefix">(</mo><msqrt><mi>x</mi></msqrt><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math> as the largest share <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="x"><mi>x</mi></math> of total growth tends to zero.</p>

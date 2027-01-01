@@ -1,0 +1,45 @@
+% Unit lengths are h and h'. Positive y points up.
+% One cross per sample row. The same p-to-q displacement in both panels.
+\begin{tikzpicture}[illustration]
+  \node[paneltitle,anchor=base] at (0,0) {\mbox{A witness $p$ and a site $q$}};
+  \node[paneltitle,anchor=base] at (79,0) {Counting the boxes that contain $q$};
+  \def\parentbox{(-27.5,11) -- (-5.5,11) -- (27.5,-11) -- (5.5,-11) -- cycle}
+  \def\chosen#1#2{\draw[intervention]
+    (#1-.85,#2-.85) -- (#1+.85,#2+.85) (#1-.85,#2+.85) -- (#1+.85,#2-.85);}
+  \foreach \offset in {0,79}{
+    \begin{scope}[shift={(\offset,22)}]
+      \ifnum\offset=0
+        \path[context] (-11,-11) rectangle (11,11);
+      \fi
+      \path[secondary,draw=figBlue] \parentbox;
+      \ifnum\offset=0
+        \draw[cut] (-11,-11) rectangle (11,11);
+        \draw[guide] (-31,0) -- (31,0);
+        \foreach \s in {-1,1}{
+          \draw[guide] (0,-11*\s) -- (0,-13.6*\s)
+            (16.5*\s,-11*\s) -- (16.5*\s,-13.6*\s);
+          \draw[link] (0,-13*\s) -- (16.5*\s,-13*\s);
+        }
+        \node at (8.25,-15.7) {$+t_-$};
+        \node at (-8.25,15.7) {$-t_-$};
+        \chosen{0}{0}
+        \node[fill=figLight,inner sep=.35mm] at (-3.4,0) {$p$};
+        \fill[figBlue] (0,-5.5) circle[radius=1mm];
+        \node[anchor=west] at (2,-5.5) {$q$};
+      \else
+        \foreach \a/\b in {0/-16.5,0/-8.9375,0/-5.5,0/-2.75,0/2.75,0/5.5,0/8.9375,0/15.125}{
+          \draw[guide] (-31,\b) -- (31,\b);
+          \chosen{\a}{\b}
+        }
+        \node[fill=figLight,inner sep=.35mm] at (-3.4,5.5) {$p$};
+        \fill[figBlue] (0,0) circle[radius=1mm];
+        \node at (3,0) {$q$};
+        \draw[cut] (-31,-11) -- (31,-11) (-31,11) -- (31,11);
+        \draw[bracket,draw=figBlue] (32,-11) -- (34,-11) -- (34,11) -- (32,11);
+        \node[rotate=90] at (37,0) {$2h'$};
+      \fi
+    \end{scope}
+  }
+  \node[anchor=base] at (0,45) {$X_v/h=X_{v^-}/h+t_-\,y/h'$};
+  \node[anchor=base] at (79,45) {One witness per marked row};
+\end{tikzpicture}

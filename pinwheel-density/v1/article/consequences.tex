@@ -1,0 +1,40 @@
+\subsection{Optimal height and open questions}
+For $m=\lfloor 1/x\rfloor$, monotonicity and $G\ge1$ give
+\[
+ m\bigl(G(1/(m+1))-1\bigr)\le\frac{G(x)-1}{x}
+ \le(m+1)\bigl(G(1/m)-1\bigr).
+\]
+Since $m\sim1/x$ as $x\to0$, Theorem~\ref{thm:main} gives
+\[
+ \frac{\log(1/x)}{(\log\log\log(1/x))^2}\ll
+ \frac{G(x)-1}{x}\ll(\log(1/x))^3 .
+\]
+
+Is $J(m)$ of order $\log m$? By Theorem~\ref{thm:main}, this
+would be equivalent to $1-P_m$ having order $(\log m)/m$.
+
+For trimming, taking $W=m$ in Theorem~\ref{thm:garden-low} and
+applying Lemma~\ref{lem:height} makes $(\mathrm{OPT}-H)/h_{\max}$
+arbitrarily large. This rules out a uniform cost bound $H+O(h_{\max})$
+even with unlimited computation. It leaves open whether a polynomial-time
+algorithm can achieve the ratio $1+O(h_{\max}/H)$ asked for in
+\cite[Section~7]{bgt}. Since $\mathrm{OPT}/H\to1$ as $h_{\max}/H\to0$,
+this amounts to achieving cost $\mathrm{OPT}+O(h_{\max})$.
+
+\clearpage
+\begingroup\raggedright
+\noindent\textbf{Acknowledgements.}\enspace
+I thank Grzegorz Gutowski for the many ideas and examples
+\mbox{we have exchanged.}
+
+\par\smallskip\noindent\textbf{Availability.}\enspace
+The preprint is available at \href{https://doi.org/10.48550/arXiv.2612.50834}{10.48550/arXiv.2612.50834}.
+
+\par\smallskip\noindent\textbf{Use of AI tools.}\enspace
+ChatGPT and Codex were used to develop and review the mathematical
+arguments, check the references and prepare this manuscript.
+
+\par\smallskip\noindent\textbf{License.}\enspace
+\textcopyright~2026 Fabian Fetik. This article is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\par\endgroup

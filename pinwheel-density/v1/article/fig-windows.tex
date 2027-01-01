@@ -1,0 +1,30 @@
+\begin{tikzpicture}[illustration]
+  % Each column is a fixed day. A disc is a visit even outside the frame.
+  \node[paneltitle] at (-9,19) {Day};
+  \foreach \d in {1,...,11}
+    \node[detail] at (9*\d-4.5,19) {$\d$};
+  \fill[figBlue] (116.3,34.6) circle (1.6);
+  \node[anchor=west] at (119.3,34.6) {visit};
+  \node[paneltitle] at (121,3.4) {\mbox{One label \normalfont\small ($p=1$)}};
+  \foreach \t/\shiftday/\y/\v/\side in {10/0/12/1/-1,11/9/26/0/1}{
+    \begin{scope}[shift={(0,\y)}]
+      \node at (-9,0) {$\tau=\t$};
+      \path[context] (0,-4) rectangle (99,4);
+      \fill[white] (\shiftday,-4) rectangle ++(18,8);
+      \path[secondary] (\shiftday+18,-4) rectangle ++(72,8);
+      \foreach \j in {1,3,4,...,9}
+        \draw[guide] (\shiftday+9*\j,-4) -- ++(0,8);
+      \draw[figInk] (\shiftday,-4) rectangle ++(90,8);
+      \draw[cut] (\shiftday+18,-4) -- ++(0,8);
+      \foreach \x in {4.5,76.5} \fill[figBlue] (\x,0) circle (1.6);
+      \foreach \a/\b/\labeltext in {0/18/{A=2},18/90/{B-A=8}}{
+        \draw[guide] (\shiftday+\a+.5,\side*4.9) -- ++(0,\side*1)
+          -- (\shiftday+\b-.5,\side*5.9) -- ++(0,-\side*1);
+        \node at (\shiftday+.5*\a+.5*\b,\side*8.6) {$\labeltext$};
+      }
+      \node at (110,0) {$E=0$};
+      \node at (132,0) {$F=V=\v$};
+    \end{scope}
+  }
+  \draw[intervention] (4.5,12) circle (2.65);
+\end{tikzpicture}%
