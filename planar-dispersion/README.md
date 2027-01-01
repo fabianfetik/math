@@ -11,7 +11,7 @@ We place n points in the unit square to minimize the area of the largest empty a
 
 ## Supplementary material
 
-[Download complete package (ZIP, v1)](https://zenodo.org/records/25872371/files/planar-dispersion-v1.zip?download=1)
+[Download complete package (ZIP, v1)](https://github.com/fabianfetik/math/releases/download/planar-dispersion-v1/planar-dispersion-v1.zip)
 
 | Material | Contents |
 | --- | --- |
