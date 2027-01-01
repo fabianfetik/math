@@ -11,7 +11,7 @@ If one side of a three-dimensional Ferrers diagram has length at most three, bot
 
 ## Supplementary material
 
-[Download complete package (ZIP, v2)](https://zenodo.org/records/25878367/files/ferrers-ideals-v2.zip?download=1)
+[Download complete package (ZIP, v2)](https://github.com/fabianfetik/math/releases/download/ferrers-ideals-v2/ferrers-ideals-v2.zip)
 
 | Material | Contents |
 | --- | --- |
